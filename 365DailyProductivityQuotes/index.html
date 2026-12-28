@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arcknowledge — 365 Daily Productivity Quotes</title>
+  <meta
+    name="description"
+    content="Your daily companion for intentional action, focus and unwavering execution. One short quote a day to cut through friction, shift your mindset and move your goals forward."
+  />
+  <link rel="canonical" href="https://www.arcknowledge.online/365DailyProductivityQuotes" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.arcknowledge.online/365DailyProductivityQuotes" />
+  <meta property="og:title" content="Arcknowledge — 365 Daily Productivity Quotes" />
+  <meta
+    property="og:description"
+    content="Your daily companion for intentional action, focus and unwavering execution. Free 2026 PDF booklet."
+  />
+  <meta
+    property="og:image"
+    content="https://www.arcknowledge.online/365DailyProductivityQuotes/cover.jpg"
+  />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Arcknowledge — 365 Daily Productivity Quotes" />
+  <meta
+    name="twitter:description"
+    content="Your daily companion for intentional action, focus and unwavering execution."
+  />
+  <meta
+    name="twitter:image"
+    content="https://www.arcknowledge.online/365DailyProductivityQuotes/cover.jpg"
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --surface-alt: #ECE8DF;
+      --ink: #111111;
+      --ink-muted: #4A4843;
+      --border: #DDD8CE;
+      --accent: #F26500;
+      --accent-hover: #D45600;
+      --accent-soft: rgba(242, 101, 0, 0.12);
+      --radius: 14px;
+      --max: 1200px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: light;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 12px 18px;
+      z-index: 200;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 36px;
+      }
+    }
+
+    /* Brand lockup */
+    .brand {
+      display: inline-flex;
+      flex-direction: column;
+      text-decoration: none;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+
+    /* Sticky Nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 244, 239, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+      padding: 12px 0;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      transition: color 0.2s var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (min-width: 860px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 24px;
+      border-radius: 999px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 0.96rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.22s var(--ease), background-color 0.22s var(--ease), border-color 0.22s var(--ease), color 0.22s var(--ease);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    @media (min-width: 900px) {
+      section {
+        padding: 108px 0;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+      max-width: 18ch;
+    }
+
+    .section-lead {
+      color: var(--ink-muted);
+      font-size: 1.06rem;
+      max-width: 58ch;
+      margin: 0 0 40px;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 48px;
+      padding-bottom: 84px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.18fr 0.82fr;
+        gap: 64px;
+      }
+    }
+
+    .hero-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.85rem, 7.2vw, 5.4rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      margin: 0 0 24px;
+    }
+
+    .hero-title .accent {
+      color: var(--accent);
+    }
+
+    .hero-caption {
+      font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+      color: var(--ink-muted);
+      max-width: 50ch;
+      margin: 0 0 32px;
+    }
+
+    .cover-frame {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(17, 17, 17, 0.08);
+      transition: transform 0.35s var(--ease);
+    }
+
+    .cover-frame:hover {
+      transform: translateY(-6px);
+    }
+
+    .cover-frame img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    /* Marquee */
+    .marquee {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      padding: 18px 0;
+      user-select: none;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 38s linear infinite;
+    }
+
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      padding-right: 36px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.1rem, 2vw, 1.55rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .marquee-dot {
+      color: var(--accent);
+    }
+
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Statement band */
+    .statement {
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .statement-text {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.9rem, 5vw, 3.8rem);
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      max-width: 22ch;
+      margin: 0 auto;
+    }
+
+    .statement-text span {
+      color: var(--accent);
+    }
+
+    /* Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 760px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 32px rgba(17, 17, 17, 0.06);
+    }
+
+    .card-num {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.32rem;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--ink-muted);
+    }
+
+    /* Preview Quote Cards */
+    .quote-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 34px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 250px;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .quote-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(17, 17, 17, 0.07);
+    }
+
+    .quote-label {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .quote-card blockquote {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    /* Download & Share */
+    .download-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 40px 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .download-box {
+        grid-template-columns: 1.35fr 0.65fr;
+        padding: 56px;
+      }
+    }
+
+    .counter-pill {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .counter-pill strong {
+      color: var(--accent-hover);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.05rem;
+    }
+
+    .share-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .share-status {
+      min-height: 24px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-hover);
+    }
+
+    /* Scroll reveals */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding-top: 64px;
+      padding-bottom: 32px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      justify-content: space-between;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 760px) {
+      .footer-top {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footer-links button:hover {
+      color: var(--accent);
+    }
+
+    .footer-wordmark {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.8rem, 11vw, 9.2rem);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 40px 0 28px;
+      user-select: none;
+    }
+
+    .footer-wordmark span {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(17, 17, 17, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 720px;
+      max-height: 85vh;
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(17, 17, 17, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.35rem;
+    }
+
+    .modal-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .modal-body h3 {
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--ink);
+      font-size: 1.08rem;
+      margin: 22px 0 8px;
+    }
+
+    .modal-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .modal-meta {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent-hover);
+      margin-bottom: 14px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .marquee-track { animation: none; }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .btn, .card, .quote-card, .cover-frame {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-name">Arcknowledge</span>
+        <span class="brand-sub">365 Daily Productivity Quotes</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#inside">What's inside</a>
+        <a href="#who">Who it's for</a>
+        <a href="#preview">Preview</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <a class="btn btn-primary" href="#download">Free PDF</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Composed by Arcknowledge • 2026 Edition</div>
+          <h1 class="hero-title">
+            365 Days.<br />
+            365 Reasons to <span class="accent">Get It Done.</span>
+          </h1>
+          <p class="hero-caption">
+            Your daily companion for intentional action, focus and unwavering execution. One short quote a day to cut through friction, shift your mindset and move your goals forward.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#download">Download Free PDF</a>
+            <a class="btn btn-secondary" href="#preview">Preview Quotes</a>
+          </div>
+        </div>
+
+        <div class="cover-frame">
+          <img
+            src="cover.jpg"
+            alt="Cover of Arcknowledge 365 Daily Productivity Quotes 2026 Edition"
+            width="900"
+            height="1200"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>PLAN</span><span class="marquee-dot">•</span>
+          <span>FOCUS</span><span class="marquee-dot">•</span>
+          <span>EXECUTE</span><span class="marquee-dot">•</span>
+          <span>REPEAT</span><span class="marquee-dot">•</span>
+        </div>
+        <div class="marquee-group">
+          <span>PLAN</span><span class="marquee-dot">•</span>
+          <span>FOCUS</span><span class="marquee-dot">•</span>
+          <span>EXECUTE</span><span class="marquee-dot">•</span>
+          <span>REPEAT</span><span class="marquee-dot">•</span>
+        </div>
+        <div class="marquee-group">
+          <span>PLAN</span><span class="marquee-dot">•</span>
+          <span>FOCUS</span><span class="marquee-dot">•</span>
+          <span>EXECUTE</span><span class="marquee-dot">•</span>
+          <span>REPEAT</span><span class="marquee-dot">•</span>
+        </div>
+        <div class="marquee-group">
+          <span>PLAN</span><span class="marquee-dot">•</span>
+          <span>FOCUS</span><span class="marquee-dot">•</span>
+          <span>EXECUTE</span><span class="marquee-dot">•</span>
+          <span>REPEAT</span><span class="marquee-dot">•</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statement Section -->
+    <section class="statement">
+      <div class="container reveal">
+        <p class="statement-text">
+          Clarity beats noise. <span>Small daily execution</span> compounds into a year you actually finish.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. What's inside -->
+    <section id="inside">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow">Inside the booklet</div>
+          <h2 class="section-title">What's inside</h2>
+          <p class="section-lead">
+            Built to stay out of your way: open one page, read the prompt, and move immediately.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="card-num">01</div>
+            <h3>365 numbered quotes, one per page</h3>
+            <p>A dedicated page for every day of the year so you can pace yourself without overwhelm.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-num">02</div>
+            <h3>Core productivity themes</h3>
+            <p>Focused prompts on focus, discipline, momentum and deep work to anchor your daily priorities.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-num">03</div>
+            <h3>Free for personal use &amp; printing</h3>
+            <p>Download the PDF, keep it on your devices, or print pages for your desk, notebook, or wall.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Who it's for -->
+    <section id="who">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow">Built for doers</div>
+          <h2 class="section-title">Who it's for</h2>
+          <p class="section-lead">
+            Practical reminders for anyone turning intentions into finished work.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="card-num">STUDENTS</div>
+            <h3>Students</h3>
+            <p>Stay on top of coursework, exam revision, and steady study blocks without last-minute panic.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-num">ENTREPRENEURS</div>
+            <h3>Entrepreneurs</h3>
+            <p>Keep shipping, talking to customers, and protecting high-leverage decisions through uncertainty.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-num">PROFESSIONALS</div>
+            <h3>Professionals</h3>
+            <p>Cut through inbox drift and calendar clutter to deliver meaningful work every week.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-num">CREATORS</div>
+            <h3>Creators</h3>
+            <p>Build a repeatable publishing rhythm and finish drafts instead of waiting for perfection.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-num">TEAM LEADS</div>
+            <h3>Team leads</h3>
+            <p>Model calm execution, clear priorities, and consistent follow-through across your group.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-num">EVERYDAY HABITS</div>
+            <h3>Habit builders &amp; procrastinators</h3>
+            <p>Anyone building better habits or beating procrastination one small, honest step at a time.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Preview -->
+    <section id="preview">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow">Sample pages</div>
+          <h2 class="section-title">Preview</h2>
+          <p class="section-lead">
+            Short enough to read in five seconds, sharp enough to guide the rest of your day.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="quote-card reveal">
+            <div class="quote-label">Quote 001</div>
+            <blockquote>"Action cures anxiety."</blockquote>
+          </article>
+
+          <article class="quote-card reveal">
+            <div class="quote-label">Quote 004</div>
+            <blockquote>"Small steps every single day compound into massive results."</blockquote>
+          </article>
+
+          <article class="quote-card reveal">
+            <div class="quote-label">Quote 010</div>
+            <blockquote>"Momentum is the ultimate productivity hack."</blockquote>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Download & 6. Share -->
+    <section id="download">
+      <div class="container">
+        <div class="download-box reveal">
+          <div>
+            <div class="eyebrow">Free 2026 Edition</div>
+            <h2 class="section-title">Download the PDF booklet</h2>
+            <p class="section-lead" style="margin-bottom: 24px;">
+              Get all 365 daily quotes in a clean, ready-to-read PDF. No sign-up wall.
+            </p>
+
+            <a
+              id="download-pdf-btn"
+              class="btn btn-primary"
+              href="https://www.arcknowledge.online/365DailyProductivityQuotes/365DailyProductivityQuotes.pdf"
+              download="365DailyProductivityQuotes.pdf"
+            >
+              Download Free PDF
+            </a>
+
+            <div id="download-counter-wrap" class="counter-pill" hidden>
+              <span>Downloads:</span>
+              <strong id="download-count">0</strong>
+            </div>
+          </div>
+
+          <div class="share-panel">
+            <div class="eyebrow" style="margin-bottom: 8px;">Spread the word</div>
+            <h3 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif;">Share this book</h3>
+            <p style="margin: 0 0 18px; color: var(--ink-muted); font-size: 0.94rem;">
+              Know someone who could use a daily nudge to execute?
+            </p>
+            <button id="share-btn" type="button" class="btn btn-secondary" style="width: 100%;">
+              Share this book
+            </button>
+            <div id="share-status" class="share-status" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="#top">
+          <span class="brand-name">Arcknowledge</span>
+          <span class="brand-sub">365 Daily Productivity Quotes</span>
+        </a>
+
+        <div class="footer-links" aria-label="Legal">
+          <button type="button" data-modal="privacy">Privacy Policy</button>
+          <button type="button" data-modal="terms-use">Terms of Use</button>
+          <button type="button" data-modal="terms-conditions">Terms and Conditions</button>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">
+        Arc<span>knowledge</span>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Arcknowledge</span>
+        <span>arcknowledge.online/365DailyProductivityQuotes</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Legal Modal -->
+  <div
+    id="legal-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title">Legal</h2>
+        <button id="modal-close" type="button" class="modal-close" aria-label="Close modal">
+          &times;
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body" tabindex="0"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PAGE_URL = "https://www.arcknowledge.online/365DailyProductivityQuotes";
+      const CONTACT_EMAIL = "privacy@arcknowledge.online";
+      const LAST_UPDATED = "28 December 2026";
+
+      // --- Supabase Download Counter (starts at 0; hides on failure) ---
+      const SUPABASE_URL = "YOUR_SUPABASE_URL";
+      const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+      const counterWrap = document.getElementById("download-counter-wrap");
+      const counterEl = document.getElementById("download-count");
+      const downloadBtn = document.getElementById("download-pdf-btn");
+
+      const supabaseConfigured =
+        SUPABASE_URL.startsWith("https://") &&
+        !SUPABASE_URL.includes("YOUR_SUPABASE_URL") &&
+        SUPABASE_ANON_KEY.length > 20 &&
+        !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
+
+      function renderCount(val) {
+        const n = Number(val);
+        if (!Number.isFinite(n) || n < 0) return;
+        counterEl.textContent = String(Math.floor(n));
+        counterWrap.hidden = false;
+      }
+
+      async function fetchDownloadCount() {
+        if (!supabaseConfigured) return;
+        try {
+          const url = `${SUPABASE_URL}/rest/v1/booklet_downloads?select=download_count&id=eq.1`;
+          const res = await fetch(url, {
+            headers: {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+            }
+          });
+          if (!res.ok) throw new Error("Counter read failed");
+          const rows = await res.json();
+          if (Array.isArray(rows) && rows.length > 0) {
+            renderCount(rows[0].download_count);
+          } else {
+            renderCount(0);
+          }
+        } catch {
+          counterWrap.hidden = true;
+        }
+      }
+
+      async function incrementDownloadCount() {
+        if (!supabaseConfigured) return;
+        try {
+          const url = `${SUPABASE_URL}/rest/v1/rpc/increment_download_count`;
+          const res = await fetch(url, {
+            method: "POST",
+            headers: {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+              "Content-Type": "application/json"
+            },
+            body: "{}"
+          });
+          if (!res.ok) throw new Error("Counter RPC failed");
+          const updated = await res.json();
+          renderCount(updated);
+        } catch {
+          // Do not block download; hide counter if unavailable
+          counterWrap.hidden = true;
+        }
+      }
+
+      fetchDownloadCount();
+
+      downloadBtn.addEventListener("click", () => {
+        incrementDownloadCount();
+      });
+
+      // --- Share Button (Web Share API + Clipboard Fallback) ---
+      const shareBtn = document.getElementById("share-btn");
+      const shareStatus = document.getElementById("share-status");
+
+      shareBtn.addEventListener("click", async () => {
+        const shareData = {
+          title: "Arcknowledge — 365 Daily Productivity Quotes",
+          text: "Download the free 2026 PDF booklet of 365 Daily Productivity Quotes.",
+          url: PAGE_URL
+        };
+
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            shareStatus.textContent = "Shared.";
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+
+        try {
+          await navigator.clipboard.writeText(PAGE_URL);
+          shareStatus.textContent = "Link copied";
+        } catch {
+          shareStatus.textContent = PAGE_URL;
+        }
+      });
+
+      // --- Scroll Reveals ---
+      const reveals = document.querySelectorAll(".reveal");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (reducedMotion || !("IntersectionObserver" in window)) {
+        reveals.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        reveals.forEach((el) => observer.observe(el));
+      }
+
+      // --- Legal Modals ---
+      const legalDocs = {
+        privacy: {
+          title: "Privacy Policy",
+          html: `
+            <div class="modal-meta">Last updated: ${LAST_UPDATED}</div>
+            <h3>1. Overview &amp; POPIA Alignment</h3>
+            <p>Arcknowledge respects your privacy and processes personal information in accordance with South Africa's Protection of Personal Information Act, 4 of 2013 (POPIA). This page explains what limited technical data is handled when you visit or download the booklet.</p>
+            <h3>2. Download Counter &amp; Supabase</h3>
+            <p>We store an aggregate, single-row download counter in Supabase (acting as a service provider / operator). The counter increments by one when you click download and does not collect your name, email address, or account credentials.</p>
+            <h3>3. Hosting Logs</h3>
+            <p>Our web host may automatically record standard server logs (such as IP address, browser type, referrer, and request timestamps) to maintain security, prevent abuse, and diagnose outages.</p>
+            <h3>4. Cookies &amp; Local Storage</h3>
+            <p>This website does not use advertising cookies or cross-site tracking pixels. Any browser storage used is strictly limited to standard platform or network behaviour.</p>
+            <h3>5. Your Rights Under POPIA</h3>
+            <p>You have the right to request access to, correction of, or deletion of personal information where applicable, and to object to processing under POPIA.</p>
+            <h3>6. Information Regulator &amp; Contact</h3>
+            <p>If you have questions or concerns about how your information is handled, contact us at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>. You also have the right to lodge a complaint with the Information Regulator (South Africa).</p>
+          `
+        },
+        "terms-use": {
+          title: "Terms of Use",
+          html: `
+            <div class="modal-meta">Last updated: ${LAST_UPDATED}</div>
+            <h3>1. Website Rules</h3>
+            <p>By accessing ${PAGE_URL}, you agree to use this site lawfully and in a way that does not disrupt other visitors or infrastructure.</p>
+            <h3>2. Acceptable Use</h3>
+            <p>Do not attempt to scrape, bypass Row Level Security, flood the download counter, inject malicious scripts, or interfere with service availability.</p>
+            <h3>3. Intellectual Property</h3>
+            <p>All site design, branding, copy, and the 365 Daily Productivity Quotes booklet are the intellectual property of Arcknowledge unless stated otherwise.</p>
+            <h3>4. External Services</h3>
+            <p>This site relies on third-party infrastructure (such as hosting, font delivery, and Supabase for the download counter). We are not responsible for outages or policies outside our control.</p>
+            <h3>5. Availability</h3>
+            <p>We aim to keep the page and PDF available, but we do not guarantee uninterrupted or error-free access at all times.</p>
+          `
+        },
+        "terms-conditions": {
+          title: "Terms and Conditions",
+          html: `
+            <div class="modal-meta">Last updated: ${LAST_UPDATED}</div>
+            <h3>1. Booklet Licence</h3>
+            <p>Arcknowledge grants you a free, non-exclusive licence to download, read, print, and digitally archive <em>365 Daily Productivity Quotes</em> for personal growth and individual use.</p>
+            <h3>2. Restrictions</h3>
+            <p>Without prior written consent from Arcknowledge, you may not resell the booklet, redistribute it commercially, conduct mass printing for distribution, or embed its contents into third-party software or products.</p>
+            <h3>3. No Guarantee of Results</h3>
+            <p>Productivity quotes and reflections are informational and motivational. We make no guarantee of specific academic, financial, career, or personal outcomes.</p>
+            <h3>4. Limitation of Liability</h3>
+            <p>To the fullest extent permitted by law, Arcknowledge is not liable for indirect, incidental, or consequential damages arising from your use of the website or booklet.</p>
+            <h3>5. Governing Law &amp; Changes</h3>
+            <p>These terms are governed by the laws of the Republic of South Africa. We may update these terms from time to time by posting a revised version with a new "Last updated" date.</p>
+          `
+        }
+      };
+
+      const modalBackdrop = document.getElementById("legal-modal");
+      const modalTitle = document.getElementById("modal-title");
+      const modalBody = document.getElementById("modal-body");
+      const modalClose = document.getElementById("modal-close");
+      let lastFocused = null;
+
+      function openModal(key) {
+        const doc = legalDocs[key];
+        if (!doc) return;
+        lastFocused = document.activeElement;
+        modalTitle.textContent = doc.title;
+        modalBody.innerHTML = doc.html;
+        modalBody.scrollTop = 0;
+        modalBackdrop.classList.add("is-open");
+        modalClose.focus();
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("is-open");
+        if (lastFocused && typeof lastFocused.focus === "function") {
+          lastFocused.focus();
+        }
+      }
+
+      document.querySelectorAll("[data-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => openModal(btn.getAttribute("data-modal")));
+      });
+
+      modalClose.addEventListener("click", closeModal);
+
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modalBackdrop.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
