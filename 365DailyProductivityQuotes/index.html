@@ -541,25 +541,6 @@
       }
     }
 
-    .counter-pill {
-      margin-top: 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--ink);
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    .counter-pill strong {
-      color: var(--accent-hover);
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.05rem;
-    }
-
     .share-panel {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -995,11 +976,6 @@
             >
               Download Free PDF
             </a>
-
-            <div id="download-counter-wrap" class="counter-pill" hidden>
-              <span>Downloads:</span>
-              <strong id="download-count">0</strong>
-            </div>
           </div>
 
           <div class="share-panel">
@@ -1095,75 +1071,6 @@
         coverImg.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
       });
 
-      // --- Supabase Download Counter (starts at 0; hides on failure) ---
-      const SUPABASE_URL = "YOUR_SUPABASE_URL";
-      const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-      const counterWrap = document.getElementById("download-counter-wrap");
-      const counterEl = document.getElementById("download-count");
-      const downloadBtn = document.getElementById("download-pdf-btn");
-
-      const supabaseConfigured =
-        SUPABASE_URL.startsWith("https://") &&
-        !SUPABASE_URL.includes("YOUR_SUPABASE_URL") &&
-        SUPABASE_ANON_KEY.length > 20 &&
-        !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
-
-      function renderCount(val) {
-        const n = Number(val);
-        if (!Number.isFinite(n) || n < 0) return;
-        counterEl.textContent = String(Math.floor(n));
-        counterWrap.hidden = false;
-      }
-
-      async function fetchDownloadCount() {
-        if (!supabaseConfigured) return;
-        try {
-          const url = `${SUPABASE_URL}/rest/v1/booklet_downloads?select=download_count&id=eq.1`;
-          const res = await fetch(url, {
-            headers: {
-              apikey: SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${SUPABASE_ANON_KEY}`
-            }
-          });
-          if (!res.ok) throw new Error("Counter read failed");
-          const rows = await res.json();
-          if (Array.isArray(rows) && rows.length > 0) {
-            renderCount(rows[0].download_count);
-          } else {
-            renderCount(0);
-          }
-        } catch {
-          counterWrap.hidden = true;
-        }
-      }
-
-      async function incrementDownloadCount() {
-        if (!supabaseConfigured) return;
-        try {
-          const url = `${SUPABASE_URL}/rest/v1/rpc/increment_download_count`;
-          const res = await fetch(url, {
-            method: "POST",
-            headers: {
-              apikey: SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-              "Content-Type": "application/json"
-            },
-            body: "{}"
-          });
-          if (!res.ok) throw new Error("Counter RPC failed");
-          const updated = await res.json();
-          renderCount(updated);
-        } catch {
-          counterWrap.hidden = true;
-        }
-      }
-
-      fetchDownloadCount();
-
-      downloadBtn.addEventListener("click", () => {
-        incrementDownloadCount();
-      });
-
       // --- Share Button (Web Share API + Clipboard Fallback) ---
       const shareBtn = document.getElementById("share-btn");
       const shareStatus = document.getElementById("share-status");
@@ -1186,7 +1093,25 @@
         }
 
         try {
-          await navigator.clipboard.writeText(PAGE_URL);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(PAGE_URL);
+            shareStatus.textContent = "Link copied";
+            return;
+          }
+        } catch {
+          // Fall through to execCommand fallback
+        }
+
+        try {
+          const tempInput = document.createElement("input");
+          tempInput.value = PAGE_URL;
+          tempInput.setAttribute("readonly", "");
+          tempInput.style.position = "absolute";
+          tempInput.style.left = "-9999px";
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
           shareStatus.textContent = "Link copied";
         } catch {
           shareStatus.textContent = PAGE_URL;
@@ -1222,8 +1147,8 @@
             <div class="modal-meta">Last updated: ${LAST_UPDATED}</div>
             <h3>1. Overview &amp; POPIA Alignment</h3>
             <p>Arcknowledge respects your privacy and processes personal information in accordance with South Africa's Protection of Personal Information Act, 4 of 2013 (POPIA). This notice explains what limited technical data is handled when you visit or download the booklet.</p>
-            <h3>2. Download Counter &amp; Supabase</h3>
-            <p>We store an aggregate, single-row download counter in Supabase (acting as a service provider / operator). The counter increments by one when you click download and does not collect your name, email address, or account credentials.</p>
+            <h3>2. Direct PDF Delivery</h3>
+            <p>The booklet is delivered as a direct static download without account registration, sign-up walls, or download tracking counters. We do not collect your name, email address, or account credentials to provide the PDF.</p>
             <h3>3. Hosting Logs</h3>
             <p>Our web host may automatically record standard server logs (such as IP address, browser type, referrer, and request timestamps) to maintain security, prevent abuse, and diagnose outages.</p>
             <h3>4. Cookies &amp; Local Storage</h3>
@@ -1241,11 +1166,11 @@
             <h3>1. Website Rules</h3>
             <p>By accessing ${PAGE_URL}, you agree to use this site lawfully and in a way that does not disrupt other visitors or infrastructure.</p>
             <h3>2. Acceptable Use</h3>
-            <p>Do not attempt to scrape, bypass Row Level Security, flood the download counter, inject malicious scripts, or interfere with service availability.</p>
+            <p>Do not attempt to scrape, mirror without attribution, inject malicious scripts, or interfere with service availability.</p>
             <h3>3. Intellectual Property</h3>
             <p>All site design, branding, copy, and the 365 Daily Productivity Quotes booklet are the intellectual property of Arcknowledge unless stated otherwise.</p>
             <h3>4. External Services</h3>
-            <p>This site relies on third-party infrastructure (such as hosting, font delivery, and Supabase for the download counter). We are not responsible for outages or policies outside our control.</p>
+            <p>This site relies on third-party infrastructure (such as hosting and font delivery). We are not responsible for outages or policies outside our control.</p>
             <h3>5. Availability</h3>
             <p>We aim to keep the page and PDF available, but we do not guarantee uninterrupted or error-free access at all times.</p>
           `
