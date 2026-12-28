@@ -1,1723 +1,520 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#DC2626" />
-  <meta name="description" content="Arcknowledge - Student Kit: A global directory and resource hub designed for students worldwide." />
-  <title>Arcknowledge - Student Kit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Arcknowledge - Assumption: Universal daily routine and energy-block timetable PWA." />
+  <title>Arcknowledge - Assumption</title>
 
-  <!-- Inline SVG Favicon: Solid Red (#DC2626) background with medium solid white 5-petal flower -->
-  <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23DC2626'/%3E%3Cg transform='translate(50,50)' fill='%23FFFFFF'%3E%3Cellipse cx='0' cy='-16' rx='9' ry='14' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-16' rx='9' ry='14' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-16' rx='9' ry='14' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-16' rx='9' ry='14' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-16' rx='9' ry='14' transform='rotate(288)'/%3E%3Ccircle cx='0' cy='0' r='8' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23DC2626'/%3E%3Cg transform='translate(50,50)' fill='%23FFFFFF'%3E%3Cellipse cx='0' cy='-16' rx='9' ry='14' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-16' rx='9' ry='14' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-16' rx='9' ry='14' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-16' rx='9' ry='14' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-16' rx='9' ry='14' transform='rotate(288)'/%3E%3Ccircle cx='0' cy='0' r='8' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E" />
+  <!-- Favicon: solid black background with centered medium white filled circle -->
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23000000'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23000000'/%3E%3Ccircle cx='90' cy='90' r='44' fill='%23ffffff'/%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#FEF2F2',
-              100: '#FEE2E2',
-              200: '#FECACA',
-              500: '#EF4444',
-              600: '#DC2626',
-              700: '#B91C1C',
-              800: '#991B1B',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
     :root {
-      --glass-bg: rgba(255, 255, 255, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.65);
-      --surface-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
-    }
-    .dark {
-      --glass-bg: rgba(15, 23, 42, 0.78);
-      --glass-border: rgba(51, 65, 85, 0.55);
-      --surface-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.45);
+      --bg: #ffffff;
+      --ink: #000000;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #000000;
+      --surface: #f4f4f5;
     }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      scroll-behavior: smooth;
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .glass-panel {
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--surface-shadow);
+    .active-block {
+      border-color: #000000 !important;
+      background-color: #fafafa;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
     }
 
-    /* Ambient background blobs */
-    .bg-mesh {
-      background-image:
-        radial-gradient(at 8% 12%, rgba(220, 38, 38, 0.09) 0px, transparent 48%),
-        radial-gradient(at 92% 8%, rgba(59, 130, 246, 0.08) 0px, transparent 45%),
-        radial-gradient(at 50% 85%, rgba(220, 38, 38, 0.06) 0px, transparent 50%);
-    }
-    .dark .bg-mesh {
-      background-image:
-        radial-gradient(at 8% 12%, rgba(220, 38, 38, 0.16) 0px, transparent 48%),
-        radial-gradient(at 92% 8%, rgba(59, 130, 246, 0.10) 0px, transparent 45%),
-        radial-gradient(at 50% 85%, rgba(220, 38, 38, 0.09) 0px, transparent 50%);
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
     }
 
-    /* Accordion smooth reveal */
-    .accordion-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    }
-    .accordion-item[data-open="true"] .accordion-content {
-      grid-template-rows: 1fr;
-    }
-    .accordion-inner {
-      overflow: hidden;
-    }
-    .accordion-chevron {
-      transition: transform 0.28s ease;
-    }
-    .accordion-item[data-open="true"] .accordion-chevron {
-      transform: rotate(180deg);
-    }
-
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.45);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(100, 116, 139, 0.65);
-    }
-
-    /* Bottom nav safe padding */
-    .safe-pb {
-      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
-    }
-
-    /* Toast animation */
-    @keyframes slideUpFade {
-      from { opacity: 0; transform: translate(-50%, 16px) scale(0.96); }
-      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
-    }
-    .toast-anim {
-      animation: slideUpFade 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    /* Mobile-friendly medium category typography */
-    .cat-title-responsive {
-      font-weight: 500;
-      font-size: clamp(0.95rem, 2.5vw, 1.05rem);
-      line-height: 1.3;
-      white-space: normal;
-      word-break: break-word;
-    }
-    .cat-desc-responsive {
-      font-weight: 500;
-      font-size: clamp(0.8rem, 2vw, 0.85rem);
-      line-height: 1.35;
-      white-space: normal;
-      word-break: break-word;
-    }
+    /* Hide scrollbar on preset bar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 bg-mesh min-h-screen flex flex-col transition-colors duration-300">
+<body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar -->
-  <header class="w-full border-b border-slate-200/70 dark:border-slate-800/70 glass-panel relative z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-      <!-- Brand Wordmark: Arcknowledge / Student Kit -->
-      <a href="#top" id="brand-home-link" class="flex items-center gap-3 group focus:outline-none">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-600 shadow-md shadow-brand-600/25 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
-          <!-- Medium white filled 5-petal flower -->
-          <svg viewBox="0 0 100 100" class="w-7 h-7" aria-hidden="true">
-            <g transform="translate(50,50)" fill="#FFFFFF">
-              <ellipse cx="0" cy="-17" rx="9.5" ry="14.5" transform="rotate(0)" />
-              <ellipse cx="0" cy="-17" rx="9.5" ry="14.5" transform="rotate(72)" />
-              <ellipse cx="0" cy="-17" rx="9.5" ry="14.5" transform="rotate(144)" />
-              <ellipse cx="0" cy="-17" rx="9.5" ry="14.5" transform="rotate(216)" />
-              <ellipse cx="0" cy="-17" rx="9.5" ry="14.5" transform="rotate(288)" />
-              <circle cx="0" cy="0" r="8" fill="#FFFFFF" />
-            </g>
-          </svg>
+  <!-- NAVIGATION BAR -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-zinc-200">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Nav Bar App Icon: solid black background with medium white filled circle -->
+        <div class="w-10 h-10 rounded-xl bg-black flex items-center justify-center shrink-0" aria-label="Arcknowledge Assumption Logo">
+          <span class="w-4 h-4 rounded-full bg-white block"></span>
         </div>
-        <div class="flex flex-col leading-none">
-          <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white">
-            Arcknowledge
-          </span>
-          <span class="text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-brand-600 dark:text-brand-500 mt-0.5">
-            Student Kit
-          </span>
+        <div class="leading-tight">
+          <div class="text-base font-extrabold tracking-tight text-black">Arcknowledge</div>
+          <div class="text-xs font-medium tracking-wide text-zinc-500">Assumption</div>
         </div>
-      </a>
+      </div>
 
-      <!-- Right Controls: Country Indicator (Desktop) & Theme Toggle & Install PWA -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button id="pwa-install-btn" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition-all">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
-          <span class="hidden sm:inline">Install App</span>
-        </button>
-
-        <button id="theme-toggle" aria-label="Toggle Light/Dark Mode" class="p-2.5 rounded-xl bg-slate-100/80 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700/60 transition-all">
-          <!-- Sun icon (shown in dark mode) -->
-          <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-          </svg>
-          <!-- Moon icon (shown in light mode) -->
-          <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
-          </svg>
+      <div class="flex items-center gap-2">
+        <button id="installBtn" class="px-3 py-1.5 text-xs font-semibold rounded-full bg-black text-white hover:bg-zinc-800 transition">
+          Install App
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-4 w-full text-center">
-    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-600/15 border border-brand-200/70 dark:border-brand-500/30 text-brand-700 dark:text-brand-200 text-xs font-semibold mb-4">
-      <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
-      Global Directory • 195 Countries Supported
-    </div>
-    <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-3xl mx-auto leading-tight">
-      Everything a student needs, <span class="text-brand-600 dark:text-brand-500">in one kit.</span>
-    </h1>
-    <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-      Explore universities, bursaries, textbooks, accommodation, transport, finance, AI tools, health contacts, and career portals tailored to your country.
-    </p>
-    <!-- Hero Install App Button -->
-    <div class="mt-5 flex items-center justify-center">
-      <button
-        id="hero-install-btn"
-        type="button"
-        class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white text-sm font-semibold shadow-lg shadow-brand-600/25 transition-all"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
-        </svg>
-        <span>Install App</span>
-      </button>
-    </div>
-  </section>
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 space-y-6">
 
-  <!-- Sticky Floating Global Search & Country Selector -->
-  <div class="sticky top-3 z-30 max-w-4xl mx-auto w-full px-4 sm:px-6 my-4">
-    <div class="glass-panel rounded-2xl p-2 sm:p-2.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shadow-xl shadow-slate-900/5 dark:shadow-black/30">
-      <!-- Global Search Input -->
-      <div class="relative flex-1 flex items-center">
-        <svg class="w-5 h-5 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
-        </svg>
-        <input
-          id="global-search"
-          type="search"
-          placeholder="Search categories, universities, bursaries, apps, tools..."
-          aria-label="Global search"
-          class="w-full pl-11 pr-9 py-2.5 rounded-xl bg-slate-100/70 dark:bg-slate-800/70 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/60 transition-all"
-        />
-        <button id="clear-global-search" class="hidden absolute right-2.5 p-1 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Clear search">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <!-- Searchable Country Selector Dropdown Trigger -->
-      <div class="relative sm:w-64" id="country-selector-wrapper">
-        <button
-          id="country-dropdown-btn"
-          type="button"
-          aria-haspopup="listbox"
-          aria-expanded="false"
-          class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-sm font-medium text-slate-800 dark:text-slate-100 hover:border-brand-500/60 transition-all"
-        >
-          <span class="flex items-center gap-2 truncate">
-            <span id="selected-country-flag" class="text-base leading-none">🌍</span>
-            <span id="selected-country-name" class="truncate">Global / All Countries</span>
-          </span>
-          <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </button>
-
-        <!-- Country Popover Menu -->
-        <div
-          id="country-dropdown-menu"
-          class="hidden absolute right-0 mt-2 w-full sm:w-80 rounded-2xl glass-panel bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-slate-200 dark:border-slate-700 p-2.5 z-50"
-        >
-          <div class="relative mb-2">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
-            <input
-              id="country-search-input"
-              type="text"
-              placeholder="Filter 195 countries..."
-              class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50"
-            />
-          </div>
-          <ul id="country-list" role="listbox" class="max-h-64 overflow-y-auto space-y-0.5 pr-1"></ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- Quick Status / Active Country Chips -->
-    <div class="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-500 dark:text-slate-400">
-      <div class="flex flex-wrap items-center gap-1.5">
-        <span class="font-medium">Quick jump:</span>
-        <button data-quick-country="GLOBAL" class="quick-chip px-2.5 py-1 rounded-full bg-white/70 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 hover:border-brand-500 transition-colors">🌍 Global</button>
-        <button data-quick-country="ZA" class="quick-chip px-2.5 py-1 rounded-full bg-white/70 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 hover:border-brand-500 transition-colors">🇿🇦 South Africa</button>
-        <button data-quick-country="US" class="quick-chip px-2.5 py-1 rounded-full bg-white/70 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 hover:border-brand-500 transition-colors">🇺🇸 USA</button>
-        <button data-quick-country="GB" class="quick-chip px-2.5 py-1 rounded-full bg-white/70 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 hover:border-brand-500 transition-colors">🇬🇧 UK</button>
-        <button data-quick-country="CA" class="quick-chip px-2.5 py-1 rounded-full bg-white/70 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 hover:border-brand-500 transition-colors">🇨🇦 Canada</button>
-        <button data-quick-country="IN" class="quick-chip px-2.5 py-1 rounded-full bg-white/70 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 hover:border-brand-500 transition-colors">🇮🇳 India</button>
-      </div>
-      <div id="results-summary" class="font-medium text-slate-600 dark:text-slate-300"></div>
-    </div>
-  </div>
-
-  <!-- Main Content Area -->
-  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 space-y-6">
-
-    <!-- VIEW 1: HOME (All Categories) -->
-    <section id="view-home" class="space-y-4">
-      <div class="flex items-center justify-between gap-3">
+    <!-- LIVE STATUS & WAKE-TIME ANCHOR -->
+    <section class="border border-zinc-200 rounded-2xl p-4 sm:p-5 bg-white space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Resource Categories</h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Expand any category to search links and save favourites.</p>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-zinc-500">Anchor Your Day</p>
+          <h1 class="text-xl font-bold tracking-tight mt-0.5">Universal Daily Routine</h1>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="expand-all-btn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-colors">Expand all</button>
-          <button id="collapse-all-btn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-colors">Collapse all</button>
+        <div class="flex items-center gap-2 bg-zinc-100 px-3 py-2 rounded-xl">
+          <label for="wakeTimeInput" class="text-xs font-semibold text-zinc-700 whitespace-nowrap">Wake-up:</label>
+          <input type="time" id="wakeTimeInput" value="06:00"
+                 class="bg-white border border-zinc-300 rounded-lg px-2 py-1 text-sm font-bold text-black focus:outline-none focus:border-black" />
         </div>
       </div>
 
-      <!-- Categories Container -->
-      <div id="categories-container" class="grid grid-cols-1 gap-4"></div>
+      <!-- Current Active Block Indicator -->
+      <div id="liveBanner" class="bg-black text-white rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Current Block</div>
+          <div id="currentBlockTitle" class="text-base font-bold mt-0.5">Loading schedule...</div>
+          <div id="currentBlockMeta" class="text-xs text-zinc-300 mt-0.5"></div>
+        </div>
+        <div class="text-left sm:text-right">
+          <div id="clockDisplay" class="text-lg font-mono font-bold">00:00</div>
+          <div id="progressText" class="text-[11px] text-zinc-400"></div>
+        </div>
+      </div>
 
-      <!-- Empty Search State -->
-      <div id="home-empty-state" class="hidden glass-panel rounded-3xl p-10 text-center">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-2xl mb-3">🔍</div>
-        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">No matching resources found</h3>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try a different keyword or clear your search filter.</p>
-        <button id="reset-filters-btn" class="mt-4 px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition-colors">Reset Search</button>
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 bg-zinc-200 rounded-full overflow-hidden">
+        <div id="dayProgressBar" class="h-full bg-black transition-all duration-500" style="width: 0%"></div>
+      </div>
+
+      <!-- Profession Presets -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
+        <span class="text-[11px] font-semibold text-zinc-500 shrink-0 mr-1">Presets:</span>
+        <button data-wake="06:30" class="preset-btn shrink-0 text-xs font-medium px-3 py-1.5 rounded-full border border-zinc-300 hover:border-black hover:bg-black hover:text-white transition">9-to-5 (06:30)</button>
+        <button data-wake="05:30" class="preset-btn shrink-0 text-xs font-medium px-3 py-1.5 rounded-full border border-zinc-300 hover:border-black hover:bg-black hover:text-white transition">Builder / Freelance (05:30)</button>
+        <button data-wake="07:00" class="preset-btn shrink-0 text-xs font-medium px-3 py-1.5 rounded-full border border-zinc-300 hover:border-black hover:bg-black hover:text-white transition">Student (07:00)</button>
+        <button data-wake="14:00" class="preset-btn shrink-0 text-xs font-medium px-3 py-1.5 rounded-full border border-zinc-300 hover:border-black hover:bg-black hover:text-white transition">Night Shift (14:00)</button>
       </div>
     </section>
 
-    <!-- VIEW 2: FAVOURITES -->
-    <section id="view-favourites" class="hidden space-y-6">
-      <div>
-        <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Your Favourites</h2>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Saved locally on your device for instant access anytime.</p>
-      </div>
-      <div id="favourites-container" class="space-y-6"></div>
-    </section>
-
-    <!-- VIEW 3: NOTIFICATIONS -->
-    <section id="view-notifications" class="hidden space-y-4">
+    <!-- TOP 3 NON-NEGOTIABLES -->
+    <section class="border border-zinc-200 rounded-2xl p-4 sm:p-5 bg-white space-y-3">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Notifications & Updates</h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Platform updates, scholarship reminders, and new student tools.</p>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-black">Top 3 Non-Negotiables</h2>
+          <p class="text-xs text-zinc-500">Define what makes today a win during Block 2 (Daily Calibration).</p>
         </div>
-        <button id="mark-all-read-btn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-50 dark:bg-brand-600/15 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-500/30 hover:bg-brand-100 transition-colors">
-          Mark all as read
-        </button>
+        <button id="clearTop3Btn" class="text-[11px] font-semibold text-zinc-500 hover:text-black underline">Reset</button>
       </div>
-      <div id="notifications-container" class="space-y-3"></div>
+      <div class="space-y-2" id="top3Container"></div>
     </section>
 
+    <!-- 12 ROUTINE BLOCKS -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-black">Daily Timetable (12 Blocks)</h2>
+        <button id="resetChecksBtn" class="text-[11px] font-semibold text-zinc-500 hover:text-black underline">Reset Checkboxes</button>
+      </div>
+      <div id="timetableList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- 3 CORE RULES -->
+    <section class="border border-zinc-200 rounded-2xl p-4 sm:p-5 bg-zinc-50 space-y-2.5">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-black">3 Rules That Keep It From Breaking</h2>
+      <ol class="list-decimal list-inside text-xs text-zinc-700 space-y-1.5 leading-relaxed">
+        <li><strong class="text-black">Protect the first 45 minutes:</strong> Avoid messages and feeds until after Ignition.</li>
+        <li><strong class="text-black">Batch interruptions:</strong> Keep emails, chats, and admin inside Block 5 to protect focus.</li>
+        <li><strong class="text-black">Never miss the wrap-up:</strong> Write tomorrow's Top 3 in Block 8 to eliminate morning decision fatigue.</li>
+      </ol>
+    </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="mt-12 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/60 backdrop-blur-md safe-pb">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
-      <!-- Stacked Branding in Footer -->
+  <!-- FOOTER -->
+  <footer class="border-t border-zinc-200 bg-white mt-10">
+    <div class="max-w-3xl mx-auto px-4 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center shrink-0 shadow-sm">
-          <svg viewBox="0 0 100 100" class="w-7 h-7" aria-hidden="true">
-            <g transform="translate(50,50)" fill="#FFFFFF">
-              <ellipse cx="0" cy="-17" rx="9.5" ry="14.5" transform="rotate(0)" />
-              <ellipse cx="0" cy="-17" rx="9.5" ry="14.5" transform="rotate(72)" />
-              <ellipse cx="0" cy="-17" rx="9.5" ry="14.5" transform="rotate(144)" />
-              <ellipse cx="0" cy="-17" rx="9.5" ry="14.5" transform="rotate(216)" />
-              <ellipse cx="0" cy="-17" rx="9.5" ry="14.5" transform="rotate(288)" />
-              <circle cx="0" cy="0" r="8" fill="#FFFFFF" />
-            </g>
-          </svg>
+        <div class="w-9 h-9 rounded-lg bg-black flex items-center justify-center shrink-0">
+          <span class="w-3.5 h-3.5 rounded-full bg-white block"></span>
         </div>
-        <div class="flex flex-col leading-none">
-          <span class="font-display font-extrabold text-lg text-slate-900 dark:text-white">Arcknowledge</span>
-          <span class="text-[11px] font-semibold tracking-wider uppercase text-brand-600 dark:text-brand-500 mt-0.5">Student Kit</span>
+        <div class="leading-tight">
+          <div class="text-sm font-extrabold tracking-tight text-black">Arcknowledge</div>
+          <div class="text-xs font-medium tracking-wide text-zinc-500">Assumption</div>
         </div>
       </div>
 
-      <!-- Legal Links -->
-      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">
-        <button data-legal="privacy" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Privacy Policy</button>
-        <button data-legal="terms-use" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Terms of Use</button>
-        <button data-legal="terms-conditions" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Terms &amp; Conditions</button>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-zinc-600">
+        <button data-modal="privacy" class="open-modal-btn hover:text-black underline underline-offset-2">Privacy Policy</button>
+        <button data-modal="tou" class="open-modal-btn hover:text-black underline underline-offset-2">Terms of Use</button>
+        <button data-modal="tc" class="open-modal-btn hover:text-black underline underline-offset-2">Terms &amp; Conditions</button>
       </div>
-
-      <!-- Copyright -->
-      <p class="text-xs text-slate-500 dark:text-slate-500 text-center md:text-right">
-        &copy; 2026 Arcknowledge - Student Kit. All rights reserved.
-      </p>
+    </div>
+    <div class="max-w-3xl mx-auto px-4 pb-6 text-[11px] text-zinc-400">
+      &copy; <span id="yearSpan"></span> Arcknowledge – Assumption. All data is stored locally on your device.
     </div>
   </footer>
 
-  <!-- Floating Pill Bottom Navigation -->
-  <nav aria-label="Bottom Navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40">
-    <div class="glass-panel rounded-full px-2 py-1.5 flex items-center gap-1 shadow-2xl shadow-slate-900/15 dark:shadow-black/50 border border-white/70 dark:border-slate-700/70">
-      <button data-tab="home" class="bottom-tab flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-brand-600 text-white shadow-md shadow-brand-600/30">
-        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10"/></svg>
-        <span>Home</span>
-      </button>
-
-      <button data-tab="favourites" class="bottom-tab flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/60">
-        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
-        <span>Favourites</span>
-      </button>
-
-      <button data-tab="notifications" class="bottom-tab relative flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/60">
-        <span class="relative flex">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-          <span id="notif-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white dark:ring-slate-900">0</span>
-        </span>
-        <span>Notifications</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Accessible Legal Modal -->
-  <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-    <div class="w-full max-w-2xl max-h-[85vh] rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden">
-      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <h3 id="legal-modal-title" class="font-display font-bold text-lg text-slate-900 dark:text-white">Legal Information</h3>
-        <button id="close-legal-modal" aria-label="Close modal" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+  <!-- LEGAL / INSTALL MODAL -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white border border-zinc-200 rounded-2xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-zinc-200 flex items-center justify-between">
+        <h3 id="modalTitle" class="text-base font-bold text-black">Modal Title</h3>
+        <button id="closeModalBtn" class="w-8 h-8 rounded-full hover:bg-zinc-100 flex items-center justify-center text-lg font-bold leading-none">&times;</button>
       </div>
-      <div id="legal-modal-body" class="p-6 overflow-y-auto text-sm leading-relaxed text-slate-600 dark:text-slate-300 space-y-4"></div>
-      <div class="px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 flex justify-end">
-        <button id="ack-legal-modal" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors">Close</button>
+      <div id="modalBody" class="px-5 py-4 overflow-y-auto text-xs text-zinc-700 leading-relaxed space-y-3"></div>
+      <div class="px-5 py-3 border-t border-zinc-200 flex justify-end bg-zinc-50">
+        <button id="modalDoneBtn" class="px-4 py-1.5 text-xs font-semibold rounded-full bg-black text-white hover:bg-zinc-800">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Container -->
-  <div id="toast-root" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
-
-  <!-- Application Script -->
   <script>
-    (() => {
-      'use strict';
+    // ---------- PWA MANIFEST & SERVICE WORKER ----------
+    (function setupPWA() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#000000"/><circle cx="256" cy="256" r="120" fill="#ffffff"/></svg>`;
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
 
-      // ============================================================
-      // 1. PWA MANIFEST (INLINE BLOB) & SERVICE WORKER REGISTRATION
-      // ============================================================
-      const ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#DC2626"/><g transform="translate(50,50)" fill="#FFFFFF"><ellipse cx="0" cy="-16" rx="9" ry="14" transform="rotate(0)"/><ellipse cx="0" cy="-16" rx="9" ry="14" transform="rotate(72)"/><ellipse cx="0" cy="-16" rx="9" ry="14" transform="rotate(144)"/><ellipse cx="0" cy="-16" rx="9" ry="14" transform="rotate(216)"/><ellipse cx="0" cy="-16" rx="9" ry="14" transform="rotate(288)"/><circle cx="0" cy="0" r="8" fill="#FFFFFF"/></g></svg>`;
-      const ICON_DATA_URI = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(ICON_SVG)}`;
-
-      try {
-        const manifestObj = {
-          name: 'Arcknowledge - Student Kit',
-          short_name: 'Student Kit',
-          description: 'A global directory and resource hub designed for students worldwide.',
-          start_url: '.',
-          display: 'standalone',
-          background_color: '#0F172A',
-          theme_color: '#DC2626',
-          icons: [
-            { src: ICON_DATA_URI, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-            { src: ICON_DATA_URI, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-          ]
-        };
-        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-        const manifestLink = document.createElement('link');
-        manifestLink.rel = 'manifest';
-        manifestLink.href = URL.createObjectURL(manifestBlob);
-        document.head.appendChild(manifestLink);
-      } catch (e) {
-        console.warn('Manifest initialization skipped:', e);
-      }
-
-      // Register Service Worker via Blob URL with graceful fallback
-      if ('serviceWorker' in navigator) {
-        try {
-          const swCode = `
-            const CACHE = 'arcknowledge-student-kit-v1';
-            self.addEventListener('install', (e) => {
-              self.skipWaiting();
-            });
-            self.addEventListener('activate', (e) => {
-              e.waitUntil(self.clients.claim());
-            });
-            self.addEventListener('fetch', (e) => {
-              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-            });
-          `;
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-        } catch (err) {
-          // Single-file fallback on restricted origins (e.g. file://)
-        }
-      }
-
-      let deferredPrompt = null;
-      const installBtn = document.getElementById('pwa-install-btn');
-      const heroInstallBtn = document.getElementById('hero-install-btn');
-
-      async function handleInstallClick() {
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          await deferredPrompt.userChoice;
-          deferredPrompt = null;
-          installBtn.classList.add('hidden');
-        } else {
-          showToast('To install: tap Share → Add to Home Screen');
-        }
-      }
-
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        installBtn.classList.remove('hidden');
-        installBtn.classList.add('inline-flex');
-      });
-      installBtn.addEventListener('click', handleInstallClick);
-      heroInstallBtn.addEventListener('click', handleInstallClick);
-
-      // ============================================================
-      // 2. ALL 195 RECOGNIZED COUNTRIES
-      // ============================================================
-      const COUNTRIES = [
-        { code: 'GLOBAL', name: 'Global / All Countries', flag: '🌍' },
-        { code: 'AF', name: 'Afghanistan', flag: '🇦🇫' },
-        { code: 'AL', name: 'Albania', flag: '🇦🇱' },
-        { code: 'DZ', name: 'Algeria', flag: '🇩🇿' },
-        { code: 'AD', name: 'Andorra', flag: '🇦🇩' },
-        { code: 'AO', name: 'Angola', flag: '🇦🇴' },
-        { code: 'AG', name: 'Antigua and Barbuda', flag: '🇦🇬' },
-        { code: 'AR', name: 'Argentina', flag: '🇦🇷' },
-        { code: 'AM', name: 'Armenia', flag: '🇦🇲' },
-        { code: 'AU', name: 'Australia', flag: '🇦🇺' },
-        { code: 'AT', name: 'Austria', flag: '🇦🇹' },
-        { code: 'AZ', name: 'Azerbaijan', flag: '🇦🇿' },
-        { code: 'BS', name: 'Bahamas', flag: '🇧🇸' },
-        { code: 'BH', name: 'Bahrain', flag: '🇧🇭' },
-        { code: 'BD', name: 'Bangladesh', flag: '🇧🇩' },
-        { code: 'BB', name: 'Barbados', flag: '🇧🇧' },
-        { code: 'BY', name: 'Belarus', flag: '🇧🇾' },
-        { code: 'BE', name: 'Belgium', flag: '🇧🇪' },
-        { code: 'BZ', name: 'Belize', flag: '🇧🇿' },
-        { code: 'BJ', name: 'Benin', flag: '🇧🇯' },
-        { code: 'BT', name: 'Bhutan', flag: '🇧🇹' },
-        { code: 'BO', name: 'Bolivia', flag: '🇧🇴' },
-        { code: 'BA', name: 'Bosnia and Herzegovina', flag: '🇧🇦' },
-        { code: 'BW', name: 'Botswana', flag: '🇧🇼' },
-        { code: 'BR', name: 'Brazil', flag: '🇧🇷' },
-        { code: 'BN', name: 'Brunei', flag: '🇧🇳' },
-        { code: 'BG', name: 'Bulgaria', flag: '🇧🇬' },
-        { code: 'BF', name: 'Burkina Faso', flag: '🇧🇫' },
-        { code: 'BI', name: 'Burundi', flag: '🇧🇮' },
-        { code: 'CV', name: 'Cabo Verde', flag: '🇨🇻' },
-        { code: 'KH', name: 'Cambodia', flag: '🇰🇭' },
-        { code: 'CM', name: 'Cameroon', flag: '🇨🇲' },
-        { code: 'CA', name: 'Canada', flag: '🇨🇦' },
-        { code: 'CF', name: 'Central African Republic', flag: 'CF' },
-        { code: 'TD', name: 'Chad', flag: '🇹🇩' },
-        { code: 'CL', name: 'Chile', flag: '🇨🇱' },
-        { code: 'CN', name: 'China', flag: '🇨🇳' },
-        { code: 'CO', name: 'Colombia', flag: '🇨🇴' },
-        { code: 'KM', name: 'Comoros', flag: '🇰🇲' },
-        { code: 'CG', name: 'Congo (Congo-Brazzaville)', flag: '🇨🇬' },
-        { code: 'CR', name: 'Costa Rica', flag: '🇨🇷' },
-        { code: 'CI', name: "Côte d'Ivoire", flag: '🇨🇮' },
-        { code: 'HR', name: 'Croatia', flag: '🇭🇷' },
-        { code: 'CU', name: 'Cuba', flag: '🇨🇺' },
-        { code: 'CY', name: 'Cyprus', flag: '🇨🇾' },
-        { code: 'CZ', name: 'Czechia', flag: '🇨🇿' },
-        { code: 'CD', name: 'Democratic Republic of the Congo', flag: '🇨🇩' },
-        { code: 'DK', name: 'Denmark', flag: '🇩🇰' },
-        { code: 'DJ', name: 'Djibouti', flag: '🇩🇯' },
-        { code: 'DM', name: 'Dominica', flag: '🇩🇲' },
-        { code: 'DO', name: 'Dominican Republic', flag: '🇩🇴' },
-        { code: 'EC', name: 'Ecuador', flag: '🇪🇨' },
-        { code: 'EG', name: 'Egypt', flag: '🇪🇬' },
-        { code: 'SV', name: 'El Salvador', flag: '🇸🇻' },
-        { code: 'GQ', name: 'Equatorial Guinea', flag: '🇬🇶' },
-        { code: 'ER', name: 'Eritrea', flag: '🇪🇷' },
-        { code: 'EE', name: 'Estonia', flag: '🇪🇪' },
-        { code: 'SZ', name: 'Eswatini', flag: '🇸🇿' },
-        { code: 'ET', name: 'Ethiopia', flag: '🇪🇹' },
-        { code: 'FJ', name: 'Fiji', flag: '🇫🇯' },
-        { code: 'FI', name: 'Finland', flag: '🇫🇮' },
-        { code: 'FR', name: 'France', flag: '🇫🇷' },
-        { code: 'GA', name: 'Gabon', flag: '🇬🇦' },
-        { code: 'GM', name: 'Gambia', flag: '🇬🇲' },
-        { code: 'GE', name: 'Georgia', flag: '🇬🇪' },
-        { code: 'DE', name: 'Germany', flag: '🇩🇪' },
-        { code: 'GH', name: 'Ghana', flag: '🇬🇭' },
-        { code: 'GR', name: 'Greece', flag: '🇬🇷' },
-        { code: 'GD', name: 'Grenada', flag: '🇬🇩' },
-        { code: 'GT', name: 'Guatemala', flag: '🇬🇹' },
-        { code: 'GN', name: 'Guinea', flag: '🇬🇳' },
-        { code: 'GW', name: 'Guinea-Bissau', flag: '🇬🇼' },
-        { code: 'GY', name: 'Guyana', flag: '🇬🇾' },
-        { code: 'HT', name: 'Haiti', flag: '🇭🇹' },
-        { code: 'HN', name: 'Honduras', flag: '🇭🇳' },
-        { code: 'HU', name: 'Hungary', flag: '🇭🇺' },
-        { code: 'IS', name: 'Iceland', flag: '🇮🇸' },
-        { code: 'IN', name: 'India', flag: '🇮🇳' },
-        { code: 'ID', name: 'Indonesia', flag: '🇮🇩' },
-        { code: 'IR', name: 'Iran', flag: '🇮🇷' },
-        { code: 'IQ', name: 'Iraq', flag: '🇮🇶' },
-        { code: 'IE', name: 'Ireland', flag: '🇮🇪' },
-        { code: 'IL', name: 'Israel', flag: '🇮🇱' },
-        { code: 'IT', name: 'Italy', flag: '🇮🇹' },
-        { code: 'JM', name: 'Jamaica', flag: '🇯🇲' },
-        { code: 'JP', name: 'Japan', flag: '🇯🇵' },
-        { code: 'JO', name: 'Jordan', flag: '🇯🇴' },
-        { code: 'KZ', name: 'Kazakhstan', flag: '🇰🇿' },
-        { code: 'KE', name: 'Kenya', flag: '🇰🇪' },
-        { code: 'KI', name: 'Kiribati', flag: '🇰🇮' },
-        { code: 'KW', name: 'Kuwait', flag: '🇰🇼' },
-        { code: 'KG', name: 'Kyrgyzstan', flag: '🇰🇬' },
-        { code: 'LA', name: 'Laos', flag: '🇱🇦' },
-        { code: 'LV', name: 'Latvia', flag: '🇱🇻' },
-        { code: 'LB', name: 'Lebanon', flag: '🇱🇧' },
-        { code: 'LS', name: 'Lesotho', flag: '🇱🇸' },
-        { code: 'LR', name: 'Liberia', flag: '🇱🇷' },
-        { code: 'LY', name: 'Libya', flag: '🇱🇾' },
-        { code: 'LI', name: 'Liechtenstein', flag: '🇱🇮' },
-        { code: 'LT', name: 'Lithuania', flag: '🇱🇹' },
-        { code: 'LU', name: 'Luxembourg', flag: '🇱🇺' },
-        { code: 'MG', name: 'Madagascar', flag: '🇲🇬' },
-        { code: 'MW', name: 'Malawi', flag: '🇲🇼' },
-        { code: 'MY', name: 'Malaysia', flag: '🇲🇾' },
-        { code: 'MV', name: 'Maldives', flag: '🇲🇻' },
-        { code: 'ML', name: 'Mali', flag: '🇲🇱' },
-        { code: 'MT', name: 'Malta', flag: '🇲🇹' },
-        { code: 'MH', name: 'Marshall Islands', flag: '🇲🇭' },
-        { code: 'MR', name: 'Mauritania', flag: '🇲🇷' },
-        { code: 'MU', name: 'Mauritius', flag: '🇲🇺' },
-        { code: 'MX', name: 'Mexico', flag: '🇲🇽' },
-        { code: 'FM', name: 'Micronesia', flag: '🇫🇲' },
-        { code: 'MD', name: 'Moldova', flag: '🇲🇩' },
-        { code: 'MC', name: 'Monaco', flag: '🇲🇨' },
-        { code: 'MN', name: 'Mongolia', flag: '🇲🇳' },
-        { code: 'ME', name: 'Montenegro', flag: '🇲🇪' },
-        { code: 'MA', name: 'Morocco', flag: '🇲🇦' },
-        { code: 'MZ', name: 'Mozambique', flag: '🇲🇿' },
-        { code: 'MM', name: 'Myanmar', flag: '🇲🇲' },
-        { code: 'NA', name: 'Namibia', flag: '🇳🇦' },
-        { code: 'NR', name: 'Nauru', flag: '🇳🇷' },
-        { code: 'NP', name: 'Nepal', flag: '🇳🇵' },
-        { code: 'NL', name: 'Netherlands', flag: '🇳🇱' },
-        { code: 'NZ', name: 'New Zealand', flag: '🇳🇿' },
-        { code: 'NI', name: 'Nicaragua', flag: '🇳🇮' },
-        { code: 'NE', name: 'Niger', flag: '🇳🇪' },
-        { code: 'NG', name: 'Nigeria', flag: '🇳🇬' },
-        { code: 'KP', name: 'North Korea', flag: '🇰🇵' },
-        { code: 'MK', name: 'North Macedonia', flag: '🇲🇰' },
-        { code: 'NO', name: 'Norway', flag: '🇳🇴' },
-        { code: 'OM', name: 'Oman', flag: '🇴🇲' },
-        { code: 'PK', name: 'Pakistan', flag: '🇵🇰' },
-        { code: 'PW', name: 'Palau', flag: '🇵🇼' },
-        { code: 'PS', name: 'Palestine', flag: '🇵🇸' },
-        { code: 'PA', name: 'Panama', flag: '🇵🇦' },
-        { code: 'PG', name: 'Papua New Guinea', flag: '🇵🇬' },
-        { code: 'PY', name: 'Paraguay', flag: '🇵🇾' },
-        { code: 'PE', name: 'Peru', flag: '🇵🇪' },
-        { code: 'PH', name: 'Philippines', flag: '🇵🇭' },
-        { code: 'PL', name: 'Poland', flag: '🇵🇱' },
-        { code: 'PT', name: 'Portugal', flag: '🇵🇹' },
-        { code: 'QA', name: 'Qatar', flag: '🇶🇦' },
-        { code: 'RO', name: 'Romania', flag: '🇷🇴' },
-        { code: 'RU', name: 'Russia', flag: '🇷🇺' },
-        { code: 'RW', name: 'Rwanda', flag: '🇷🇼' },
-        { code: 'KN', name: 'Saint Kitts and Nevis', flag: '🇰🇳' },
-        { code: 'LC', name: 'Saint Lucia', flag: '🇱🇨' },
-        { code: 'VC', name: 'Saint Vincent and the Grenadines', flag: '🇻🇨' },
-        { code: 'WS', name: 'Samoa', flag: '🇼🇸' },
-        { code: 'SM', name: 'San Marino', flag: '🇸🇲' },
-        { code: 'ST', name: 'São Tomé and Príncipe', flag: '🇸🇹' },
-        { code: 'SA', name: 'Saudi Arabia', flag: '🇸🇦' },
-        { code: 'SN', name: 'Senegal', flag: '🇸🇳' },
-        { code: 'RS', name: 'Serbia', flag: '🇷🇸' },
-        { code: 'SC', name: 'Seychelles', flag: '🇸🇨' },
-        { code: 'SL', name: 'Sierra Leone', flag: '🇸🇱' },
-        { code: 'SG', name: 'Singapore', flag: '🇸🇬' },
-        { code: 'SK', name: 'Slovakia', flag: '🇸🇰' },
-        { code: 'SI', name: 'Slovenia', flag: '🇸🇮' },
-        { code: 'SB', name: 'Solomon Islands', flag: '🇸🇧' },
-        { code: 'SO', name: 'Somalia', flag: '🇸🇴' },
-        { code: 'ZA', name: 'South Africa', flag: '🇿🇦' },
-        { code: 'KR', name: 'South Korea', flag: '🇰🇷' },
-        { code: 'SS', name: 'South Sudan', flag: '🇸🇸' },
-        { code: 'ES', name: 'Spain', flag: '🇪🇸' },
-        { code: 'LK', name: 'Sri Lanka', flag: '🇱🇰' },
-        { code: 'SD', name: 'Sudan', flag: '🇸🇩' },
-        { code: 'SR', name: 'Suriname', flag: '🇸🇷' },
-        { code: 'SE', name: 'Sweden', flag: '🇸🇪' },
-        { code: 'CH', name: 'Switzerland', flag: '🇨🇭' },
-        { code: 'SY', name: 'Syria', flag: '🇸🇾' },
-        { code: 'TJ', name: 'Tajikistan', flag: '🇹🇯' },
-        { code: 'TZ', name: 'Tanzania', flag: '🇹🇿' },
-        { code: 'TH', name: 'Thailand', flag: '🇹🇭' },
-        { code: 'TL', name: 'Timor-Leste', flag: '🇹🇱' },
-        { code: 'TG', name: 'Togo', flag: '🇹🇬' },
-        { code: 'TO', name: 'Tonga', flag: '🇹🇴' },
-        { code: 'TT', name: 'Trinidad and Tobago', flag: '🇹🇹' },
-        { code: 'TN', name: 'Tunisia', flag: '🇹🇳' },
-        { code: 'TR', name: 'Turkey', flag: '🇹🇷' },
-        { code: 'TM', name: 'Turkmenistan', flag: '🇹🇲' },
-        { code: 'TV', name: 'Tuvalu', flag: '🇹🇻' },
-        { code: 'UG', name: 'Uganda', flag: '🇺🇬' },
-        { code: 'UA', name: 'Ukraine', flag: '🇺🇦' },
-        { code: 'AE', name: 'United Arab Emirates', flag: '🇦🇪' },
-        { code: 'GB', name: 'United Kingdom', flag: '🇬🇧' },
-        { code: 'US', name: 'United States', flag: '🇺🇸' },
-        { code: 'UY', name: 'Uruguay', flag: '🇺🇾' },
-        { code: 'UZ', name: 'Uzbekistan', flag: '🇺🇿' },
-        { code: 'VU', name: 'Vanuatu', flag: '🇻🇺' },
-        { code: 'VA', name: 'Vatican City', flag: '🇻🇦' },
-        { code: 'VE', name: 'Venezuela', flag: '🇻🇪' },
-        { code: 'VN', name: 'Vietnam', flag: '🇻🇳' },
-        { code: 'YE', name: 'Yemen', flag: '🇾🇪' },
-        { code: 'ZM', name: 'Zambia', flag: '🇿🇲' },
-        { code: 'ZW', name: 'Zimbabwe', flag: '🇿🇼' }
-      ];
-
-      // ============================================================
-      // 3. 11 REQUIRED CATEGORIES & GLOBAL + REGIONAL DATASETS
-      // ============================================================
-      const CATEGORIES = [
-        {
-          id: 'education',
-          title: 'Education & Academics',
-          subtitle: 'Universities, public & private colleges, and libraries',
-          icon: '🎓',
-          color: 'from-red-500 to-rose-600'
-        },
-        {
-          id: 'funding',
-          title: 'Funding & Supplies',
-          subtitle: 'Bursaries, scholarships, textbooks, laptops, stationery & calculators',
-          icon: '📚',
-          color: 'from-amber-500 to-orange-600'
-        },
-        {
-          id: 'accommodation',
-          title: 'Accommodation & Living',
-          subtitle: 'Student residences, furniture, appliances, housing & property',
-          icon: '🏠',
-          color: 'from-emerald-500 to-teal-600'
-        },
-        {
-          id: 'lifestyle',
-          title: 'Food, Retail & Lifestyle',
-          subtitle: 'Groceries, clothing, malls, restaurants, salons & gyms',
-          icon: '🛍️',
-          color: 'from-pink-500 to-rose-500'
-        },
-        {
-          id: 'productivity',
-          title: 'Productivity & Tech',
-          subtitle: 'Timetables, calendars, search engines, AI assistants, social & collab tools',
-          icon: '⚡',
-          color: 'from-blue-500 to-indigo-600'
-        },
-        {
-          id: 'transport',
-          title: 'Transport & Automotive',
-          subtitle: 'Public transport, Uber, Bolt, inDrive, car dealerships & rentals',
-          icon: '🚗',
-          color: 'from-cyan-500 to-sky-600'
-        },
-        {
-          id: 'finance',
-          title: 'Finance & Business',
-          subtitle: 'Banks, investing, savings & company registration portals',
-          icon: '💳',
-          color: 'from-violet-500 to-purple-600'
-        },
-        {
-          id: 'entertainment',
-          title: 'Entertainment & Media',
-          subtitle: 'Music & movie streaming, FM radio stations & gaming platforms',
-          icon: '🎧',
-          color: 'from-fuchsia-500 to-pink-600'
-        },
-        {
-          id: 'events',
-          title: 'Events & Networking',
-          subtitle: 'Expos, seminars, webinars, festivals, clubs & campus events',
-          icon: '🎪',
-          color: 'from-orange-500 to-red-500'
-        },
-        {
-          id: 'health',
-          title: 'Health & Safety',
-          subtitle: 'Hospitals, clinics, pharmacies & emergency contacts',
-          icon: '🏥',
-          color: 'from-teal-500 to-emerald-600'
-        },
-        {
-          id: 'careers',
-          title: 'Careers',
-          subtitle: 'Free CV builders, internship directories & job portals',
-          icon: '💼',
-          color: 'from-slate-600 to-slate-800'
-        }
-      ];
-
-      // Global baseline entries (available for all 195 countries)
-      const GLOBAL_DATA = {
-        education: [
-          { name: 'MIT OpenCourseWare', tag: 'University', desc: 'Free online course materials from MIT', url: 'https://ocw.mit.edu' },
-          { name: 'Coursera', tag: 'Online Learning', desc: 'University courses, certificates & degrees', url: 'https://www.coursera.org' },
-          { name: 'edX', tag: 'University', desc: 'Open online courses from top institutions', url: 'https://www.edx.org' },
-          { name: 'Khan Academy', tag: 'Free College Prep', desc: 'Free courses in math, science & humanities', url: 'https://www.khanacademy.org' },
-          { name: 'Open Library', tag: 'Library', desc: 'Millions of free borrowable e-books', url: 'https://openlibrary.org' },
-          { name: 'Google Scholar', tag: 'Library', desc: 'Search scholarly literature & theses', url: 'https://scholar.google.com' },
-          { name: 'Project Gutenberg', tag: 'Library', desc: 'Over 70,000 free classic e-books', url: 'https://www.gutenberg.org' },
-          { name: 'DOAJ', tag: 'Library', desc: 'Directory of Open Access Journals', url: 'https://doaj.org' }
-        ],
-        funding: [
-          { name: 'Scholarships.com', tag: 'Bursaries', desc: 'Global scholarship & grant search engine', url: 'https://www.scholarships.com' },
-          { name: 'Chevening Scholarships', tag: 'Scholarship', desc: 'UK government global scholarships', url: 'https://www.chevening.org' },
-          { name: 'OpenStax', tag: 'Textbooks', desc: 'Free peer-reviewed college textbooks', url: 'https://openstax.org' },
-          { name: 'Amazon Textbooks', tag: 'Textbooks', desc: 'Buy or rent academic textbooks globally', url: 'https://www.amazon.com/b?node=465600' },
-          { name: 'Dell Student Discounts', tag: 'Laptops', desc: 'Student pricing on laptops & accessories', url: 'https://www.dell.com/en-us/lp/student-discounts' },
-          { name: 'Desmos Graphing Calculator', tag: 'Calculator', desc: 'Free online graphing & scientific calculator', url: 'https://www.desmos.com/calculator' },
-          { name: 'Wolfram Alpha', tag: 'Calculator', desc: 'Computational knowledge & step-by-step math', url: 'https://www.wolframalpha.com' },
-          { name: 'Goodbudget', tag: 'Budget App', desc: 'Envelope-based student budgeting app', url: 'https://goodbudget.com' }
-        ],
-        accommodation: [
-          { name: 'Amber Student', tag: 'Student Housing', desc: 'Verified student accommodations worldwide', url: 'https://amberstudent.com' },
-          { name: 'Uniplaces', tag: 'Student Housing', desc: 'Mid- to long-term student rentals', url: 'https://www.uniplaces.com' },
-          { name: 'IKEA', tag: 'Furniture', desc: 'Affordable dorm & apartment furniture', url: 'https://www.ikea.com' },
-          { name: 'Airbnb Long-Term', tag: 'Housing', desc: 'Monthly furnished stays for students', url: 'https://www.airbnb.com' }
-        ],
-        lifestyle: [
-          { name: 'ASOS Student Discount', tag: 'Clothing', desc: 'Apparel & student fashion discounts', url: 'https://www.asos.com' },
-          { name: 'UNiDAYS', tag: 'Discounts', desc: 'Verified student discounts across brands', url: 'https://www.myunidays.com' },
-          { name: 'Student Beans', tag: 'Discounts', desc: 'Food, retail, tech & travel student perks', url: 'https://www.studentbeans.com' },
-          { name: 'Booksy', tag: 'Salons & Barbers', desc: 'Book nearby salons and barbershops', url: 'https://booksy.com' },
-          { name: 'TripAdvisor Dining', tag: 'Malls & Food', desc: 'Discover top-rated campus restaurants', url: 'https://www.tripadvisor.com' },
-          { name: 'Anytime Fitness', tag: 'Gym', desc: '24/7 global gym membership access', url: 'https://www.anytimefitness.com' }
-        ],
-        productivity: [
-          { name: 'Google Calendar', tag: 'Timetable', desc: 'Free schedules, reminders & class sync', url: 'https://calendar.google.com' },
-          { name: 'MyStudyLife', tag: 'Timetable', desc: 'Free class timetable & exam planner', url: 'https://www.mystudylife.com' },
-          { name: 'Notion', tag: 'Collaboration', desc: 'Notes, wikis, tasks & group projects', url: 'https://www.notion.so' },
-          { name: 'Trello', tag: 'Collaboration', desc: 'Visual Kanban boards for group assignments', url: 'https://trello.com' },
-          { name: 'GitHub', tag: 'Collaboration', desc: 'Code hosting & Student Developer Pack', url: 'https://education.github.com' },
-          { name: 'Zoom', tag: 'Video Conf', desc: 'Video meetings, lectures & study rooms', url: 'https://zoom.us' },
-          { name: 'Google Meet', tag: 'Video Conf', desc: 'Free browser-based video calls', url: 'https://meet.google.com' },
-          { name: 'Microsoft Teams', tag: 'Video Conf', desc: 'Campus chat, channels & video calls', url: 'https://www.microsoft.com/en-us/microsoft-teams/group-chat-software' },
-          { name: 'Google Search', tag: 'Search Engine', desc: 'Web search & quick research tools', url: 'https://www.google.com' },
-          { name: 'DuckDuckGo', tag: 'Search Engine', desc: 'Privacy-first web search engine', url: 'https://duckduckgo.com' },
-          { name: 'Gemini', tag: 'AI Assistant', desc: 'Google AI for study, writing & coding', url: 'https://gemini.google.com' },
-          { name: 'ChatGPT', tag: 'AI Assistant', desc: 'Conversational AI tutor & assistant', url: 'https://chatgpt.com' },
-          { name: 'Perplexity AI', tag: 'AI Assistant', desc: 'AI answer engine with live citations', url: 'https://www.perplexity.ai' },
-          { name: 'LinkedIn', tag: 'Social Media', desc: 'Professional networking for students', url: 'https://www.linkedin.com' },
-          { name: 'Discord', tag: 'Social Media', desc: 'Student study servers & voice rooms', url: 'https://discord.com' }
-        ],
-        transport: [
-          { name: 'Uber', tag: 'Ride-Hailing', desc: 'Global ride-hailing & Uber Eats', url: 'https://www.uber.com' },
-          { name: 'Bolt', tag: 'Ride-Hailing', desc: 'Affordable rides, scooters & delivery', url: 'https://bolt.eu' },
-          { name: 'inDrive', tag: 'Ride-Hailing', desc: 'Negotiate your fare directly with drivers', url: 'https://indrive.com' },
-          { name: 'Google Maps Transit', tag: 'Public Transport', desc: 'Live bus, train & walking directions', url: 'https://maps.google.com' },
-          { name: 'Rentalcars.com', tag: 'Car Rental', desc: 'Compare car rental rates worldwide', url: 'https://www.rentalcars.com' }
-        ],
-        finance: [
-          { name: 'Wise', tag: 'Banking & Transfers', desc: 'Low-fee international student transfers', url: 'https://wise.com' },
-          { name: 'Revolut', tag: 'Banking', desc: 'Multi-currency account & budgeting', url: 'https://www.revolut.com' },
-          { name: 'PayPal', tag: 'Payments', desc: 'Secure online payments & transfers', url: 'https://www.paypal.com' },
-          { name: 'TradingView', tag: 'Investing', desc: 'Market charts & financial literacy', url: 'https://www.tradingview.com' }
-        ],
-        entertainment: [
-          { name: 'Spotify Student', tag: 'Music', desc: 'Music & podcasts with student plan', url: 'https://www.spotify.com/student/' },
-          { name: 'YouTube Music', tag: 'Music', desc: 'Ad-free music & study playlists', url: 'https://music.youtube.com' },
-          { name: 'Netflix', tag: 'Movies', desc: 'Movies, documentaries & series', url: 'https://www.netflix.com' },
-          { name: 'Prime Video', tag: 'Movies', desc: 'Streaming with Prime Student perks', url: 'https://www.primevideo.com' },
-          { name: 'Radio Garden', tag: 'FM Radio', desc: 'Listen to live FM radio worldwide', url: 'https://radio.garden' },
-          { name: 'TuneIn', tag: 'FM Radio', desc: 'Global radio, news & sports streams', url: 'https://tunein.com' },
-          { name: 'Steam', tag: 'Gaming', desc: 'PC gaming library & indie titles', url: 'https://store.steampowered.com' },
-          { name: 'Epic Games Store', tag: 'Gaming', desc: 'Weekly free games & Unreal titles', url: 'https://store.epicgames.com' }
-        ],
-        events: [
-          { name: 'Eventbrite', tag: 'Expos & Events', desc: 'Seminars, workshops, clubs & festivals', url: 'https://www.eventbrite.com' },
-          { name: 'Meetup', tag: 'Clubs & Groups', desc: 'Find local tech, study & hobby clubs', url: 'https://www.meetup.com' },
-          { name: 'Luma', tag: 'Webinars', desc: 'Discover campus & startup events', url: 'https://lu.ma' }
-        ],
-        health: [
-          { name: 'WHO Health Topics', tag: 'Health Info', desc: 'Trusted global medical guidance', url: 'https://www.who.int/health-topics' },
-          { name: 'Find A Helpline', tag: 'Mental Health', desc: 'Free confidential support in 130+ countries', url: 'https://findahelpline.com' },
-          { name: 'Emergency Number 112 (Global)', tag: 'Emergency', desc: 'International GSM emergency number', url: 'https://en.wikipedia.org/wiki/112_(emergency_telephone_number)' }
-        ],
-        careers: [
-          { name: 'Canva Resume Builder', tag: 'CV Builder', desc: 'Free modern CV & resume templates', url: 'https://www.canva.com/resumes/templates/' },
-          { name: 'Overleaf CV Templates', tag: 'CV Builder', desc: 'LaTeX academic & tech resume templates', url: 'https://www.overleaf.com/gallery/tagged/cv' },
-          { name: 'FlowCV', tag: 'CV Builder', desc: 'Fast, free, ATS-friendly CV maker', url: 'https://flowcv.com' },
-          { name: 'Indeed', tag: 'Job Portal', desc: 'Global job & graduate search engine', url: 'https://www.indeed.com' },
-          { name: 'Glassdoor', tag: 'Job Portal', desc: 'Jobs, salaries & company reviews', url: 'https://www.glassdoor.com' }
+      const manifest = {
+        name: "Arcknowledge - Assumption",
+        short_name: "Assumption",
+        description: "Universal daily routine and energy-block timetable PWA.",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#ffffff",
+        theme_color: "#000000",
+        icons: [
+          { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
         ]
       };
 
-      // Country-specific prefilled datasets (major regions)
-      const REGIONAL_DATA = {
-        ZA: {
-          education: [
-            { name: 'University of Cape Town (UCT)', tag: 'University', desc: 'Top-ranked public research university', url: 'https://www.uct.ac.za' },
-            { name: 'University of the Witwatersrand (Wits)', tag: 'University', desc: 'Johannesburg public university', url: 'https://www.wits.ac.za' },
-            { name: 'University of Pretoria (UP)', tag: 'University', desc: 'Leading South African research university', url: 'https://www.up.ac.za' },
-            { name: 'Stellenbosch University (SU)', tag: 'University', desc: 'Western Cape research university', url: 'https://www.sun.ac.za' },
-            { name: 'UNISA', tag: 'University', desc: 'Largest open distance learning university', url: 'https://www.unisa.ac.za' },
-            { name: 'UJ (University of Johannesburg)', tag: 'University', desc: 'Public university in Johannesburg', url: 'https://www.uj.ac.za' },
-            { name: 'Tshwane South TVET College', tag: 'Public College', desc: 'Public vocational education & training', url: 'https://www.tsc.edu.za' },
-            { name: 'Rosebank College', tag: 'Private College', desc: 'IIE-accredited private higher education', url: 'https://www.rosebankcollege.co.za' },
-            { name: 'Varsity College', tag: 'Private College', desc: 'IIE private tertiary institution', url: 'https://www.varsitycollege.co.za' },
-            { name: 'National Library of South Africa', tag: 'Library', desc: 'Public research & heritage library', url: 'https://www.nlsa.ac.za' }
-          ],
-          funding: [
-            { name: 'NSFAS', tag: 'Bursary', desc: 'National Student Financial Aid Scheme', url: 'https://www.nsfas.org.za' },
-            { name: 'Zabursaries', tag: 'Bursaries', desc: 'Directory of South African bursaries', url: 'https://www.zabursaries.co.za' },
-            { name: 'Funza Lushaka Bursary', tag: 'Bursary', desc: 'Teaching bursary programme', url: 'https://www.funzalushaka.doe.gov.za' },
-            { name: 'Van Schaik Bookstore', tag: 'Textbooks', desc: 'Academic textbooks & eBooks in SA', url: 'https://www.vanschaik.com' },
-            { name: 'Takealot', tag: 'Laptops & Books', desc: 'Laptops, stationery & textbook delivery', url: 'https://www.takealot.com' },
-            { name: 'Waltons', tag: 'Stationery', desc: 'Office & student stationery supplies', url: 'https://www.waltons.co.za' }
-          ],
-          accommodation: [
-            { name: 'Studentdigz', tag: 'Student Housing', desc: 'Off-campus accommodation near SA universities', url: 'https://www.studentdigz.co.za' },
-            { name: 'Respublica', tag: 'Student Housing', desc: 'Purpose-built student residences', url: 'https://www.respublica.co.za' },
-            { name: 'Property24', tag: 'Housing & Property', desc: 'Rentals, apartments & property listings', url: 'https://www.property24.com' },
-            { name: 'Mr Price Home', tag: 'Furniture', desc: 'Affordable bedding & dorm decor', url: 'https://www.mrphome.com' },
-            { name: 'Builders Warehouse', tag: 'Construction', desc: 'DIY, hardware & home essentials', url: 'https://www.builders.co.za' }
-          ],
-          lifestyle: [
-            { name: 'Checkers Sixty60', tag: 'Groceries', desc: '60-minute grocery delivery in SA', url: 'https://www.checkers.co.za' },
-            { name: 'Pick n Pay', tag: 'Groceries', desc: 'Supermarket & Smart Shopper rewards', url: 'https://www.pnp.co.za' },
-            { name: 'Shoprite', tag: 'Groceries', desc: 'Budget-friendly grocery store', url: 'https://www.shoprite.co.za' },
-            { name: 'Superbalist', tag: 'Clothing', desc: 'Online fashion & student apparel', url: 'https://superbalist.com' },
-            { name: 'Virgin Active SA', tag: 'Gym', desc: 'Gyms with student membership options', url: 'https://www.virginactive.co.za' },
-            { name: 'Planet Fitness SA', tag: 'Gym', desc: 'Nationwide fitness clubs', url: 'https://www.planetfitness.co.za' }
-          ],
-          transport: [
-            { name: 'Gautrain', tag: 'Public Transport', desc: 'Rapid rail & bus link in Gauteng', url: 'https://www.gautrain.co.za' },
-            { name: 'MyCiTi Bus', tag: 'Public Transport', desc: 'Cape Town rapid bus transit', url: 'https://www.myciti.org.za' },
-            { name: 'AutoTrader SA', tag: 'Car Dealerships', desc: 'Buy & sell new/used cars in SA', url: 'https://www.autotrader.co.za' },
-            { name: 'WeBuyCars', tag: 'Car Auctions', desc: 'Used vehicles & online car auctions', url: 'https://www.webuycars.co.za' }
-          ],
-          finance: [
-            { name: 'Capitec Bank', tag: 'Banking', desc: 'Low-fee digital banking & savings', url: 'https://www.capitecbank.co.za' },
-            { name: 'FNB', tag: 'Banking', desc: 'Student accounts & eBucks rewards', url: 'https://www.fnb.co.za' },
-            { name: 'EasyEquities', tag: 'Investing', desc: 'Fractional shares investing for students', url: 'https://www.easyequities.co.za' },
-            { name: 'BizPortal (CIPC)', tag: 'Company Reg', desc: 'Register a South African company online', url: 'https://www.bizportal.gov.za' },
-            { name: 'CIPC', tag: 'Company Reg', desc: 'Companies & Intellectual Property Commission', url: 'https://www.cipc.co.za' }
-          ],
-          entertainment: [
-            { name: 'Showmax', tag: 'Movies', desc: 'African & international streaming', url: 'https://www.showmax.com' },
-            { name: 'Metro FM', tag: 'FM Radio', desc: 'National urban music & talk radio', url: 'https://www.metrofm.co.za' },
-            { name: '5FM', tag: 'FM Radio', desc: 'Youth hit music radio station', url: 'https://www.5fm.co.za' }
-          ],
-          health: [
-            { name: 'SAPS Emergency (10111)', tag: 'Emergency', desc: 'South African Police Service hotline', url: 'https://www.saps.gov.za' },
-            { name: 'Netcare 911 (082 911)', tag: 'Emergency', desc: 'Private emergency medical response', url: 'https://www.netcare911.co.za' },
-            { name: 'SADAG (0800 567 567)', tag: 'Mental Health', desc: '24/7 student suicide & mental health helpline', url: 'https://www.sadag.org' },
-            { name: 'Clicks Pharmacy', tag: 'Pharmacy', desc: 'Clinics, prescriptions & toiletries', url: 'https://clicks.co.za' },
-            { name: 'Dis-Chem', tag: 'Pharmacy', desc: 'Pharmacy & student health essentials', url: 'https://www.dischem.co.za' }
-          ],
-          careers: [
-            { name: 'Careers24', tag: 'Job Portal', desc: 'South African graduate & entry jobs', url: 'https://www.careers24.com' },
-            { name: 'PNet', tag: 'Job Portal', desc: 'SA job board & internships', url: 'https://www.pnet.co.za' },
-            { name: 'GradConnection SA', tag: 'Job Portal', desc: 'Graduate programmes & bursaries', url: 'https://za.gradconnection.com' }
-          ]
-        },
-        US: {
-          education: [
-            { name: 'Harvard University', tag: 'University', desc: 'Ivy League research university', url: 'https://www.harvard.edu' },
-            { name: 'Stanford University', tag: 'University', desc: 'Leading US research university', url: 'https://www.stanford.edu' },
-            { name: 'Library of Congress', tag: 'Library', desc: 'National library & digital collections', url: 'https://www.loc.gov' }
-          ],
-          funding: [
-            { name: 'FAFSA (Federal Student Aid)', tag: 'Bursaries', desc: 'US federal grants, loans & work-study', url: 'https://studentaid.gov' },
-            { name: 'Fastweb', tag: 'Scholarship', desc: 'US scholarship matching platform', url: 'https://www.fastweb.com' },
-            { name: 'Chegg', tag: 'Textbooks', desc: 'Textbook rentals & study help', url: 'https://www.chegg.com' }
-          ],
-          finance: [
-            { name: 'Chase Student Banking', tag: 'Banking', desc: 'College checking & student perks', url: 'https://www.chase.com' },
-            { name: 'IRS Business Registration (EIN)', tag: 'Company Reg', desc: 'Federal tax ID & LLC formation info', url: 'https://www.irs.gov' }
-          ],
-          health: [
-            { name: 'US Emergency (911)', tag: 'Emergency', desc: 'Police, Fire & Ambulance', url: 'https://www.911.gov' },
-            { name: '988 Lifeline', tag: 'Mental Health', desc: '24/7 Suicide & Crisis Lifeline', url: 'https://988lifeline.org' }
-          ],
-          careers: [
-            { name: 'Handshake', tag: 'Job Portal', desc: 'US college internships & careers', url: 'https://joinhandshake.com' }
-          ]
-        },
-        GB: {
-          education: [
-            { name: 'University of Oxford', tag: 'University', desc: 'Collegiate research university', url: 'https://www.ox.ac.uk' },
-            { name: 'University of Cambridge', tag: 'University', desc: 'Historic UK research university', url: 'https://www.cam.ac.uk' },
-            { name: 'British Library', tag: 'Library', desc: 'UK national library & archives', url: 'https://www.bl.uk' }
-          ],
-          funding: [
-            { name: 'Student Finance England', tag: 'Funding', desc: 'UK tuition & maintenance loans', url: 'https://www.gov.uk/student-finance' },
-            { name: 'UCAS Scholarships', tag: 'Scholarship', desc: 'UK university funding guide', url: 'https://www.ucas.com' }
-          ],
-          finance: [
-            { name: 'Monzo', tag: 'Banking', desc: 'Digital UK banking & budgeting', url: 'https://monzo.com' },
-            { name: 'Companies House', tag: 'Company Reg', desc: 'Official UK company registration', url: 'https://www.gov.uk/government/organisations/companies-house' }
-          ],
-          health: [
-            { name: 'NHS 111', tag: 'Health', desc: 'Non-emergency medical help in UK', url: 'https://111.nhs.uk' }
-          ],
-          careers: [
-            { name: 'Prospects UK', tag: 'Job Portal', desc: 'UK graduate jobs & CV advice', url: 'https://www.prospects.ac.uk' }
-          ]
-        },
-        CA: {
-          education: [
-            { name: 'University of Toronto', tag: 'University', desc: 'Top Canadian research university', url: 'https://www.utoronto.ca' },
-            { name: 'UBC', tag: 'University', desc: 'University of British Columbia', url: 'https://www.ubc.ca' }
-          ],
-          finance: [
-            { name: 'Corporations Canada', tag: 'Company Reg', desc: 'Federal business incorporation', url: 'https://ised-isde.canada.ca' }
-          ],
-          careers: [
-            { name: 'Job Bank Canada', tag: 'Job Portal', desc: 'Government of Canada job listings', url: 'https://www.jobbank.gc.ca' }
-          ]
-        },
-        IN: {
-          education: [
-            { name: 'IIT Bombay', tag: 'University', desc: 'Premier engineering institute', url: 'https://www.iitb.ac.in' },
-            { name: 'NPTEL', tag: 'Online College', desc: 'Free IIT & IISc online courses', url: 'https://nptel.ac.in' }
-          ],
-          funding: [
-            { name: 'National Scholarship Portal', tag: 'Bursaries', desc: 'Central & state student scholarships', url: 'https://scholarships.gov.in' }
-          ],
-          finance: [
-            { name: 'MCA Portal', tag: 'Company Reg', desc: 'Ministry of Corporate Affairs India', url: 'https://www.mca.gov.in' }
-          ],
-          careers: [
-            { name: 'Internshala', tag: 'Job Portal', desc: 'Internships & fresher jobs in India', url: 'https://internshala.com' }
-          ]
-        },
-        AU: {
-          education: [
-            { name: 'University of Melbourne', tag: 'University', desc: 'Leading Australian university', url: 'https://www.unimelb.edu.au' }
-          ],
-          finance: [
-            { name: 'ASIC Business Registration', tag: 'Company Reg', desc: 'Register a company in Australia', url: 'https://asic.gov.au' }
-          ],
-          careers: [
-            { name: 'SEEK Australia', tag: 'Job Portal', desc: 'Australian jobs & graduate roles', url: 'https://www.seek.com.au' }
-          ]
-        },
-        NG: {
-          education: [
-            { name: 'University of Lagos (UNILAG)', tag: 'University', desc: 'Federal research university in Lagos', url: 'https://unilag.edu.ng' }
-          ],
-          finance: [
-            { name: 'CAC Nigeria', tag: 'Company Reg', desc: 'Corporate Affairs Commission portal', url: 'https://www.cac.gov.ng' }
-          ],
-          careers: [
-            { name: 'Jobberman Nigeria', tag: 'Job Portal', desc: 'Leading Nigerian career portal', url: 'https://www.jobberman.com' }
-          ]
-        },
-        DE: {
-          education: [
-            { name: 'TU Munich (TUM)', tag: 'University', desc: 'Technical University of Munich', url: 'https://www.tum.de' }
-          ],
-          funding: [
-            { name: 'DAAD Scholarships', tag: 'Bursaries', desc: 'German Academic Exchange Service', url: 'https://www.daad.de' }
-          ]
-        }
-      };
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
 
-      // Notifications feed
-      const INITIAL_NOTIFICATIONS = [
-        { id: 'n1', title: 'Welcome to Arcknowledge - Student Kit!', body: 'Use the country filter to unlock local universities, bursaries, and emergency numbers alongside global tools.', time: 'Just now', type: 'info' },
-        { id: 'n2', title: '2026 Scholarship Season Open', body: 'Check the Funding & Supplies category for updated bursary portals including NSFAS, Chevening, DAAD, and FAFSA.', time: '2h ago', type: 'alert' },
-        { id: 'n3', title: 'Offline PWA Ready', body: 'Install Student Kit to your home screen for fast access. Your favourites and theme preferences stay saved locally.', time: '1d ago', type: 'tip' }
-      ];
-
-      // ============================================================
-      // 4. STATE & LOCALSTORAGE PERSISTENCE
-      // ============================================================
-      const STORAGE_KEY = 'arcknowledge_student_kit_v1';
-      let state = {
-        country: 'GLOBAL',
-        theme: 'light',
-        activeTab: 'home',
-        globalSearch: '',
-        categorySearch: {},
-        openCategories: {},
-        favCategories: [],
-        favEntries: [], // array of entry IDs: `${catId}::${name}`
-        readNotifs: []
-      };
-
-      function loadState() {
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            state = { ...state, ...parsed };
-          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            state.theme = 'dark';
-          }
-        } catch (e) {}
-      }
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            country: state.country,
-            theme: state.theme,
-            favCategories: state.favCategories,
-            favEntries: state.favEntries,
-            readNotifs: state.readNotifs
-          }));
-        } catch (e) {}
-      }
-
-      loadState();
-
-      // Apply theme immediately
-      function applyTheme() {
-        const html = document.documentElement;
-        const sun = document.getElementById('icon-sun');
-        const moon = document.getElementById('icon-moon');
-        if (state.theme === 'dark') {
-          html.classList.add('dark');
-          sun.classList.remove('hidden');
-          moon.classList.add('hidden');
-        } else {
-          html.classList.remove('dark');
-          sun.classList.add('hidden');
-          moon.classList.remove('hidden');
-        }
-      }
-      applyTheme();
-
-      // Helper: toast message
-      function showToast(msg) {
-        const root = document.getElementById('toast-root');
-        root.innerHTML = `<div class="toast-anim px-4 py-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl">${msg}</div>`;
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => { root.innerHTML = ''; }, 2200);
-      }
-
-      // Helper: merge regional + global entries for active country
-      function getEntriesForCategory(catId, countryCode = state.country) {
-        const regional = (countryCode !== 'GLOBAL' && REGIONAL_DATA[countryCode]?.[catId])
-          ? REGIONAL_DATA[countryCode][catId].map(item => ({ ...item, scope: countryCode }))
-          : [];
-        const global = (GLOBAL_DATA[catId] || []).map(item => ({ ...item, scope: 'GLOBAL' }));
-        return [...regional, ...global];
-      }
-
-      function entryKey(catId, name) {
-        return `${catId}::${name}`;
-      }
-
-      // ============================================================
-      // 5. COUNTRY SELECTOR UI
-      // ============================================================
-      const countryBtn = document.getElementById('country-dropdown-btn');
-      const countryMenu = document.getElementById('country-dropdown-menu');
-      const countrySearchInput = document.getElementById('country-search-input');
-      const countryListEl = document.getElementById('country-list');
-      const selectedFlagEl = document.getElementById('selected-country-flag');
-      const selectedNameEl = document.getElementById('selected-country-name');
-
-      function updateCountryTriggerUI() {
-        const c = COUNTRIES.find(x => x.code === state.country) || COUNTRIES[0];
-        selectedFlagEl.textContent = c.flag;
-        selectedNameEl.textContent = c.name;
-      }
-
-      function renderCountryList(filter = '') {
-        const q = filter.trim().toLowerCase();
-        const filtered = COUNTRIES.filter(c => c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q));
-        countryListEl.innerHTML = filtered.map(c => {
-          const active = c.code === state.country;
-          const hasLocal = Boolean(REGIONAL_DATA[c.code]);
-          return `
-            <li>
-              <button
-                type="button"
-                data-country-code="${c.code}"
-                role="option"
-                aria-selected="${active}"
-                class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left text-xs sm:text-sm transition-colors ${active ? 'bg-brand-50 dark:bg-brand-600/20 text-brand-700 dark:text-brand-200 font-semibold' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'}"
-              >
-                <span class="flex items-center gap-2 truncate">
-                  <span class="text-base leading-none">${c.flag}</span>
-                  <span class="truncate">${c.name}</span>
-                </span>
-                ${hasLocal ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-semibold shrink-0">Local</span>' : ''}
-              </button>
-            </li>
-          `;
-        }).join('') || `<li class="px-3 py-4 text-center text-xs text-slate-400">No country found</li>`;
-
-        countryListEl.querySelectorAll('button[data-country-code]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            selectCountry(btn.dataset.countryCode);
-            countryMenu.classList.add('hidden');
-            countryBtn.setAttribute('aria-expanded', 'false');
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        const swCode = `
+          self.addEventListener('install', (e) => self.skipWaiting());
+          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', (e) => {
+            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
           });
-        });
-      }
-
-      function selectCountry(code) {
-        state.country = code;
-        state.openCategories = {};
-        saveState();
-        updateCountryTriggerUI();
-        renderAll();
-        const c = COUNTRIES.find(x => x.code === code) || COUNTRIES[0];
-        showToast(`Switched to ${c.flag} ${c.name}`);
-      }
-
-      countryBtn.addEventListener('click', () => {
-        const isHidden = countryMenu.classList.contains('hidden');
-        countryMenu.classList.toggle('hidden');
-        countryBtn.setAttribute('aria-expanded', String(isHidden));
-        if (isHidden) {
-          countrySearchInput.value = '';
-          renderCountryList('');
-          setTimeout(() => countrySearchInput.focus(), 50);
-        }
-      });
-
-      countrySearchInput.addEventListener('input', (e) => renderCountryList(e.target.value));
-
-      document.addEventListener('click', (e) => {
-        if (!document.getElementById('country-selector-wrapper').contains(e.target)) {
-          countryMenu.classList.add('hidden');
-          countryBtn.setAttribute('aria-expanded', 'false');
-        }
-      });
-
-      document.querySelectorAll('.quick-chip').forEach(btn => {
-        btn.addEventListener('click', () => selectCountry(btn.dataset.quickCountry));
-      });
-
-      // ============================================================
-      // 6. RENDER CATEGORIES (HOME)
-      // ============================================================
-      const categoriesContainer = document.getElementById('categories-container');
-      const homeEmptyState = document.getElementById('home-empty-state');
-      const resultsSummary = document.getElementById('results-summary');
-
-      function renderCategories() {
-        const gq = state.globalSearch.trim().toLowerCase();
-        let totalVisibleEntries = 0;
-        let visibleCats = 0;
-
-        const html = CATEGORIES.map(cat => {
-          const allEntries = getEntriesForCategory(cat.id);
-          const localSearch = (state.categorySearch[cat.id] || '').trim().toLowerCase();
-          const catTitleMatch = cat.title.toLowerCase().includes(gq) || cat.subtitle.toLowerCase().includes(gq);
-
-          const filteredEntries = allEntries.filter(entry => {
-            const matchGlobal = !gq || catTitleMatch ||
-              entry.name.toLowerCase().includes(gq) ||
-              entry.tag.toLowerCase().includes(gq) ||
-              entry.desc.toLowerCase().includes(gq);
-            const matchLocal = !localSearch ||
-              entry.name.toLowerCase().includes(localSearch) ||
-              entry.tag.toLowerCase().includes(localSearch) ||
-              entry.desc.toLowerCase().includes(localSearch);
-            return matchGlobal && matchLocal;
-          });
-
-          if (gq && !catTitleMatch && filteredEntries.length === 0) return '';
-
-          visibleCats++;
-          totalVisibleEntries += filteredEntries.length;
-          const isOpen = Boolean(state.openCategories[cat.id]);
-          const isCatFav = state.favCategories.includes(cat.id);
-
-          return `
-            <article class="accordion-item glass-panel rounded-3xl overflow-hidden transition-all duration-200 hover:shadow-xl" data-cat-id="${cat.id}" data-open="${isOpen}">
-              <!-- Accordion Header -->
-              <div class="w-full px-4 sm:px-6 py-4 flex items-center justify-between gap-3 cursor-pointer select-none accordion-trigger" role="button" tabindex="0" aria-expanded="${isOpen}">
-                <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
-                  <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${cat.color} text-white flex items-center justify-center text-xl shadow-md shrink-0 mt-0.5 sm:mt-0">
-                    ${cat.icon}
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <h3 class="font-display cat-title-responsive text-slate-900 dark:text-white">${cat.title}</h3>
-                      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">${filteredEntries.length}</span>
-                    </div>
-                    <p class="cat-desc-responsive text-slate-500 dark:text-slate-400 mt-0.5">${cat.subtitle}</p>
-                  </div>
-                </div>
-
-                <div class="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    data-fav-cat="${cat.id}"
-                    aria-label="Favourite ${cat.title}"
-                    class="p-2 rounded-xl transition-colors ${isCatFav ? 'text-amber-500 bg-amber-50 dark:bg-amber-500/15' : 'text-slate-400 hover:text-amber-500 hover:bg-slate-100 dark:hover:bg-slate-800'}"
-                  >
-                    <svg class="w-5 h-5" fill="${isCatFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
-                    </svg>
-                  </button>
-                  <div class="p-1.5 text-slate-400 accordion-chevron">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Accordion Body -->
-              <div class="accordion-content">
-                <div class="accordion-inner">
-                  <div class="px-4 sm:px-6 pb-5 pt-1 border-t border-slate-200/60 dark:border-slate-800/70 space-y-4">
-                    <!-- Internal Category Search Bar -->
-                    <div class="relative mt-3">
-                      <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
-                      <input
-                        type="search"
-                        data-cat-search="${cat.id}"
-                        value="${state.categorySearch[cat.id] || ''}"
-                        placeholder="Search inside ${cat.title}..."
-                        class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50"
-                      />
-                    </div>
-
-                    <!-- Entries Grid -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                      ${filteredEntries.map(entry => {
-                        const key = entryKey(cat.id, entry.name);
-                        const isFav = state.favEntries.includes(key);
-                        const isLocal = entry.scope !== 'GLOBAL';
-                        return `
-                          <div class="group rounded-2xl p-3.5 bg-white/80 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 hover:border-brand-500/50 transition-all flex flex-col justify-between gap-2.5">
-                            <div class="flex items-start justify-between gap-2">
-                              <div class="min-w-0">
-                                <div class="flex items-center gap-1.5 flex-wrap">
-                                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${isLocal ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300'}">${isLocal ? entry.scope + ' • ' : ''}${entry.tag}</span>
-                                </div>
-                                <h4 class="font-semibold text-sm text-slate-900 dark:text-white mt-1.5 leading-snug">${entry.name}</h4>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">${entry.desc}</p>
-                              </div>
-                              <button
-                                type="button"
-                                data-fav-entry="${key}"
-                                aria-label="Favourite ${entry.name}"
-                                class="p-1.5 rounded-lg shrink-0 transition-colors ${isFav ? 'text-brand-600 bg-brand-50 dark:bg-brand-600/20' : 'text-slate-300 dark:text-slate-600 hover:text-brand-600 hover:bg-slate-100 dark:hover:bg-slate-700'}"
-                              >
-                                <svg class="w-4 h-4" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
-                                </svg>
-                              </button>
-                            </div>
-                            <a
-                              href="${entry.url}"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="inline-flex items-center justify-between gap-2 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 pt-2 border-t border-slate-100 dark:border-slate-700/60"
-                            >
-                              <span>Open resource</span>
-                              <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5H3v16h16v-2"/></svg>
-                            </a>
-                          </div>
-                        `;
-                      }).join('') || `<p class="col-span-full text-xs text-slate-400 py-3 text-center">No entries match "${localSearch}" in this category.</p>`}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        categoriesContainer.innerHTML = html;
-        resultsSummary.textContent = `${visibleCats} categories • ${totalVisibleEntries} resources`;
-        homeEmptyState.classList.toggle('hidden', visibleCats > 0);
-
-        // Bind accordion triggers
-        categoriesContainer.querySelectorAll('.accordion-trigger').forEach(trigger => {
-          trigger.addEventListener('click', (e) => {
-            if (e.target.closest('[data-fav-cat]')) return;
-            const card = trigger.closest('.accordion-item');
-            const id = card.dataset.catId;
-            state.openCategories[id] = !state.openCategories[id];
-            card.dataset.open = String(state.openCategories[id]);
-            trigger.setAttribute('aria-expanded', String(state.openCategories[id]));
-          });
-        });
-
-        // Bind category favourite toggles
-        categoriesContainer.querySelectorAll('[data-fav-cat]').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const id = btn.dataset.favCat;
-            const idx = state.favCategories.indexOf(id);
-            if (idx > -1) {
-              state.favCategories.splice(idx, 1);
-              showToast('Removed category from favourites');
-            } else {
-              state.favCategories.push(id);
-              showToast('Category added to favourites');
-            }
-            saveState();
-            renderAll();
-          });
-        });
-
-        // Bind entry favourite toggles
-        categoriesContainer.querySelectorAll('[data-fav-entry]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const key = btn.dataset.favEntry;
-            const idx = state.favEntries.indexOf(key);
-            if (idx > -1) {
-              state.favEntries.splice(idx, 1);
-              showToast('Removed from favourites');
-            } else {
-              state.favEntries.push(key);
-              showToast('Saved to favourites');
-            }
-            saveState();
-            renderAll();
-          });
-        });
-
-        // Bind internal category search inputs
-        categoriesContainer.querySelectorAll('[data-cat-search]').forEach(input => {
-          input.addEventListener('input', (e) => {
-            const id = input.dataset.catSearch;
-            state.categorySearch[id] = e.target.value;
-            const cursorPos = input.selectionStart;
-            renderCategories();
-            const nextInput = categoriesContainer.querySelector(`[data-cat-search="${id}"]`);
-            if (nextInput) {
-              nextInput.focus();
-              nextInput.setSelectionRange(cursorPos, cursorPos);
-            }
-          });
-        });
-      }
-
-      // ============================================================
-      // 7. RENDER FAVOURITES VIEW
-      // ============================================================
-      function renderFavourites() {
-        const container = document.getElementById('favourites-container');
-        const favCats = CATEGORIES.filter(c => state.favCategories.includes(c.id));
-
-        const favEntryObjs = [];
-        CATEGORIES.forEach(cat => {
-          const all = getEntriesForCategory(cat.id);
-          all.forEach(entry => {
-            if (state.favEntries.includes(entryKey(cat.id, entry.name))) {
-              favEntryObjs.push({ ...entry, catTitle: cat.title, catId: cat.id });
-            }
-          });
-        });
-
-        if (favCats.length === 0 && favEntryObjs.length === 0) {
-          container.innerHTML = `
-            <div class="glass-panel rounded-3xl p-10 text-center">
-              <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-50 dark:bg-brand-600/15 text-2xl flex items-center justify-center mb-3">⭐</div>
-              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">No favourites yet</h3>
-              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Tap the star on any category or the heart on any resource to pin it here.</p>
-            </div>
-          `;
-          return;
-        }
-
-        container.innerHTML = `
-          ${favCats.length ? `
-            <div class="space-y-3">
-              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Saved Categories (${favCats.length})</h3>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                ${favCats.map(c => `
-                  <div class="glass-panel rounded-2xl p-4 flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3 min-w-0">
-                      <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${c.color} text-white flex items-center justify-center text-lg shrink-0">${c.icon}</div>
-                      <div class="min-w-0">
-                        <div class="font-bold text-sm text-slate-900 dark:text-white truncate">${c.title}</div>
-                        <button data-jump-cat="${c.id}" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">Open category →</button>
-                      </div>
-                    </div>
-                    <button data-remove-fav-cat="${c.id}" class="p-1.5 text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-500/15 rounded-lg" title="Remove">✕</button>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          ` : ''}
-
-          ${favEntryObjs.length ? `
-            <div class="space-y-3">
-              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Saved Resources (${favEntryObjs.length})</h3>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                ${favEntryObjs.map(e => `
-                  <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between gap-2">
-                    <div class="flex items-start justify-between gap-2">
-                      <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">${e.catTitle} • ${e.tag}</span>
-                        <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">${e.name}</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${e.desc}</p>
-                      </div>
-                      <button data-remove-fav-entry="${entryKey(e.catId, e.name)}" class="text-slate-400 hover:text-brand-600 text-xs font-bold p-1">✕</button>
-                    </div>
-                    <a href="${e.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline pt-2 border-t border-slate-200/60 dark:border-slate-700/60">Open resource ↗</a>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          ` : ''}
         `;
-
-        container.querySelectorAll('[data-jump-cat]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.openCategories[btn.dataset.jumpCat] = true;
-            switchTab('home');
-          });
-        });
-        container.querySelectorAll('[data-remove-fav-cat]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.favCategories = state.favCategories.filter(id => id !== btn.dataset.removeFavCat);
-            saveState();
-            renderAll();
-          });
-        });
-        container.querySelectorAll('[data-remove-fav-entry]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.favEntries = state.favEntries.filter(k => k !== btn.dataset.removeFavEntry);
-            saveState();
-            renderAll();
-          });
-        });
+        const swBlob = new Blob([swCode], { type: 'text/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
       }
-
-      // ============================================================
-      // 8. RENDER NOTIFICATIONS VIEW & BADGE
-      // ============================================================
-      function renderNotifications() {
-        const unreadCount = INITIAL_NOTIFICATIONS.filter(n => !state.readNotifs.includes(n.id)).length;
-        const badge = document.getElementById('notif-badge');
-        if (unreadCount > 0) {
-          badge.textContent = unreadCount;
-          badge.classList.remove('hidden');
-        } else {
-          badge.classList.add('hidden');
-        }
-
-        const container = document.getElementById('notifications-container');
-        container.innerHTML = INITIAL_NOTIFICATIONS.map(n => {
-          const isRead = state.readNotifs.includes(n.id);
-          return `
-            <div class="glass-panel rounded-2xl p-4 flex items-start justify-between gap-4 transition-all ${isRead ? 'opacity-75' : 'ring-1 ring-brand-500/30'}">
-              <div class="flex items-start gap-3">
-                <div class="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 ${isRead ? 'bg-slate-300 dark:bg-slate-600' : 'bg-brand-600'}"></div>
-                <div>
-                  <h4 class="font-bold text-sm text-slate-900 dark:text-white">${n.title}</h4>
-                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">${n.body}</p>
-                  <span class="text-[11px] text-slate-400 mt-1.5 inline-block">${n.time}</span>
-                </div>
-              </div>
-              ${!isRead ? `<button data-mark-read="${n.id}" class="text-xs font-semibold text-brand-600 dark:text-brand-400 shrink-0 hover:underline">Mark read</button>` : ''}
-            </div>
-          `;
-        }).join('');
-
-        container.querySelectorAll('[data-mark-read]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            if (!state.readNotifs.includes(btn.dataset.markRead)) {
-              state.readNotifs.push(btn.dataset.markRead);
-              saveState();
-              renderNotifications();
-            }
-          });
-        });
-      }
-
-      document.getElementById('mark-all-read-btn').addEventListener('click', () => {
-        state.readNotifs = INITIAL_NOTIFICATIONS.map(n => n.id);
-        saveState();
-        renderNotifications();
-        showToast('All notifications marked as read');
-      });
-
-      // ============================================================
-      // 9. NAVIGATION TABS, SEARCH & CONTROLS
-      // ============================================================
-      function switchTab(tab) {
-        state.activeTab = tab;
-        document.getElementById('view-home').classList.toggle('hidden', tab !== 'home');
-        document.getElementById('view-favourites').classList.toggle('hidden', tab !== 'favourites');
-        document.getElementById('view-notifications').classList.toggle('hidden', tab !== 'notifications');
-
-        document.querySelectorAll('.bottom-tab').forEach(btn => {
-          const active = btn.dataset.tab === tab;
-          btn.className = active
-            ? 'bottom-tab relative flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-brand-600 text-white shadow-md shadow-brand-600/30'
-            : 'bottom-tab relative flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/60';
-        });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      document.querySelectorAll('.bottom-tab').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-      });
-      document.getElementById('brand-home-link').addEventListener('click', (e) => {
-        e.preventDefault();
-        switchTab('home');
-      });
-
-      // Global search
-      const globalSearch = document.getElementById('global-search');
-      const clearGlobalBtn = document.getElementById('clear-global-search');
-      globalSearch.addEventListener('input', (e) => {
-        state.globalSearch = e.target.value;
-        clearGlobalBtn.classList.toggle('hidden', !state.globalSearch);
-        if (state.activeTab !== 'home') switchTab('home');
-        renderCategories();
-      });
-      clearGlobalBtn.addEventListener('click', () => {
-        state.globalSearch = '';
-        globalSearch.value = '';
-        clearGlobalBtn.classList.add('hidden');
-        renderCategories();
-      });
-      document.getElementById('reset-filters-btn').addEventListener('click', () => {
-        state.globalSearch = '';
-        state.categorySearch = {};
-        globalSearch.value = '';
-        clearGlobalBtn.classList.add('hidden');
-        renderCategories();
-      });
-
-      // Expand / Collapse all
-      document.getElementById('expand-all-btn').addEventListener('click', () => {
-        CATEGORIES.forEach(c => state.openCategories[c.id] = true);
-        renderCategories();
-      });
-      document.getElementById('collapse-all-btn').addEventListener('click', () => {
-        CATEGORIES.forEach(c => state.openCategories[c.id] = false);
-        renderCategories();
-      });
-
-      // Theme toggle
-      document.getElementById('theme-toggle').addEventListener('click', () => {
-        state.theme = state.theme === 'dark' ? 'light' : 'dark';
-        applyTheme();
-        saveState();
-      });
-
-      // ============================================================
-      // 10. LEGAL MODALS
-      // ============================================================
-      const LEGAL_DOCS = {
-        privacy: {
-          title: 'Privacy Policy',
-          content: `
-            <p><strong>Effective Date:</strong> January 1, 2026</p>
-            <p>Arcknowledge - Student Kit ("we", "our", "us") respects your privacy. This Privacy Policy explains how information is handled when you use our Progressive Web App (PWA).</p>
-            <h4 class="font-bold text-slate-900 dark:text-white mt-3">1. Local Storage Only</h4>
-            <p>We do not require account registration and do not transmit your personal data, search queries, saved favourites, theme preferences, or selected country to external servers. All preferences are stored locally in your browser via <code>localStorage</code> and can be cleared anytime by clearing your browser site data.</p>
-            <h4 class="font-bold text-slate-900 dark:text-white mt-3">2. Third-Party Links</h4>
-            <p>This directory links to external websites (such as universities, bursaries, ride-hailing apps, banks, and job portals). Once you leave Arcknowledge - Student Kit, the privacy policies and practices of those third-party sites apply.</p>
-            <h4 class="font-bold text-slate-900 dark:text-white mt-3">3. User Rights</h4>
-            <p>Because your data stays exclusively on your device, you maintain full control over viewing, modifying, exporting, or deleting your saved data at any time.</p>
-          `
-        },
-        'terms-use': {
-          title: 'Terms of Use',
-          content: `
-            <p><strong>Effective Date:</strong> January 1, 2026</p>
-            <p>By accessing or using <strong>Arcknowledge - Student Kit</strong>, you agree to use this platform lawfully and solely for personal, educational, and informational purposes.</p>
-            <h4 class="font-bold text-slate-900 dark:text-white mt-3">1. Permitted Use</h4>
-            <p>Students, educators, and visitors worldwide may browse, search, bookmark, and install the PWA for non-commercial use. Automated scraping, malicious traffic, or misrepresenting affiliation with listed institutions is strictly prohibited.</p>
-            <h4 class="font-bold text-slate-900 dark:text-white mt-3">2. Accuracy of Directory Listings</h4>
-            <p>While we strive to keep URLs, bursaries, and emergency contacts accurate across all 195 countries, external services may change their websites, pricing, or availability without notice. Always verify official deadlines and emergency numbers locally.</p>
-          `
-        },
-        'terms-conditions': {
-          title: 'Terms & Conditions',
-          content: `
-            <p><strong>Effective Date:</strong> January 1, 2026</p>
-            <h4 class="font-bold text-slate-900 dark:text-white">1. Intellectual Property</h4>
-            <p>The Arcknowledge - Student Kit brand identity, layout, icon design, and curated code architecture are protected by copyright (&copy; 2026). All third-party names, logos, and trademarks remain the property of their respective owners.</p>
-            <h4 class="font-bold text-slate-900 dark:text-white mt-3">2. External Links Disclaimer</h4>
-            <p>Links to external resources are provided for convenience only. Inclusion does not imply endorsement, sponsorship, or warranty regarding third-party content, security, or services.</p>
-            <h4 class="font-bold text-slate-900 dark:text-white mt-3">3. Limitation of Liability</h4>
-            <p>This app is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind. Arcknowledge shall not be liable for any direct, indirect, incidental, or consequential damages arising from reliance on third-party websites or interrupted access.</p>
-          `
-        }
-      };
-
-      const legalModal = document.getElementById('legal-modal');
-      const legalTitle = document.getElementById('legal-modal-title');
-      const legalBody = document.getElementById('legal-modal-body');
-
-      function openLegal(type) {
-        const doc = LEGAL_DOCS[type];
-        if (!doc) return;
-        legalTitle.textContent = doc.title;
-        legalBody.innerHTML = doc.content;
-        legalModal.classList.remove('hidden');
-      }
-      function closeLegal() {
-        legalModal.classList.add('hidden');
-      }
-
-      document.querySelectorAll('[data-legal]').forEach(btn => {
-        btn.addEventListener('click', () => openLegal(btn.dataset.legal));
-      });
-      document.getElementById('close-legal-modal').addEventListener('click', closeLegal);
-      document.getElementById('ack-legal-modal').addEventListener('click', closeLegal);
-      legalModal.addEventListener('click', (e) => {
-        if (e.target === legalModal) closeLegal();
-      });
-
-      // ============================================================
-      // 11. INITIAL RENDER
-      // ============================================================
-      function renderAll() {
-        updateCountryTriggerUI();
-        renderCategories();
-        renderFavourites();
-        renderNotifications();
-      }
-      renderAll();
     })();
+
+    // ---------- ROUTINE DATA ----------
+    const BLOCKS = [
+      { id: 1,  startMin: 0,    endMin: 45,   title: "1. Ignition",             desc: "Hydrate, natural light, light movement, and breakfast. No emails, feeds, or reactive tasks." },
+      { id: 2,  startMin: 45,   endMin: 60,   title: "2. Daily Calibration",    desc: "Write down your Top 3 Non-Negotiables. Review your schedule and clear your workspace." },
+      { id: 3,  startMin: 60,   endMin: 210,  title: "3. Deep Work Block A",    desc: "Highest-cognitive-load work: strategy, building, writing, or complex tasks. Notifications off." },
+      { id: 4,  startMin: 210,  endMin: 240,  title: "4. Active Recharge",      desc: "Step away from screens. Walk, stretch, grab water or coffee, and reset your brain." },
+      { id: 5,  startMin: 240,  endMin: 360,  title: "5. Shallow & Comms",      desc: "Meetings, emails, messages, admin, invoicing, scheduling, and collaborative check-ins." },
+      { id: 6,  startMin: 360,  endMin: 420,  title: "6. Midday Break",         desc: "Eat a proper meal away from your desk. Disconnect mentally before the afternoon wave." },
+      { id: 7,  startMin: 420,  endMin: 540,  title: "7. Deep Work Block B",    desc: "Second wave of focused execution—creative tasks, follow-through, or hands-on deliverables." },
+      { id: 8,  startMin: 540,  endMin: 600,  title: "8. Wrap-Up & Buffer",     desc: "Tie up loose ends, log progress, reply to urgent messages, and prep tomorrow's Top 3." },
+      { id: 9,  startMin: 600,  endMin: 660,  title: "9. Physical Output",      desc: "Exercise, sports, gym, or an intentional walk. Marks the boundary between work and life." },
+      { id: 10, startMin: 660,  endMin: 900,  title: "10. Personal & Recovery", desc: "Dinner, family, friends, hobbies, reading, or pure rest. Keep work closed." },
+      { id: 11, startMin: 900,  endMin: 960,  title: "11. Wind-Down",           desc: "Dim lights, put screens away, reflect briefly, and prep clothes or gear for tomorrow." },
+      { id: 12, startMin: 960,  endMin: 1440, title: "12. Sleep (8 hrs)",       desc: "Non-negotiable recovery window that powers the next day's Ignition block." }
+    ];
+
+    const STORAGE_KEY = 'arcknowledge_assumption_v1';
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        wakeTime: "06:00",
+        top3: [
+          { text: "", done: false },
+          { text: "", done: false },
+          { text: "", done: false }
+        ],
+        checks: {},
+        notes: {}
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // ---------- TIME HELPERS ----------
+    function parseWakeMinutes(hhmm) {
+      const [h, m] = hhmm.split(':').map(Number);
+      return (h || 0) * 60 + (m || 0);
+    }
+
+    function formatMinutes(totalMin) {
+      const wrapped = ((totalMin % 1440) + 1440) % 1440;
+      const h = Math.floor(wrapped / 60);
+      const m = wrapped % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function getElapsedFromWake() {
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const wakeMin = parseWakeMinutes(state.wakeTime);
+      return ((nowMin - wakeMin) + 1440) % 1440;
+    }
+
+    // ---------- RENDER ----------
+    function renderTop3() {
+      const container = document.getElementById('top3Container');
+      container.innerHTML = '';
+      state.top3.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2.5';
+        row.innerHTML = `
+          <input type="checkbox" ${item.done ? 'checked' : ''} data-top3-check="${idx}"
+                 class="w-4 h-4 accent-black rounded cursor-pointer shrink-0" />
+          <input type="text" value="${escapeHtml(item.text)}" placeholder="Non-negotiable #${idx + 1}"
+                 data-top3-input="${idx}"
+                 class="flex-1 text-sm px-3 py-2 border border-zinc-200 rounded-xl focus:outline-none focus:border-black ${item.done ? 'line-through text-zinc-400 bg-zinc-50' : ''}" />
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll('[data-top3-check]').forEach(el => {
+        el.addEventListener('change', (e) => {
+          const i = Number(e.target.dataset.top3Check);
+          state.top3[i].done = e.target.checked;
+          saveState();
+          renderTop3();
+        });
+      });
+
+      container.querySelectorAll('[data-top3-input]').forEach(el => {
+        el.addEventListener('input', (e) => {
+          const i = Number(e.target.dataset.top3Input);
+          state.top3[i].text = e.target.value;
+          saveState();
+        });
+      });
+    }
+
+    function renderTimetable() {
+      const list = document.getElementById('timetableList');
+      const wakeMin = parseWakeMinutes(state.wakeTime);
+      const elapsed = getElapsedFromWake();
+      list.innerHTML = '';
+
+      let activeBlock = BLOCKS[0];
+
+      BLOCKS.forEach(block => {
+        const isActive = elapsed >= block.startMin && elapsed < block.endMin;
+        if (isActive) activeBlock = block;
+
+        const startStr = formatMinutes(wakeMin + block.startMin);
+        const endStr = formatMinutes(wakeMin + block.endMin);
+        const checked = !!state.checks[block.id];
+        const note = state.notes[block.id] || '';
+
+        const card = document.createElement('div');
+        card.className = `border border-zinc-200 rounded-2xl p-4 bg-white transition ${isActive ? 'active-block' : ''}`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <input type="checkbox" ${checked ? 'checked' : ''} data-block-check="${block.id}"
+                     class="mt-1 w-4 h-4 accent-black rounded cursor-pointer shrink-0" />
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-sm ${checked ? 'line-through text-zinc-400' : 'text-black'}">${block.title}</span>
+                  ${isActive ? '<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-black text-white">Now</span>' : ''}
+                </div>
+                <p class="text-xs text-zinc-600 mt-1 leading-relaxed">${block.desc}</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-mono text-xs font-bold text-black">${startStr} – ${endStr}</div>
+              <div class="text-[10px] text-zinc-400 mt-0.5">${block.endMin - block.startMin} min</div>
+            </div>
+          </div>
+          <div class="mt-3 pl-7">
+            <input type="text" value="${escapeHtml(note)}" placeholder="Add note for this block..."
+                   data-block-note="${block.id}"
+                   class="w-full text-xs px-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-lg focus:outline-none focus:bg-white focus:border-black" />
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      list.querySelectorAll('[data-block-check]').forEach(el => {
+        el.addEventListener('change', (e) => {
+          const id = e.target.dataset.blockCheck;
+          state.checks[id] = e.target.checked;
+          saveState();
+          renderTimetable();
+        });
+      });
+
+      list.querySelectorAll('[data-block-note]').forEach(el => {
+        el.addEventListener('input', (e) => {
+          const id = e.target.dataset.blockNote;
+          state.notes[id] = e.target.value;
+          saveState();
+        });
+      });
+
+      // Update live banner
+      const now = new Date();
+      document.getElementById('clockDisplay').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('currentBlockTitle').textContent = activeBlock.title;
+      document.getElementById('currentBlockMeta').textContent = `${formatMinutes(wakeMin + activeBlock.startMin)} – ${formatMinutes(wakeMin + activeBlock.endMin)} • ${activeBlock.endMin - activeBlock.startMin} mins`;
+      const pct = Math.min(100, Math.round((elapsed / 1440) * 100));
+      document.getElementById('dayProgressBar').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `${pct}% of 24h cycle`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    // ---------- MODALS ----------
+    const LEGAL_CONTENT = {
+      privacy: {
+        title: "Privacy Policy (POPIA Compliant)",
+        html: `
+          <p><strong>Effective Date:</strong> 2026</p>
+          <p>Arcknowledge – Assumption respects your privacy and complies with South Africa's <strong>Protection of Personal Information Act (POPIA)</strong>. This application operates strictly client-side.</p>
+          <p><strong>1. Data We Collect:</strong> We do not collect, transmit, sell, or store any personal information on external servers. Your wake-up time, Top 3 Non-Negotiables, checkboxes, and block notes are stored solely in your browser's <code>localStorage</code>.</p>
+          <p><strong>2. Cookies &amp; Tracking:</strong> No third-party tracking cookies, advertising pixels, or analytics scripts are used.</p>
+          <p><strong>3. Your Rights:</strong> Because all data resides on your device, you retain full control to edit, reset, or clear your information at any time by clearing your browser storage or using the in-app Reset buttons.</p>
+        `
+      },
+      tou: {
+        title: "Terms of Use",
+        html: `
+          <p>By accessing and using <strong>Arcknowledge – Assumption</strong>, you agree to use the tool solely for personal or professional daily planning and productivity.</p>
+          <p><strong>1. Self-Directed Tool:</strong> This timetable is a general organizational framework and does not constitute medical, psychological, or employment advice. Adjust sleep, exercise, and break intervals to suit your health and professional requirements.</p>
+          <p><strong>2. Offline &amp; PWA Use:</strong> You may install this Progressive Web App on compatible mobile and desktop browsers for quick access.</p>
+        `
+      },
+      tc: {
+        title: "Terms & Conditions",
+        html: `
+          <p><strong>1. Intellectual Property:</strong> The brand name <em>Arcknowledge – Assumption</em>, interface layout, and concept remain the property of Arcknowledge.</p>
+          <p><strong>2. Availability &amp; Warranty:</strong> The application is provided "as is" without warranties of any kind. We are not liable for missed deadlines, data loss caused by clearing browser cache, or scheduling conflicts.</p>
+          <p><strong>3. Amendments:</strong> We may update these terms and the routine structure periodically. Continued use of the app constitutes acceptance of any updated terms.</p>
+        `
+      },
+      install: {
+        title: "Install Arcknowledge – Assumption",
+        html: `
+          <p>You can add this app directly to your home screen for a native app experience:</p>
+          <ul class="list-disc list-inside space-y-1">
+            <li><strong>Android / Chrome / Edge:</strong> Tap the browser menu (&#8942;) and select <em>Install app</em> or <em>Add to Home screen</em>.</li>
+            <li><strong>iPhone / iPad (Safari):</strong> Tap the <em>Share</em> icon and select <em>Add to Home Screen</em>.</li>
+          </ul>
+        `
+      }
+    };
+
+    const modalOverlay = document.getElementById('modalOverlay');
+    function openModal(key) {
+      const data = LEGAL_CONTENT[key];
+      if (!data) return;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalBody').innerHTML = data.html;
+      modalOverlay.classList.remove('hidden');
+      modalOverlay.classList.add('flex');
+    }
+    function closeModal() {
+      modalOverlay.classList.add('hidden');
+      modalOverlay.classList.remove('flex');
+    }
+
+    document.querySelectorAll('.open-modal-btn').forEach(btn => {
+      btn.addEventListener('click', () => openModal(btn.dataset.modal));
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('modalDoneBtn').addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+
+    // ---------- INSTALL PROMPT ----------
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        openModal('install');
+      }
+    });
+
+    // ---------- CONTROLS ----------
+    const wakeInput = document.getElementById('wakeTimeInput');
+    wakeInput.value = state.wakeTime;
+    wakeInput.addEventListener('change', () => {
+      state.wakeTime = wakeInput.value || "06:00";
+      saveState();
+      renderTimetable();
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.wakeTime = btn.dataset.wake;
+        wakeInput.value = state.wakeTime;
+        saveState();
+        renderTimetable();
+      });
+    });
+
+    document.getElementById('clearTop3Btn').addEventListener('click', () => {
+      state.top3 = [{ text: "", done: false }, { text: "", done: false }, { text: "", done: false }];
+      saveState();
+      renderTop3();
+    });
+
+    document.getElementById('resetChecksBtn').addEventListener('click', () => {
+      state.checks = {};
+      saveState();
+      renderTimetable();
+    });
+
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    // ---------- INIT ----------
+    renderTop3();
+    renderTimetable();
+    setInterval(renderTimetable, 30000);
   </script>
 </body>
 </html>
