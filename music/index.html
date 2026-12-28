@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111111" />
+  <meta name="description" content="Arcknowledge - Music: a global, all-in-one workspace for songwriters, musicians and artists to write, research, listen, tag, design, release and promote music." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Arcknowledge" />
+  <title>Arcknowledge - Music</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#F6F5F1',
+            surface: '#FFFFFF',
+            ink: '#111111',
+            muted: '#5A5A55',
+            hairline: '#E4E2DC',
+            accent: '#C84B31',
+            accentHover: '#A93B24'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #F6F5F1;
+      --surface: #FFFFFF;
+      --ink: #111111;
+      --muted: #5A5A55;
+      --border: #E4E2DC;
+      --accent: #C84B31;
+      --bottom-safe: 96px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .marquee-track { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      padding-bottom: calc(var(--bottom-safe) + env(safe-area-inset-bottom, 0px));
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-size: clamp(0.875rem, 2.8vw, 1rem);
+    }
+
+    /* Mobile-first 320px-430px containment & compact controls */
+    @media (max-width: 430px) {
+      main {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+        padding-top: 1rem !important;
+        padding-bottom: 5.5rem !important;
+      }
+      .rounded-3xl { border-radius: 1.25rem !important; }
+      .rounded-2xl { border-radius: 1rem !important; }
+    }
+
+    /* Editorial reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Marquee strip */
+    .marquee-wrap {
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0.75rem;
+      width: max-content;
+      animation: marquee 32s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Custom range sliders */
+    input[type="range"].studio-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      border-radius: 999px;
+      background: #E4E2DC;
+      outline: none;
+    }
+    input[type="range"].studio-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #111111;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+    input[type="range"].studio-range::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #111111;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+    }
+
+    /* Print booklet styling */
+    @media print {
+      body * { visibility: hidden; }
+      #bookletPrintArea, #bookletPrintArea * { visibility: visible; }
+      #bookletPrintArea {
+        position: fixed;
+        left: 0; top: 0;
+        width: 100%;
+        background: #FFFFFF !important;
+        padding: 24px !important;
+      }
+    }
+
+    /* Scrollbar polish */
+    .thin-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #D4D1C8; border-radius: 999px; }
+
+    /* Mobile Notes Editor & Layout Containment */
+    #view-write, #notes-view, .notes-layout, .note-editor, .note-actions {
+      min-width: 0;
+      max-width: 100%;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .note-tabs-strip {
+      display: flex;
+      gap: 0.375rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+    .note-tabs-strip::-webkit-scrollbar { display: none; }
+    .note-tab-pill { flex-shrink: 0; }
+    #noteTitleInput, #note-title {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+      font-size: clamp(1rem, 4vw, 1.25rem);
+    }
+    #noteContentInput, #note-content {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+      font-size: 16px;
+      min-height: 220px;
+    }
+    @media (min-width: 768px) {
+      #noteContentInput, #note-content { min-height: 300px; }
+    }
+    @media (max-width: 640px) {
+      #view-write, #notes-view { overflow-x: clip; }
+      .notes-layout, #view-write .grid {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        width: 100%;
+        min-width: 0;
+      }
+      .note-editor, #view-write .lg\:col-span-8 {
+        padding: 0.875rem !important;
+        border-radius: 1rem !important;
+        width: 100%;
+        min-width: 0;
+      }
+      #noteTitleInput, #note-title {
+        padding: 0.5rem 0.25rem;
+        font-size: 16px;
+      }
+      #noteContentInput, #note-content {
+        padding: 0.75rem;
+        font-size: 16px;
+        min-height: 220px;
+        border-radius: 0.875rem;
+      }
+      .note-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+        width: 100%;
+        min-width: 0;
+      }
+      .note-actions > button,
+      .note-actions > label {
+        flex: 1 1 calc(50% - 0.25rem);
+        min-width: 0;
+        text-align: center;
+        justify-content: center;
+        padding: 0.5rem 0.625rem;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink selection:bg-accent selection:text-white">
+
+  <!-- Offline Status Banner -->
+  <div id="offlineBanner" class="hidden bg-ink text-white text-xs px-4 py-2 text-center font-medium">
+    Offline mode active — local tools, notes, MP3 tagger, cover maker &amp; IndexedDB data work normally. External links will prompt before opening.
+  </div>
+
+  <!-- 1. TOP PERSISTENT MUSIC PLAYER BAR -->
+  <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap lg:flex-nowrap items-center gap-3">
+      <!-- Track info -->
+      <div class="flex items-center gap-3 min-w-0 w-full sm:w-auto lg:w-64">
+        <div id="playerArt" class="w-10 h-10 rounded-xl bg-ink text-white flex items-center justify-center shrink-0 overflow-hidden border border-hairline">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div id="playerTitle" class="text-sm font-medium truncate">No track loaded</div>
+          <div id="playerMeta" class="text-[11px] text-muted truncate">Open local songs or folder to listen</div>
+        </div>
+      </div>
+
+      <!-- Transport controls + Seek -->
+      <div class="flex items-center gap-2 flex-1 w-full lg:w-auto">
+        <button id="prevBtn" type="button" aria-label="Previous track" class="p-2 rounded-full hover:bg-canvas active:scale-95 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button id="playPauseBtn" type="button" aria-label="Play or pause" class="w-9 h-9 rounded-full bg-ink text-white hover:bg-accent active:scale-95 transition flex items-center justify-center shrink-0">
+          <svg id="playIcon" class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="pauseIcon" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <button id="nextBtn" type="button" aria-label="Next track" class="p-2 rounded-full hover:bg-canvas active:scale-95 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+
+        <span id="currentTime" class="text-[11px] tabular-nums text-muted w-9 text-right">0:00</span>
+        <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio" class="studio-range flex-1" />
+        <span id="durationTime" class="text-[11px] tabular-nums text-muted w-9">0:00</span>
+      </div>
+
+      <!-- Volume & Open File/Folder -->
+      <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
+        <div class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-muted" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+          <input id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Volume" class="studio-range w-20" />
+        </div>
+
+        <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-canvas hover:bg-hairline text-xs font-medium transition border border-hairline">
+          <span>Open File/Folder</span>
+          <input id="playerFileInput" type="file" accept="audio/*" multiple class="hidden" />
+        </label>
+        <label class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-canvas hover:bg-hairline text-xs font-medium transition border border-hairline" title="Select an entire folder of audio files">
+          <span>Folder</span>
+          <input id="playerFolderInput" type="file" accept="audio/*" webkitdirectory directory multiple class="hidden" />
+        </label>
+      </div>
+    </div>
+    <audio id="audioEngine" preload="metadata"></audio>
+  </header>
+
+  <!-- 2. NAVIGATION BAR -->
+  <nav class="bg-canvas/90 backdrop-blur border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+      <!-- Vertical Stacked Brand Lockup + Back Arrow (when off Home) -->
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="headerBackBtn" type="button" onclick="navigate('home')" aria-label="Back to Home"
+          class="hidden shrink-0 inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full bg-surface border border-hairline hover:border-ink text-xs font-semibold text-ink active:scale-95 transition">
+          <span aria-hidden="true">←</span>
+          <span>Back</span>
+        </button>
+        <button type="button" onclick="navigate('home')" class="text-left group focus:outline-none min-w-0">
+          <span class="block font-display font-bold text-base sm:text-xl leading-none tracking-tight text-ink group-hover:text-accent transition truncate">Arcknowledge</span>
+          <span class="block text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.2em] text-muted mt-0.5">Music</span>
+        </button>
+      </div>
+
+      <!-- Desktop quick links -->
+      <div class="hidden xl:flex items-center gap-1 text-xs font-medium">
+        <button data-nav="home" onclick="navigate('home')" class="nav-pill px-3 py-1.5 rounded-full hover:bg-surface transition">Home</button>
+        <button data-nav="write" onclick="navigate('write')" class="nav-pill px-3 py-1.5 rounded-full hover:bg-surface transition">Write</button>
+        <button data-nav="research" onclick="navigate('research')" class="nav-pill px-3 py-1.5 rounded-full hover:bg-surface transition">Research</button>
+        <button data-nav="listen" onclick="navigate('listen')" class="nav-pill px-3 py-1.5 rounded-full hover:bg-surface transition">Listen</button>
+        <button data-nav="tag" onclick="navigate('tag')" class="nav-pill px-3 py-1.5 rounded-full hover:bg-surface transition">Tag</button>
+        <button data-nav="design" onclick="navigate('design')" class="nav-pill px-3 py-1.5 rounded-full hover:bg-surface transition">Design</button>
+        <button data-nav="release" onclick="navigate('release')" class="nav-pill px-3 py-1.5 rounded-full hover:bg-surface transition">Release</button>
+        <button data-nav="promote" onclick="navigate('promote')" class="nav-pill px-3 py-1.5 rounded-full hover:bg-surface transition">Promote</button>
+        <button data-nav="merch" onclick="navigate('merch')" class="nav-pill px-3 py-1.5 rounded-full hover:bg-surface transition">Merch</button>
+        <button data-nav="events" onclick="navigate('events')" class="nav-pill px-3 py-1.5 rounded-full hover:bg-surface transition">Events</button>
+        <button data-nav="travel" onclick="navigate('travel')" class="nav-pill px-3 py-1.5 rounded-full hover:bg-surface transition">Travel</button>
+      </div>
+
+      <!-- Global Search + Install App -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-1 sm:flex-initial justify-end min-w-0">
+        <div class="relative flex-1 sm:w-52 min-w-0">
+          <input id="globalSearchInput" type="search" placeholder="Search..." aria-label="Global search"
+            class="w-full pl-8 pr-2.5 py-1.5 sm:py-2 rounded-full bg-surface border border-hairline text-xs focus:outline-none focus:border-ink transition" />
+          <svg class="w-3.5 h-3.5 text-muted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </div>
+        <button id="installAppBtn" type="button" onclick="openInstallModal()"
+          class="px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-ink text-white hover:bg-accent text-[11px] sm:text-xs font-medium transition shrink-0">
+          Install App
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search Results Dropdown / Panel -->
+  <div id="searchResultsBar" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-4">
+    <div class="bg-surface border border-hairline rounded-2xl p-4 shadow-sm">
+      <div class="flex items-center justify-between mb-3">
+        <span id="searchResultsCount" class="text-xs font-semibold uppercase tracking-wider text-muted">Search Results</span>
+        <button type="button" onclick="clearGlobalSearch()" class="text-xs text-accent hover:underline">Clear</button>
+      </div>
+      <div id="searchResultsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- MAIN VIEWPORT -->
+  <main id="appMain" class="max-w-7xl mx-auto px-3 sm:px-6 pt-6 sm:pt-8 pb-24 space-y-8 sm:space-y-12">
+
+    <!-- Sub-view Back Strip (shown on all non-Home sections) -->
+    <div id="subviewBackBar" class="hidden flex items-center justify-between gap-2 pb-1">
+      <button type="button" onclick="navigate('home')"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface border border-hairline hover:border-ink text-xs font-semibold text-ink active:scale-95 transition">
+        <span aria-hidden="true">←</span>
+        <span>Back to Home</span>
+      </button>
+      <span id="subviewCurrentLabel" class="text-[11px] uppercase tracking-[0.18em] text-muted font-medium truncate"></span>
+    </div>
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="space-y-8 sm:space-y-12">
+      <!-- Hero & Global Workflow Search -->
+      <div class="bg-surface border border-hairline rounded-3xl p-4 sm:p-10 lg:p-12 reveal">
+        <div class="max-w-3xl space-y-4 sm:space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-canvas border border-hairline text-[10px] sm:text-[11px] font-medium uppercase tracking-widest text-muted">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+            Offline-first artist workspace
+          </div>
+          <h1 class="font-display font-bold tracking-tight leading-[1.05]" style="font-size: clamp(1.85rem, 7vw, 3.75rem);">
+            Write, tag, design &amp; release music without leaving your studio.
+          </h1>
+          <p class="text-sm sm:text-lg text-muted max-w-2xl leading-relaxed">
+            A calm, editorial workspace for songwriters, producers and independent artists. Local files stay on your device; curated global directories connect every step.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <input id="heroSearchInput" type="search" placeholder="Search rhymes, distributors, ID3 tags, merch printers, flights..."
+              class="flex-1 px-4 py-3 rounded-full bg-canvas border border-hairline text-sm focus:outline-none focus:border-ink" />
+            <button type="button" onclick="navigate('write')" class="px-6 py-3 rounded-full bg-accent text-white hover:bg-accentHover text-sm font-medium transition">
+              Start Writing →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workflow Order Category Cards (10 exact stages) -->
+      <div class="space-y-4">
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-muted font-medium">Workflow Order</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight mt-1">Ten stages, one workspace</h2>
+          </div>
+          <span class="text-xs text-muted hidden sm:inline">Click any stage to open</span>
+        </div>
+        <div id="homeCategoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+      </div>
+
+      <!-- Connected Workflow Handoff Strip -->
+      <div class="bg-surface border border-hairline rounded-3xl p-6 sm:p-8 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-accent font-semibold">Connected Pipeline</p>
+            <h3 class="font-display text-xl sm:text-2xl font-bold mt-0.5">Note → MP3 Tags → Cover Art → Distribution → Promotion</h3>
+          </div>
+          <button type="button" onclick="navigate('favourites')" class="text-xs font-medium px-3.5 py-2 rounded-full border border-hairline hover:bg-canvas transition self-start">
+            View Saved Favourites ♥
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <button type="button" onclick="navigate('write')" class="p-4 rounded-2xl bg-canvas hover:bg-hairline/60 text-left transition border border-hairline">
+            <span class="text-[11px] font-mono text-muted">01 / WRITE</span>
+            <div class="font-semibold mt-1">Tabbed Notes</div>
+            <p class="text-xs text-muted mt-1">Draft lyrics, send straight to MP3 USLT tag.</p>
+          </button>
+          <button type="button" onclick="navigate('tag')" class="p-4 rounded-2xl bg-canvas hover:bg-hairline/60 text-left transition border border-hairline">
+            <span class="text-[11px] font-mono text-muted">02 / TAG</span>
+            <div class="font-semibold mt-1">ID3v2.3 / v2.4 Editor</div>
+            <p class="text-xs text-muted mt-1">Embed lyrics, credits &amp; cover art locally.</p>
+          </button>
+          <button type="button" onclick="navigate('design')" class="p-4 rounded-2xl bg-canvas hover:bg-hairline/60 text-left transition border border-hairline">
+            <span class="text-[11px] font-mono text-muted">03 / DESIGN</span>
+            <div class="font-semibold mt-1">3000×3000 Cover &amp; PDF</div>
+            <p class="text-xs text-muted mt-1">Export release artwork &amp; liner booklets.</p>
+          </button>
+          <button type="button" onclick="navigate('release')" class="p-4 rounded-2xl bg-canvas hover:bg-hairline/60 text-left transition border border-hairline">
+            <span class="text-[11px] font-mono text-muted">04 / RELEASE</span>
+            <div class="font-semibold mt-1">Global Distributors</div>
+            <p class="text-xs text-muted mt-1">Filter worldwide DSP distributors by region.</p>
+          </button>
+          <button type="button" onclick="navigate('promote')" class="p-4 rounded-2xl bg-canvas hover:bg-hairline/60 text-left transition border border-hairline">
+            <span class="text-[11px] font-mono text-muted">05 / PROMOTE</span>
+            <div class="font-semibold mt-1">Social &amp; Campaign</div>
+            <p class="text-xs text-muted mt-1">Launch across social channels &amp; press.</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrolling Category / Directory Strip -->
+      <div class="marquee-wrap py-2" aria-label="Workspace directories marquee">
+        <div id="marqueeTrack" class="marquee-track"></div>
+      </div>
+
+      <!-- Collapsible FAQ / Workflow Accordions -->
+      <div class="bg-surface border border-hairline rounded-3xl p-6 sm:p-8 space-y-3 reveal">
+        <h3 class="font-display text-xl font-bold mb-2">Studio Notes &amp; FAQ</h3>
+        <div class="divide-y divide-hairline" id="homeAccordions"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. WRITE (TABBED NOTES) ==================== -->
+    <section id="view-write" class="hidden space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 min-w-0 max-w-full">
+        <div class="min-w-0">
+          <p class="text-xs uppercase tracking-[0.2em] text-accent font-semibold">01 · Write</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Tabbed Songwriting Notes</h2>
+          <p class="text-sm text-muted mt-1">Autosaved locally in IndexedDB. No login required.</p>
+        </div>
+        <div class="note-actions flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+          <button type="button" onclick="createNote()" class="px-4 py-2 rounded-full bg-ink text-white hover:bg-accent text-xs font-medium transition">+ New Note</button>
+          <button type="button" onclick="exportCurrentNoteTxt()" class="px-4 py-2 rounded-full bg-surface border border-hairline hover:bg-canvas text-xs font-medium transition">Export .txt</button>
+          <button type="button" onclick="sendNoteToMp3Tags()" class="px-4 py-2 rounded-full bg-accent text-white hover:bg-accentHover text-xs font-medium transition">Send to MP3 Tags →</button>
+          <button type="button" onclick="exportBackupJson()" class="px-3.5 py-2 rounded-full bg-surface border border-hairline hover:bg-canvas text-xs font-medium transition">Backup JSON</button>
+          <label class="cursor-pointer px-3.5 py-2 rounded-full bg-surface border border-hairline hover:bg-canvas text-xs font-medium transition">
+            Restore JSON
+            <input type="file" accept="application/json" onchange="importBackupJson(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="notes-layout grid lg:grid-cols-12 gap-5 min-w-0 max-w-full">
+        <!-- Note Switcher Sidebar -->
+        <aside class="lg:col-span-4 bg-surface border border-hairline rounded-3xl p-4 space-y-3 min-w-0 max-w-full">
+          <input id="noteSearchInput" type="search" placeholder="Filter notes..." oninput="renderNoteTabs()"
+            class="w-full min-w-0 px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-xs focus:outline-none focus:border-ink" />
+          <div id="noteTabsList" class="note-tabs-strip lg:flex-col lg:space-y-1.5 lg:max-h-[420px] lg:overflow-y-auto thin-scroll"></div>
+        </aside>
+
+        <!-- Editor -->
+        <div class="note-editor lg:col-span-8 bg-surface border border-hairline rounded-3xl p-5 sm:p-6 space-y-4 min-w-0 max-w-full">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 min-w-0">
+            <input id="noteTitleInput" type="text" placeholder="Song title or session note..." oninput="onNoteEdit()"
+              class="flex-1 min-w-0 w-full text-lg sm:text-xl font-display font-bold bg-transparent border-b border-hairline pb-2 focus:outline-none focus:border-ink" />
+            <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
+              <button id="noteFavBtn" type="button" onclick="toggleCurrentNoteFav()" aria-label="Favourite note" class="p-2 rounded-full border border-hairline hover:bg-canvas transition">♥</button>
+              <button type="button" onclick="requestDeleteNote()" class="px-3 py-1.5 rounded-full text-xs text-red-700 border border-red-200 hover:bg-red-50 transition">Delete</button>
+            </div>
+          </div>
+          <textarea id="noteContentInput" rows="15" placeholder="Write verses, chords, arrangements, or release checklists..." oninput="onNoteEdit()"
+            class="w-full min-w-0 rounded-2xl bg-canvas border border-hairline p-3.5 sm:p-4 text-sm leading-relaxed focus:outline-none focus:border-ink"></textarea>
+          <div class="flex flex-wrap items-center justify-between text-xs text-muted gap-2 min-w-0">
+            <span id="noteStatusLabel">Autosaved</span>
+            <button type="button" onclick="navigate('tag')" class="text-accent font-medium hover:underline">Next step: Tag MP3 metadata →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. RESEARCH ==================== -->
+    <section id="view-research" class="hidden space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-accent font-semibold">02 · Research</p>
+          <h2 class="font-display text-3xl font-bold tracking-tight">Do Your Research</h2>
+          <p class="text-sm text-muted mt-1">Dictionary, thesaurus, rhymes, poetry, idioms, proverbs &amp; Urban Dictionary with offline fallback.</p>
+        </div>
+        <button type="button" onclick="navigate('listen')" class="text-xs font-medium px-4 py-2 rounded-full border border-hairline bg-surface hover:bg-canvas transition">
+          Next: Listen →
+        </button>
+      </div>
+
+      <!-- Browser / Google Search Launcher -->
+      <div class="bg-surface border border-hairline rounded-3xl p-5 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display text-lg font-bold">Web &amp; Google Search</h3>
+          <span class="text-[11px] text-muted bg-canvas px-2.5 py-1 rounded-full border border-hairline">Google blocks iframe embedding (X-Frame-Options/CSP) — opens in a new tab</span>
+        </div>
+        <form onsubmit="launchGoogleSearch(event)" class="flex flex-col sm:flex-row gap-2">
+          <input id="googleQueryInput" type="search" required placeholder="Search music credits, samples, copyright law, labels..."
+            class="flex-1 px-4 py-2.5 rounded-full bg-canvas border border-hairline text-sm focus:outline-none focus:border-ink" />
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-ink text-white hover:bg-accent text-sm font-medium transition">Search Google ↗</button>
+        </form>
+      </div>
+
+      <!-- Research Workbench -->
+      <div class="bg-surface border border-hairline rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap gap-1.5" id="researchTabs"></div>
+        <form onsubmit="runResearchQuery(event)" class="flex flex-col sm:flex-row gap-2">
+          <input id="researchWordInput" type="text" required placeholder="Enter a word, phrase, or topic (e.g. fire, night, echo)..."
+            class="flex-1 px-4 py-2.5 rounded-full bg-canvas border border-hairline text-sm focus:outline-none focus:border-ink" />
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-accent text-white hover:bg-accentHover text-sm font-medium transition">Look Up</button>
+        </form>
+        <div id="researchResults" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- AI Research Assistants Directory -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display text-xl font-bold">AI Assistants for Research</h3>
+          <div class="flex flex-wrap items-center gap-2" id="aiRegionFilters"></div>
+        </div>
+        <div id="aiDirectoryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. LISTEN ==================== -->
+    <section id="view-listen" class="hidden space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-accent font-semibold">03 · Listen</p>
+          <h2 class="font-display text-3xl font-bold tracking-tight">Queue &amp; Streaming Platforms</h2>
+          <p class="text-sm text-muted mt-1">Manage local reference mixes and explore DSPs worldwide.</p>
+        </div>
+        <button type="button" onclick="navigate('tag')" class="text-xs font-medium px-4 py-2 rounded-full border border-hairline bg-surface hover:bg-canvas transition">
+          Next: MP3 Tags →
+        </button>
+      </div>
+
+      <div class="bg-surface border border-hairline rounded-3xl p-5 sm:p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-lg font-bold">Local Queue (<span id="queueCount">0</span>)</h3>
+          <button type="button" onclick="clearQueue()" class="text-xs text-muted hover:text-ink">Clear Queue</button>
+        </div>
+        <div id="playlistQueue" class="divide-y divide-hairline"></div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display text-xl font-bold">Music Streaming Platforms</h3>
+          <div class="flex flex-wrap gap-1.5" id="streamingRegionFilters"></div>
+        </div>
+        <div id="streamingDirectoryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. TAG (MP3 ID3v2 EDITOR) ==================== -->
+    <section id="view-tag" class="hidden space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-accent font-semibold">04 · Tag</p>
+          <h2 class="font-display text-3xl font-bold tracking-tight">MP3 Tags (ID3v2.3 / ID3v2.4)</h2>
+          <p class="text-sm text-muted mt-1">Files never leave your device. Preserves audio bytes &amp; supports File System Access API overwrite where available.</p>
+        </div>
+        <button type="button" onclick="navigate('design')" class="text-xs font-medium px-4 py-2 rounded-full border border-hairline bg-surface hover:bg-canvas transition">
+          Next: Design Cover Art →
+        </button>
+      </div>
+
+      <div class="bg-surface border border-hairline rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-hairline">
+          <div>
+            <div id="id3FileName" class="font-semibold text-sm">No MP3 loaded</div>
+            <div id="id3CapabilityBadge" class="text-xs text-muted mt-0.5">Checking browser File System Access API support...</div>
+          </div>
+          <label class="cursor-pointer px-4 py-2.5 rounded-full bg-ink text-white hover:bg-accent text-xs font-medium transition">
+            Open MP3 File
+            <input id="id3FileInput" type="file" accept=".mp3,audio/mpeg" onchange="loadMp3ForTagging(event)" class="hidden" />
+          </label>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-6">
+          <!-- Cover Art -->
+          <div class="md:col-span-4 space-y-3">
+            <div class="aspect-square rounded-2xl bg-canvas border border-hairline overflow-hidden flex items-center justify-center">
+              <img id="id3CoverPreview" alt="MP3 Cover Art" class="w-full h-full object-cover hidden" />
+              <span id="id3CoverPlaceholder" class="text-xs text-muted px-4 text-center">No APIC cover art attached</span>
+            </div>
+            <div class="flex gap-2">
+              <label class="flex-1 cursor-pointer text-center px-3 py-2 rounded-full border border-hairline text-xs font-medium hover:bg-canvas transition">
+                Upload Art
+                <input type="file" accept="image/jpeg,image/png" onchange="loadId3CoverImage(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="useGeneratedCoverForId3()" class="flex-1 px-3 py-2 rounded-full bg-canvas border border-hairline text-xs font-medium hover:bg-hairline transition">
+                Use Cover Maker
+              </button>
+            </div>
+          </div>
+
+          <!-- Fields -->
+          <div class="md:col-span-8 grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-muted mb-1">Title (TIT2)</label>
+              <input id="id3Title" type="text" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-muted mb-1">Song Artist (TPE1)</label>
+              <input id="id3Artist" type="text" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-muted mb-1">Album (TALB)</label>
+              <input id="id3Album" type="text" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-muted mb-1">Album Artist (TPE2)</label>
+              <input id="id3AlbumArtist" type="text" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-muted mb-1">Composer (TCOM)</label>
+              <input id="id3Composer" type="text" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-muted mb-1">Release Date (TDRC/TYER)</label>
+              <input id="id3Date" type="text" placeholder="2026-12-28" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-muted mb-1">Genre (TCON)</label>
+              <input id="id3Genre" type="text" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-muted mb-1">Track Number (TRCK)</label>
+              <input id="id3Track" type="text" placeholder="1/12" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-medium text-muted">Lyrics (USLT)</label>
+                <button type="button" onclick="pasteActiveNoteIntoLyrics()" class="text-xs text-accent hover:underline">Paste active Note</button>
+              </div>
+              <textarea id="id3Lyrics" rows="5" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-sm"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-hairline">
+          <div class="flex items-center gap-3 text-xs">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="radio" name="id3Version" value="2.3" checked /> ID3v2.3
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="radio" name="id3Version" value="2.4" /> ID3v2.4
+            </label>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="saveMp3Tags(true)" id="overwriteMp3Btn" class="px-4 py-2.5 rounded-full border border-hairline bg-canvas hover:bg-hairline text-xs font-medium transition">
+              Overwrite Original (FSA)
+            </button>
+            <button type="button" onclick="saveMp3Tags(false)" class="px-5 py-2.5 rounded-full bg-accent text-white hover:bg-accentHover text-xs font-medium transition">
+              Download Tagged MP3
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. DESIGN (COVER MAKER & BOOKLET) ==================== -->
+    <section id="view-design" class="hidden space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-accent font-semibold">05 · Design</p>
+          <h2 class="font-display text-3xl font-bold tracking-tight">Cover Art (3000×3000) &amp; Liner Booklet</h2>
+          <p class="text-sm text-muted mt-1">Export studio-grade square artwork or print a multi-panel release booklet to PDF.</p>
+        </div>
+        <button type="button" onclick="navigate('release')" class="text-xs font-medium px-4 py-2 rounded-full border border-hairline bg-surface hover:bg-canvas transition">
+          Next: Release Distributors →
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6">
+        <!-- Controls -->
+        <div class="lg:col-span-5 bg-surface border border-hairline rounded-3xl p-5 sm:p-6 space-y-4">
+          <h3 class="font-display text-lg font-bold">Cover Art Maker</h3>
+          <div>
+            <label class="block text-xs text-muted mb-1">Release Title</label>
+            <input id="coverTitle" type="text" value="SOLSTICE TAPE" oninput="renderCoverCanvas()" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">Artist Name</label>
+            <input id="coverArtist" type="text" value="Arcknowledge" oninput="renderCoverCanvas()" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-muted mb-1">Base Color</label>
+              <input id="coverColorA" type="color" value="#111111" onchange="renderCoverCanvas()" class="w-full h-10 rounded-xl border border-hairline cursor-pointer" />
+            </div>
+            <div>
+              <label class="block text-xs text-muted mb-1">Accent Color</label>
+              <input id="coverColorB" type="color" value="#C84B31" onchange="renderCoverCanvas()" class="w-full h-10 rounded-xl border border-hairline cursor-pointer" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">Layout Style</label>
+            <select id="coverStyle" onchange="renderCoverCanvas()" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-sm">
+              <option value="editorial">Editorial Split</option>
+              <option value="orbit">Orbital Rings</option>
+              <option value="monolith">Monolith Grid</option>
+            </select>
+          </div>
+          <label class="block cursor-pointer text-center px-3.5 py-2.5 rounded-xl bg-canvas border border-hairline text-xs font-medium hover:bg-hairline transition">
+            Upload Background Photo
+            <input type="file" accept="image/*" onchange="loadCoverPhoto(event)" class="hidden" />
+          </label>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button type="button" onclick="exportCover3000()" class="flex-1 px-4 py-2.5 rounded-full bg-ink text-white hover:bg-accent text-xs font-medium transition">
+              Export 3000×3000 PNG
+            </button>
+            <button type="button" onclick="sendCoverToMp3Tags()" class="px-4 py-2.5 rounded-full bg-accent text-white hover:bg-accentHover text-xs font-medium transition">
+              Use as MP3 Cover
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Preview -->
+        <div class="lg:col-span-7 bg-surface border border-hairline rounded-3xl p-5 sm:p-6 flex flex-col items-center justify-center">
+          <canvas id="coverPreviewCanvas" width="900" height="900" class="w-full max-w-[460px] aspect-square rounded-2xl border border-hairline shadow-sm"></canvas>
+          <p class="text-xs text-muted mt-3">Live preview scaled; export renders full 3000 × 3000 px PNG.</p>
+        </div>
+      </div>
+
+      <!-- Booklet / Liner-Note Designer -->
+      <div class="bg-surface border border-hairline rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display text-lg font-bold">Booklet / Liner-Note Designer</h3>
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-full bg-ink text-white hover:bg-accent text-xs font-medium transition">
+            Print / Save as PDF
+          </button>
+        </div>
+        <div id="bookletPrintArea" class="grid md:grid-cols-2 gap-4 bg-canvas p-5 rounded-2xl border border-hairline">
+          <div class="bg-surface p-5 rounded-xl border border-hairline space-y-2">
+            <div class="text-[11px] uppercase tracking-widest text-accent font-semibold">Panel 01 · Credits &amp; Notes</div>
+            <input id="bookletCredits" type="text" value="Produced, mixed & mastered in-house. Mastered at 24-bit/48kHz." class="w-full text-xs border-b border-hairline pb-1 bg-transparent focus:outline-none" />
+            <textarea id="bookletLiner" rows="7" class="w-full text-xs leading-relaxed bg-transparent focus:outline-none">Thank you for listening. Every chord in this release was written in late-night sessions and tagged locally with ID3v2 metadata.</textarea>
+          </div>
+          <div class="bg-surface p-5 rounded-xl border border-hairline space-y-2">
+            <div class="text-[11px] uppercase tracking-widest text-muted font-semibold">Panel 02 · Tracklist</div>
+            <textarea id="bookletTracklist" rows="9" class="w-full text-xs leading-relaxed bg-transparent focus:outline-none">01. Opening Signal
+02. Tape Echoes
+03. Quiet Harbour
+04. Final Master</textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- External Design Tools -->
+      <div class="space-y-3">
+        <h3 class="font-display text-xl font-bold">External Design Tools</h3>
+        <div id="designToolsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== DIRECTORY VIEWS (RELEASE, PROMOTE, MERCH, EVENTS, TRAVEL) ==================== -->
+    <section id="view-release" class="hidden space-y-5"></section>
+    <section id="view-promote" class="hidden space-y-5"></section>
+    <section id="view-merch" class="hidden space-y-5"></section>
+    <section id="view-events" class="hidden space-y-5"></section>
+    <section id="view-travel" class="hidden space-y-5"></section>
+
+    <!-- ==================== FAVOURITES VIEW ==================== -->
+    <section id="view-favourites" class="hidden space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-accent font-semibold">Saved Library</p>
+          <h2 class="font-display text-3xl font-bold tracking-tight">Favourites</h2>
+          <p class="text-sm text-muted mt-1">Grouped by category, persisted in IndexedDB.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="favSearchInput" type="search" placeholder="Filter favourites..." oninput="renderFavouritesView()"
+            class="px-3.5 py-2 rounded-full bg-surface border border-hairline text-xs focus:outline-none focus:border-ink" />
+          <button type="button" onclick="openSuggestModal()" class="px-4 py-2 rounded-full bg-ink text-white hover:bg-accent text-xs font-medium transition">+ Suggest a link</button>
+        </div>
+      </div>
+      <div id="favouritesGroups" class="space-y-6"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== OVERSIZED FOOTER ==================== -->
+  <footer class="bg-surface border-t border-hairline mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-8 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-8">
+        <div class="space-y-2 max-w-sm">
+          <div class="font-display font-bold text-2xl leading-none">Arcknowledge</div>
+          <div class="text-xs font-medium uppercase tracking-[0.22em] text-muted">Music</div>
+          <p class="text-xs text-muted pt-2 leading-relaxed">
+            Global, offline-first creative workspace for songwriters, musicians and independent artists.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 text-xs font-medium">
+          <button type="button" onclick="openLegalModal('privacy')" class="px-3.5 py-2 rounded-full bg-canvas hover:bg-hairline transition">Privacy Policy</button>
+          <button type="button" onclick="openLegalModal('termsOfUse')" class="px-3.5 py-2 rounded-full bg-canvas hover:bg-hairline transition">Terms of Use</button>
+          <button type="button" onclick="openLegalModal('termsConditions')" class="px-3.5 py-2 rounded-full bg-canvas hover:bg-hairline transition">Terms &amp; Conditions</button>
+          <button type="button" onclick="openSuggestModal()" class="px-3.5 py-2 rounded-full bg-canvas hover:bg-hairline transition">Suggest a Link</button>
+        </div>
+      </div>
+
+      <!-- Oversized Footer Wordmark -->
+      <div class="border-t border-hairline pt-6 overflow-hidden select-none">
+        <div class="font-display font-bold uppercase tracking-tight leading-[0.86] text-[clamp(2.4rem,10.5vw,8.5rem)] text-ink">
+          ARCKNOWLEDGE
+        </div>
+        <div class="font-display font-bold uppercase tracking-[0.12em] leading-none text-[clamp(1.4rem,5vw,4rem)] text-accent mt-1">
+          MUSIC
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING BOTTOM MENU ==================== -->
+  <nav aria-label="Primary floating menu" class="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 bg-ink/95 text-white backdrop-blur rounded-full px-1.5 sm:px-2 py-1.5 shadow-xl border border-white/10 flex items-center gap-1 max-w-[95vw]">
+    <button id="bottom-home" type="button" onclick="navigate('home')" class="bottom-nav-btn flex items-center gap-1 px-3 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-medium transition whitespace-nowrap">
+      <span>Home</span>
+    </button>
+    <button id="bottom-chat" type="button" onclick="navigate('promote')" class="bottom-nav-btn flex items-center gap-1 px-3 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-medium transition whitespace-nowrap">
+      <span>Chat</span>
+    </button>
+    <button id="bottom-fav" type="button" onclick="navigate('favourites')" class="bottom-nav-btn flex items-center gap-1 px-3 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-medium transition whitespace-nowrap">
+      <span>Favourites</span>
+      <span id="favCountBadge" class="px-1.5 py-0.5 rounded-full bg-accent text-white text-[10px] font-bold">0</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Install App / iOS Guide Modal -->
+  <div id="installModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-surface border border-hairline rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-xl font-bold">Install Arcknowledge - Music</h3>
+        <button type="button" onclick="closeModal('installModal')" class="text-muted hover:text-ink text-lg">✕</button>
+      </div>
+      <p class="text-sm text-muted">Install as a standalone PWA for instant offline access to notes, MP3 tagging, and cover art.</p>
+      <div id="deferredInstallBox" class="hidden">
+        <button type="button" onclick="triggerNativeInstall()" class="w-full py-2.5 rounded-full bg-accent text-white font-medium text-sm hover:bg-accentHover transition">
+          Install Now
+        </button>
+      </div>
+      <div class="bg-canvas rounded-2xl p-4 border border-hairline space-y-2 text-xs">
+        <div class="font-semibold text-ink">iPhone / iPad (Safari)</div>
+        <ol class="list-decimal list-inside text-muted space-y-1">
+          <li>Tap the <strong>Share</strong> button (square with arrow).</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+          <li>Tap <strong>Add</strong> to launch with the black note icon.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suggest a Link Modal -->
+  <div id="suggestModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-surface border border-hairline rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-xl font-bold">Suggest a Link</h3>
+        <button type="button" onclick="closeModal('suggestModal')" class="text-muted hover:text-ink text-lg">✕</button>
+      </div>
+      <form onsubmit="submitSuggestedLink(event)" class="space-y-3">
+        <input id="sugName" type="text" required placeholder="Platform or tool name" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-sm" />
+        <input id="sugUrl" type="url" required placeholder="https://example.com" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-sm" />
+        <select id="sugCategory" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-sm">
+          <option value="distributors">Music Distributors</option>
+          <option value="ai">AI Assistants</option>
+          <option value="merch">Merch &amp; Printing</option>
+          <option value="flights">Flight Booking</option>
+          <option value="hotels">Hotel Booking</option>
+          <option value="events">Events &amp; Ticketing</option>
+          <option value="social">Social Media (Chat)</option>
+          <option value="streaming">Music Streaming</option>
+          <option value="design">Design Tools</option>
+        </select>
+        <select id="sugRegion" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-sm">
+          <option>Global</option><option>Africa</option><option>Europe</option>
+          <option>North America</option><option>South America</option><option>Asia</option><option>Oceania</option>
+        </select>
+        <textarea id="sugDesc" rows="2" required placeholder="Short description" class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-hairline text-sm"></textarea>
+        <button type="submit" class="w-full py-2.5 rounded-full bg-ink text-white hover:bg-accent text-sm font-medium transition">Save to Local Directory &amp; Favourites</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Note Confirmation Modal -->
+  <div id="deleteNoteModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-surface border border-hairline rounded-3xl max-w-sm w-full p-6 space-y-4">
+      <h3 class="font-display text-lg font-bold">Delete this note?</h3>
+      <p class="text-sm text-muted">This removes the note from IndexedDB on this device. Export a .txt or JSON backup first if needed.</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeModal('deleteNoteModal')" class="px-4 py-2 rounded-full border border-hairline text-xs font-medium">Cancel</button>
+        <button type="button" onclick="confirmDeleteNote()" class="px-4 py-2 rounded-full bg-red-600 text-white text-xs font-medium">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal Modal -->
+  <div id="legalModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-surface border border-hairline rounded-3xl max-w-2xl w-full max-h-[82vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between">
+        <h3 id="legalTitle" class="font-display text-xl font-bold">Legal</h3>
+        <button type="button" onclick="closeModal('legalModal')" class="text-muted hover:text-ink text-lg">✕</button>
+      </div>
+      <div id="legalBody" class="p-6 overflow-y-auto thin-scroll text-sm text-muted space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-20 right-4 z-50 bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg border border-white/15"></div>
+
+  <script>
+    /* =========================================================================
+       1. ICON & PWA MANIFEST GENERATOR (192, 512, MASKABLE, APPLE TOUCH)
+       ========================================================================= */
+    (function setupManifestAndIcons() {
+      function makeNoteIconDataUrl(size) {
+        const c = document.createElement('canvas');
+        c.width = size; c.height = size;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#111111';
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = '#FFFFFF';
+        const s = size / 24;
+        ctx.save();
+        ctx.scale(s, s);
+        ctx.beginPath();
+        // Medium filled white eighth note
+        ctx.moveTo(10, 4);
+        ctx.lineTo(18, 2.5);
+        ctx.lineTo(18, 16.5);
+        ctx.arc(15.5, 16.8, 2.8, 0, Math.PI * 2);
+        ctx.lineTo(18.3, 16.8);
+        ctx.lineTo(18.3, 6.2);
+        ctx.lineTo(12, 7.4);
+        ctx.lineTo(12, 18.2);
+        ctx.arc(9.5, 18.5, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        return c.toDataURL('image/png');
+      }
+
+      const icon192 = makeNoteIconDataUrl(192);
+      const icon512 = makeNoteIconDataUrl(512);
+
+      const appleLink = document.createElement('link');
+      appleLink.rel = 'apple-touch-icon';
+      appleLink.href = icon192;
+      document.head.appendChild(appleLink);
+
+      const manifest = {
+        name: 'Arcknowledge - Music',
+        short_name: 'Arcknowledge',
+        description: 'Global, all-in-one workspace for songwriters, musicians and artists.',
+        start_url: './',
+        display: 'standalone',
+        background_color: '#F6F5F1',
+        theme_color: '#111111',
+        icons: [
+          { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const mLink = document.createElement('link');
+      mLink.rel = 'manifest';
+      mLink.href = URL.createObjectURL(blob);
+      document.head.appendChild(mLink);
+
+      // Service Worker registration (graceful fallback in sandboxed/file previews)
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        const swCode = `
+          const CACHE = 'arcknowledge-music-v1';
+          self.addEventListener('install', e => {
+            e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
+            self.skipWaiting();
+          });
+          self.addEventListener('fetch', e => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(
+              caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match('./')))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    })();
+
+    /* =========================================================================
+       2. EDITABLE DIRECTORIES & WORKFLOW DATA (GLOBAL CONTINENTS)
+       ========================================================================= */
+    const WORKFLOW_CATEGORIES = [
+      { id: 'write', step: '01', name: 'Write', desc: 'Tabbed notes, autosave & lyric export', next: 'Tag' },
+      { id: 'research', step: '02', name: 'Research', desc: 'Rhymes, dictionary, AI & Google search', next: 'Listen' },
+      { id: 'listen', step: '03', name: 'Listen', desc: 'Local audio queue & streaming DSPs', next: 'Tag' },
+      { id: 'tag', step: '04', name: 'Tag', desc: 'ID3v2.3/2.4 editor & cover embedding', next: 'Design' },
+      { id: 'design', step: '05', name: 'Design', desc: '3000×3000 cover maker & PDF booklet', next: 'Release' },
+      { id: 'release', step: '06', name: 'Release', desc: 'Worldwide music distributors', next: 'Promote' },
+      { id: 'promote', step: '07', name: 'Promote', desc: 'Social media & artist channels', next: 'Merch' },
+      { id: 'merch', step: '08', name: 'Merch', desc: 'Print-on-demand tees, hoodies & pants', next: 'Events' },
+      { id: 'events', step: '09', name: 'Events', desc: 'Ticketing, venues & live showcases', next: 'Travel' },
+      { id: 'travel', step: '10', name: 'Travel', desc: 'Flights & hotels for tour routing', next: 'Write' }
+    ];
+
+    const DIRECTORIES = {
+      distributors: [
+        { id: 'dist-1', name: 'DistroKid', desc: 'Fast annual distribution to major DSPs.', region: 'North America', url: 'https://distrokid.com' },
+        { id: 'dist-2', name: 'TuneCore', desc: 'Global distribution, publishing & analytics.', region: 'Global', url: 'https://www.tunecore.com' },
+        { id: 'dist-3', name: 'CD Baby', desc: 'Independent distribution & physical/digital reach.', region: 'North America', url: 'https://cdbaby.com' },
+        { id: 'dist-4', name: 'AWAL', desc: 'Artist-first distribution & campaign support.', region: 'Europe', url: 'https://www.awal.com' },
+        { id: 'dist-5', name: 'Believe', desc: 'Digital distribution across emerging markets.', region: 'Europe', url: 'https://www.believe.com' },
+        { id: 'dist-6', name: 'Mdundo', desc: 'African music service & artist distribution.', region: 'Africa', url: 'https://mdundo.com' },
+        { id: 'dist-7', name: 'Too Lost', desc: 'Independent distribution with royalty splits.', region: 'Global', url: 'https://toolost.com' },
+        { id: 'dist-8', name: 'ONErpm', desc: 'Global distribution across Latin America, Africa & Asia.', region: 'South America', url: 'https://onerpm.com' }
+      ],
+      ai: [
+        { id: 'ai-1', name: 'Perplexity', desc: 'Citation-backed research & music history lookup.', region: 'Global', url: 'https://www.perplexity.ai' },
+        { id: 'ai-2', name: 'Claude', desc: 'Long-form lyric drafting, editing & structure notes.', region: 'Global', url: 'https://claude.ai' },
+        { id: 'ai-3', name: 'ChatGPT', desc: 'Brainstorming concepts, press bios & translations.', region: 'Global', url: 'https://chatgpt.com' },
+        { id: 'ai-4', name: 'Gemini', desc: 'Multimodal research & campaign outlines.', region: 'Global', url: 'https://gemini.google.com' }
+      ],
+      merch: [
+        { id: 'merch-1', name: 'Printful', desc: 'On-demand tees, hoodies & cut-and-sew apparel.', region: 'Global', country: 'US / EU', url: 'https://www.printful.com' },
+        { id: 'merch-2', name: 'Gelato', desc: 'Localised print production across 30+ countries.', region: 'Europe', country: 'Global / EU', url: 'https://www.gelato.com' },
+        { id: 'merch-3', name: 'Everpress', desc: 'Campaign-based artist merch & heavyweight hoodies.', region: 'Europe', country: 'UK / EU', url: 'https://everpress.com' },
+        { id: 'merch-4', name: 'Bob Shop', desc: 'Custom apparel & merchandise fulfilment.', region: 'Africa', country: 'South Africa', url: 'https://www.bobshop.co.za' },
+        { id: 'merch-5', name: 'Printify', desc: 'Global print network for shirts, pants & accessories.', region: 'North America', country: 'US / Global', url: 'https://printify.com' },
+        { id: 'merch-6', name: 'Redbubble', desc: 'Marketplace merch for independent creators.', region: 'Oceania', country: 'AU / Global', url: 'https://www.redbubble.com' }
+      ],
+      flights: [
+        { id: 'fl-1', name: 'Google Flights', desc: 'Flexible fare calendar & multi-city routing.', region: 'Global', url: 'https://www.google.com/travel/flights' },
+        { id: 'fl-2', name: 'Skyscanner', desc: 'Worldwide airline & tour-route comparison.', region: 'Europe', url: 'https://www.skyscanner.net' },
+        { id: 'fl-3', name: 'Kayak', desc: 'Flight alerts & multi-leg itinerary search.', region: 'North America', url: 'https://www.kayak.com' }
+      ],
+      hotels: [
+        { id: 'ht-1', name: 'Booking.com', desc: 'Hotels, apartments & tour-stop stays.', region: 'Global', url: 'https://www.booking.com' },
+        { id: 'ht-2', name: 'Airbnb', desc: 'Extended stays for writing camps & residencies.', region: 'Global', url: 'https://www.airbnb.com' },
+        { id: 'ht-3', name: 'Hostelworld', desc: 'Budget crew & band accommodation.', region: 'Global', url: 'https://www.hostelworld.com' }
+      ],
+      events: [
+        { id: 'ev-1', name: 'Bandsintown', desc: 'Tour dates & fan notifications for artists.', region: 'Global', url: 'https://www.bandsintown.com' },
+        { id: 'ev-2', name: 'Resident Advisor', desc: 'Electronic & club event listings and tickets.', region: 'Europe', url: 'https://ra.co' },
+        { id: 'ev-3', name: 'Quicket', desc: 'Event hosting & ticketing across Southern Africa.', region: 'Africa', url: 'https://www.quicket.co.za' },
+        { id: 'ev-4', name: 'Eventbrite', desc: 'Global workshops, showcases & ticket sales.', region: 'North America', url: 'https://www.eventbrite.com' }
+      ],
+      social: [
+        { id: 'soc-1', name: 'Instagram', desc: 'Reels, visual teasers & direct fan DMs.', region: 'Global', url: 'https://www.instagram.com' },
+        { id: 'soc-2', name: 'TikTok', desc: 'Short-form hooks, sound trends & discovery.', region: 'Global', url: 'https://www.tiktok.com' },
+        { id: 'soc-3', name: 'YouTube', desc: 'Official videos, visualizer loops & Shorts.', region: 'Global', url: 'https://www.youtube.com' },
+        { id: 'soc-4', name: 'X (Twitter)', desc: 'Real-time release threads & music community.', region: 'Global', url: 'https://x.com' },
+        { id: 'soc-5', name: 'Discord', desc: 'Artist fan servers, stems & listening parties.', region: 'Global', url: 'https://discord.com' }
+      ],
+      streaming: [
+        { id: 'str-1', name: 'Spotify', desc: 'Global streaming & editorial playlists.', region: 'Global', url: 'https://open.spotify.com' },
+        { id: 'str-2', name: 'Apple Music', desc: 'Lossless & Spatial Audio catalogue.', region: 'Global', url: 'https://music.apple.com' },
+        { id: 'str-3', name: 'Bandcamp', desc: 'Direct-to-fan downloads, vinyl & merch.', region: 'North America', url: 'https://bandcamp.com' },
+        { id: 'str-4', name: 'SoundCloud', desc: 'Demos, remixes & underground scenes.', region: 'Europe', url: 'https://soundcloud.com' },
+        { id: 'str-5', name: 'Audiomack', desc: 'Streaming & mixtapes with strong African reach.', region: 'Africa', url: 'https://audiomack.com' }
+      ],
+      design: [
+        { id: 'des-1', name: 'Figma', desc: 'Collaborative cover layouts & social kits.', region: 'Global', url: 'https://www.figma.com' },
+        { id: 'des-2', name: 'Canva', desc: 'Quick release templates & canvas banners.', region: 'Global', url: 'https://www.canva.com' },
+        { id: 'des-3', name: 'Photopea', desc: 'Browser-based PSD/layer photo editing.', region: 'Global', url: 'https://www.photopea.com' }
+      ]
+    };
+
+    const REGIONS = ['All', 'Global', 'Africa', 'Europe', 'North America', 'South America', 'Asia', 'Oceania'];
+
+    /* =========================================================================
+       3. INDEXEDDB PERSISTENCE (NOTES, FAVOURITES, SUGGESTED LINKS)
+       ========================================================================= */
+    const DB_NAME = 'ArcknowledgeMusicDB';
+    let db = null;
+    const state = {
+      view: 'home',
+      notes: [],
+      activeNoteId: null,
+      favourites: [], // { id, category, title, subtitle, url }
+      customLinks: [],
+      queue: [],
+      queueIndex: -1,
+      id3File: null,
+      id3Handle: null,
+      id3AudioBytes: null,
+      id3CoverBytes: null,
+      id3CoverMime: 'image/jpeg',
+      coverPhotoImg: null,
+      deferredInstallPrompt: null,
+      pendingDeleteNoteId: null
+    };
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains('notes')) d.createObjectStore('notes', { keyPath: 'id' });
+          if (!d.objectStoreNames.contains('favourites')) d.createObjectStore('favourites', { keyPath: 'id' });
+          if (!d.objectStoreNames.contains('customLinks')) d.createObjectStore('customLinks', { keyPath: 'id' });
+        };
+        req.onsuccess = () => { db = req.result; resolve(db); };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function idbGetAll(storeName) {
+      return new Promise((resolve) => {
+        if (!db) return resolve([]);
+        const tx = db.transaction(storeName, 'readonly');
+        const req = tx.objectStore(storeName).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => resolve([]);
+      });
+    }
+
+    function idbPut(storeName, value) {
+      return new Promise((resolve) => {
+        if (!db) return resolve();
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).put(value);
+        tx.oncomplete = resolve;
+      });
+    }
+
+    function idbDelete(storeName, key) {
+      return new Promise((resolve) => {
+        if (!db) return resolve();
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).delete(key);
+        tx.oncomplete = resolve;
+      });
+    }
+
+    /* =========================================================================
+       4. NAVIGATION, SEARCH & UI HELPERS
+       ========================================================================= */
+    function navigate(view) {
+      state.view = view;
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById('view-' + view) || document.getElementById('view-home');
+      target.classList.remove('hidden');
+
+      // Show Back arrow in header & sub-bar whenever off Home
+      const isHome = target.id === 'view-home';
+      const backBtn = document.getElementById('headerBackBtn');
+      const backBar = document.getElementById('subviewBackBar');
+      const backLabel = document.getElementById('subviewCurrentLabel');
+      if (backBtn) backBtn.classList.toggle('hidden', isHome);
+      if (backBar) backBar.classList.toggle('hidden', isHome);
+      if (backLabel && !isHome) {
+        const cat = WORKFLOW_CATEGORIES.find(c => c.id === view);
+        backLabel.textContent = cat ? `${cat.step} · ${cat.name}` : view;
+      }
+
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const active = btn.dataset.nav === view;
+        btn.classList.toggle('bg-ink', active);
+        btn.classList.toggle('text-white', active);
+      });
+      document.querySelectorAll('.bottom-nav-btn').forEach(b => b.classList.remove('bg-accent', 'text-white'));
+      if (view === 'home') document.getElementById('bottom-home').classList.add('bg-accent', 'text-white');
+      else if (view === 'promote') document.getElementById('bottom-chat').classList.add('bg-accent', 'text-white');
+      else if (view === 'favourites') document.getElementById('bottom-fav').classList.add('bg-accent', 'text-white');
+
+      if (view === 'write') { renderNoteTabs(); loadActiveNoteIntoEditor(); }
+      if (view === 'favourites') renderFavouritesView();
+      if (view === 'design') { renderCoverCanvas(); renderDesignTools(); }
+      if (view === 'listen') { renderQueue(); renderDirectorySection('streamingDirectoryGrid', 'streaming', 'All'); }
+      if (['release', 'promote', 'merch', 'events', 'travel'].includes(view)) renderDirectoryView(view);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function safeOpenExternal(url, title) {
+      if (!navigator.onLine) {
+        showToast(`Offline: cannot open ${title || url} right now.`);
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    /* =========================================================================
+       5. FAVOURITES SYSTEM
+       ========================================================================= */
+    function isFav(id) { return state.favourites.some(f => f.id === id); }
+
+    async function toggleFavourite(item) {
+      if (isFav(item.id)) {
+        state.favourites = state.favourites.filter(f => f.id !== item.id);
+        await idbDelete('favourites', item.id);
+        showToast('Removed from Favourites');
+      } else {
+        state.favourites.unshift(item);
+        await idbPut('favourites', item);
+        showToast('Saved to Favourites');
+      }
+      updateFavBadge();
+      if (state.view === 'favourites') renderFavouritesView();
+      if (state.view === 'write') updateNoteFavBtn();
+      if (['release', 'promote', 'merch', 'events', 'travel', 'research', 'listen', 'design'].includes(state.view)) {
+        navigate(state.view);
+      }
+    }
+
+    function updateFavBadge() {
+      document.getElementById('favCountBadge').textContent = state.favourites.length;
+    }
+
+    function renderFavouritesView() {
+      const q = (document.getElementById('favSearchInput').value || '').toLowerCase().trim();
+      const wrap = document.getElementById('favouritesGroups');
+      const filtered = state.favourites.filter(f =>
+        !q || f.title.toLowerCase().includes(q) || (f.subtitle || '').toLowerCase().includes(q) || f.category.toLowerCase().includes(q)
+      );
+      if (!filtered.length) {
+        wrap.innerHTML = '<div class="bg-surface border border-hairline rounded-3xl p-8 text-center text-sm text-muted">No favourites match yet. Tap ♥ on any note, research item, or directory entry.</div>';
+        return;
+      }
+      const grouped = filtered.reduce((acc, item) => {
+        (acc[item.category] = acc[item.category] || []).push(item);
+        return acc;
+      }, {});
+      wrap.innerHTML = Object.entries(grouped).map(([cat, items]) => `
+        <div class="space-y-3">
+          <h3 class="font-display text-lg font-bold capitalize">${cat} (${items.length})</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${items.map(it => `
+              <div class="bg-surface border border-hairline rounded-2xl p-4 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="font-semibold text-sm">${escapeHtml(it.title)}</div>
+                  <p class="text-xs text-muted mt-1">${escapeHtml(it.subtitle || '')}</p>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-hairline">
+                  ${it.url ? `<button type="button" onclick="safeOpenExternal('${escapeAttr(it.url)}','${escapeAttr(it.title)}')" class="text-xs font-medium text-accent hover:underline">Open ↗</button>`
+                    : `<button type="button" onclick="navigate('write')" class="text-xs font-medium text-accent hover:underline">Open Note</button>`}
+                  <button type="button" onclick='toggleFavourite(${JSON.stringify(it)})' class="text-xs text-red-600 hover:underline">Remove ♥</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================================
+       6. AUDIO PLAYER (PERSISTENT ACROSS VIEWS + FILE & FOLDER SUPPORT)
+       ========================================================================= */
+    const audioEl = document.getElementById('audioEngine');
+
+    function handleAudioFiles(fileList) {
+      const files = Array.from(fileList || []).filter(f => f.type.startsWith('audio/') || /\.mp3$/i.test(f.name));
+      if (!files.length) return showToast('No audio files found.');
+      const items = files.map(f => ({
+        name: f.name.replace(/\.[^/.]+$/, ''),
+        file: f,
+        url: URL.createObjectURL(f)
+      }));
+      state.queue.push(...items);
+      if (state.queueIndex === -1) playQueueIndex(0);
+      renderQueue();
+      showToast(`Added ${items.length} track(s) to queue`);
+    }
+
+    function playQueueIndex(idx) {
+      if (idx < 0 || idx >= state.queue.length) return;
+      state.queueIndex = idx;
+      const track = state.queue[idx];
+      audioEl.src = track.url;
+      audioEl.play().catch(() => {});
+      document.getElementById('playerTitle').textContent = track.name;
+      document.getElementById('playerMeta').textContent = `Track ${idx + 1} of ${state.queue.length} · Local`;
+      renderQueue();
+    }
+
+    function clearQueue() {
+      state.queue = [];
+      state.queueIndex = -1;
+      audioEl.pause();
+      audioEl.src = '';
+      document.getElementById('playerTitle').textContent = 'No track loaded';
+      document.getElementById('playerMeta').textContent = 'Open local songs or folder to listen';
+      renderQueue();
+    }
+
+    function renderQueue() {
+      document.getElementById('queueCount').textContent = state.queue.length;
+      const wrap = document.getElementById('playlistQueue');
+      if (!state.queue.length) {
+        wrap.innerHTML = '<div class="py-4 text-xs text-muted">Queue is empty. Use "Open File/Folder" in the top player.</div>';
+        return;
+      }
+      wrap.innerHTML = state.queue.map((t, i) => `
+        <div class="py-2.5 flex items-center justify-between gap-2 text-sm ${i === state.queueIndex ? 'font-semibold text-accent' : ''}">
+          <button type="button" onclick="playQueueIndex(${i})" class="truncate text-left flex-1">${i + 1}. ${escapeHtml(t.name)}</button>
+          <span class="text-[11px] text-muted">${i === state.queueIndex ? 'Playing' : 'Queued'}</span>
+        </div>
+      `).join('');
+    }
+
+    function fmtTime(s) {
+      if (!Number.isFinite(s) || s < 0) return '0:00';
+      const m = Math.floor(s / 60);
+      const sec = Math.floor(s % 60);
+      return `${m}:${sec < 10 ? '0' : ''}${sec}`;
+    }
+
+    /* =========================================================================
+       7. WRITE (TABBED NOTES + BACKUP/RESTORE + MP3 HANDOFF)
+       ========================================================================= */
+    async function createNote() {
+      const note = {
+        id: 'note-' + Date.now(),
+        title: 'Untitled Song',
+        content: '',
+        updatedAt: Date.now()
+      };
+      state.notes.unshift(note);
+      state.activeNoteId = note.id;
+      await idbPut('notes', note);
+      renderNoteTabs();
+      loadActiveNoteIntoEditor();
+    }
+
+    function getActiveNote() {
+      return state.notes.find(n => n.id === state.activeNoteId) || state.notes[0] || null;
+    }
+
+    function loadActiveNoteIntoEditor() {
+      const n = getActiveNote();
+      if (!n) return;
+      state.activeNoteId = n.id;
+      document.getElementById('noteTitleInput').value = n.title;
+      document.getElementById('noteContentInput').value = n.content;
+      updateNoteFavBtn();
+    }
+
+    function updateNoteFavBtn() {
+      const n = getActiveNote();
+      const btn = document.getElementById('noteFavBtn');
+      if (!n) return;
+      btn.classList.toggle('bg-accent', isFav(n.id));
+      btn.classList.toggle('text-white', isFav(n.id));
+    }
+
+    function toggleCurrentNoteFav() {
+      const n = getActiveNote();
+      if (!n) return;
+      toggleFavourite({ id: n.id, category: 'notes', title: n.title || 'Untitled Note', subtitle: (n.content || '').slice(0, 120) });
+    }
+
+    let noteSaveTimer = null;
+    function onNoteEdit() {
+      const n = getActiveNote();
+      if (!n) return;
+      n.title = document.getElementById('noteTitleInput').value;
+      n.content = document.getElementById('noteContentInput').value;
+      n.updatedAt = Date.now();
+      document.getElementById('noteStatusLabel').textContent = 'Saving...';
+      clearTimeout(noteSaveTimer);
+      noteSaveTimer = setTimeout(async () => {
+        await idbPut('notes', n);
+        document.getElementById('noteStatusLabel').textContent = 'Autosaved to IndexedDB';
+        renderNoteTabs();
+      }, 250);
+    }
+
+    function renderNoteTabs() {
+      const q = (document.getElementById('noteSearchInput').value || '').toLowerCase().trim();
+      const list = state.notes.filter(n => !q || (n.title || '').toLowerCase().includes(q) || (n.content || '').toLowerCase().includes(q));
+      document.getElementById('noteTabsList').innerHTML = list.map(n => `
+        <button type="button" onclick="selectNote('${n.id}')" class="note-tab-pill w-44 sm:w-52 lg:w-full text-left px-3.5 py-2.5 rounded-2xl border transition ${n.id === state.activeNoteId ? 'bg-ink text-white border-ink' : 'bg-canvas border-hairline hover:bg-hairline/60'}">
+          <div class="text-xs font-semibold truncate">${escapeHtml(n.title || 'Untitled')}</div>
+          <div class="text-[11px] opacity-70 truncate mt-0.5">${escapeHtml((n.content || '').slice(0, 60) || 'Empty note')}</div>
+        </button>
+      `).join('');
+    }
+
+    function selectNote(id) { state.activeNoteId = id; renderNoteTabs(); loadActiveNoteIntoEditor(); }
+
+    function requestDeleteNote() {
+      if (!getActiveNote()) return;
+      state.pendingDeleteNoteId = getActiveNote().id;
+      document.getElementById('deleteNoteModal').classList.remove('hidden');
+    }
+
+    async function confirmDeleteNote() {
+      const id = state.pendingDeleteNoteId;
+      closeModal('deleteNoteModal');
+      if (!id) return;
+      state.notes = state.notes.filter(n => n.id !== id);
+      await idbDelete('notes', id);
+      if (!state.notes.length) await createNote();
+      else { state.activeNoteId = state.notes[0].id; renderNoteTabs(); loadActiveNoteIntoEditor(); }
+      showToast('Note deleted');
+    }
+
+    function exportCurrentNoteTxt() {
+      const n = getActiveNote();
+      if (!n) return;
+      const blob = new Blob([`${n.title}\n\n${n.content}`], { type: 'text/plain;charset=utf-8' });
+      downloadBlob(blob, `${(n.title || 'note').replace(/[^a-z0-9-_]+/gi, '_')}.txt`);
+    }
+
+    function sendNoteToMp3Tags() {
+      const n = getActiveNote();
+      if (!n) return;
+      document.getElementById('id3Lyrics').value = n.content || '';
+      if (!document.getElementById('id3Title').value) document.getElementById('id3Title').value = n.title || '';
+      navigate('tag');
+      showToast('Sent note to MP3 Lyrics (USLT)');
+    }
+
+    function pasteActiveNoteIntoLyrics() {
+      const n = getActiveNote();
+      if (!n) return;
+      document.getElementById('id3Lyrics').value = n.content || '';
+      showToast('Pasted active note');
+    }
+
+    function exportBackupJson() {
+      const payload = { exportedAt: new Date().toISOString(), notes: state.notes, favourites: state.favourites, customLinks: state.customLinks };
+      downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), 'arcknowledge-music-backup.json');
+    }
+
+    function importBackupJson(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.notes)) {
+            state.notes = data.notes;
+            for (const n of data.notes) await idbPut('notes', n);
+          }
+          if (Array.isArray(data.favourites)) {
+            state.favourites = data.favourites;
+            for (const f of data.favourites) await idbPut('favourites', f);
+          }
+          if (Array.isArray(data.customLinks)) {
+            state.customLinks = data.customLinks;
+            for (const c of data.customLinks) await idbPut('customLinks', c);
+          }
+          updateFavBadge();
+          renderNoteTabs();
+          loadActiveNoteIntoEditor();
+          showToast('Backup restored');
+        } catch { showToast('Invalid backup JSON'); }
+      };
+      reader.readAsText(file);
+    }
+
+    /* =========================================================================
+       8. RESEARCH (DATAMUSE + OFFLINE FALLBACK + GOOGLE LAUNCHER)
+       ========================================================================= */
+    const RESEARCH_MODES = ['rhymes', 'thesaurus', 'dictionary', 'poetry', 'idioms', 'proverbs', 'urban'];
+    let currentResearchMode = 'rhymes';
+
+    const OFFLINE_RESEARCH = {
+      idioms: [
+        { word: 'Hit the right note', def: 'Say or do something that resonates immediately.' },
+        { word: 'In tune with', def: 'Aligned with the mood, audience, or moment.' }
+      ],
+      proverbs: [
+        { word: 'Still waters run deep', def: 'Quiet restraint often carries the strongest weight.' },
+        { word: 'Measure twice, cut once', def: 'Verify arrangements and masters before releasing.' }
+      ],
+      urban: [
+        { word: 'Earworm', def: 'A hook or melody that loops effortlessly in memory.' },
+        { word: 'B-side', def: 'An alternate or deeper cut that builds cult loyalty.' }
+      ],
+      poetry: [
+        { word: 'Couplet', def: 'Two lines of verse, usually rhyming, forming a unit.' },
+        { word: 'Caesura', def: 'A deliberate pause inside a poetic or vocal line.' }
+      ]
+    };
+
+    function renderResearchTabs() {
+      document.getElementById('researchTabs').innerHTML = RESEARCH_MODES.map(m => `
+        <button type="button" onclick="setResearchMode('${m}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium capitalize border transition ${m === currentResearchMode ? 'bg-ink text-white border-ink' : 'bg-canvas border-hairline hover:bg-hairline'}">${m}</button>
+      `).join('');
+    }
+    function setResearchMode(m) { currentResearchMode = m; renderResearchTabs(); }
+
+    function launchGoogleSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('googleQueryInput').value.trim();
+      if (!q) return;
+      safeOpenExternal('https://www.google.com/search?q=' + encodeURIComponent(q), 'Google Search');
+    }
+
+    async function runResearchQuery(e) {
+      e.preventDefault();
+      const word = document.getElementById('researchWordInput').value.trim();
+      if (!word) return;
+      const box = document.getElementById('researchResults');
+      box.innerHTML = '<div class="text-xs text-muted col-span-full">Searching...</div>';
+
+      let entries = [];
+      try {
+        if (navigator.onLine && (currentResearchMode === 'rhymes' || currentResearchMode === 'thesaurus' || currentResearchMode === 'dictionary')) {
+          const endpoint = currentResearchMode === 'rhymes'
+            ? `https://api.datamuse.com/words?rel_rhy=${encodeURIComponent(word)}&max=18`
+            : currentResearchMode === 'thesaurus'
+              ? `https://api.datamuse.com/words?rel_syn=${encodeURIComponent(word)}&max=18`
+              : `https://api.datamuse.com/words?sp=${encodeURIComponent(word)}&md=d&max=6`;
+          const res = await fetch(endpoint);
+          const data = await res.json();
+          entries = data.map(d => ({ word: d.word, def: (d.defs && d.defs[0]) || `${currentResearchMode} match for "${word}"` }));
+        }
+      } catch { /* fallback below */ }
+
+      if (!entries.length) {
+        entries = (OFFLINE_RESEARCH[currentResearchMode] || []).concat([
+          { word: `${word} — offline cue`, def: `Connect online for live Datamuse ${currentResearchMode}, or save this prompt to your song notes.` }
+        ]);
+      }
+
+      box.innerHTML = entries.map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-canvas border border-hairline flex flex-col justify-between gap-2">
+          <div>
+            <div class="font-semibold text-sm">${escapeHtml(item.word)}</div>
+            <p class="text-xs text-muted mt-1">${escapeHtml(item.def)}</p>
+          </div>
+          <div class="flex items-center gap-3 pt-1">
+            <button type="button" onclick='saveResearchToNote(${JSON.stringify(item)})' class="text-xs text-accent font-medium hover:underline">Save to Note</button>
+            <button type="button" onclick='toggleFavourite({id:"res-${currentResearchMode}-${idx}-${encodeURIComponent(item.word)}",category:"research",title:${JSON.stringify(item.word)},subtitle:${JSON.stringify(item.def)}})' class="text-xs text-muted hover:text-ink">♥</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function saveResearchToNote(item) {
+      const n = getActiveNote();
+      if (!n) return;
+      n.content = `${n.content ? n.content + '\n' : ''}[${currentResearchMode}] ${item.word}: ${item.def}`;
+      n.updatedAt = Date.now();
+      await idbPut('notes', n);
+      showToast(`Saved "${item.word}" to active note`);
+    }
+
+    /* =========================================================================
+       9. MP3 TAGS (ID3v2.3 / ID3v2.4 PARSER & WRITER, AUDIO-SAFE)
+       ========================================================================= */
+    (function checkFsa() {
+      const el = document.getElementById('id3CapabilityBadge');
+      el.textContent = window.showSaveFilePicker
+        ? 'File System Access API supported: you can overwrite the original MP3 or download a copy.'
+        : 'Standard download mode: exports a tagged copy without modifying your original file.';
+    })();
+
+    function stripExistingId3v2(bytes) {
+      if (bytes.length >= 10 && bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33) {
+        const size = ((bytes[6] & 0x7f) << 21) | ((bytes[7] & 0x7f) << 14) | ((bytes[8] & 0x7f) << 7) | (bytes[9] & 0x7f);
+        const start = 10 + size;
+        return bytes.slice(start);
+      }
+      return bytes;
+    }
+
+    function encodeTextFrame(id, text, isV24) {
+      const enc = new TextEncoder();
+      const payload = enc.encode(text || '');
+      const frameBody = new Uint8Array(1 + payload.length);
+      frameBody[0] = 3; // UTF-8
+      frameBody.set(payload, 1);
+      return buildFrameHeader(id, frameBody, isV24);
+    }
+
+    function encodeUsltFrame(lyrics, isV24) {
+      const enc = new TextEncoder();
+      const desc = new Uint8Array([0]); // empty description + null
+      const body = enc.encode(lyrics || '');
+      const frameBody = new Uint8Array(1 + 3 + desc.length + body.length);
+      frameBody[0] = 3; // UTF-8
+      frameBody[1] = 101; frameBody[2] = 110; frameBody[3] = 103; // 'eng'
+      frameBody.set(desc, 4);
+      frameBody.set(body, 4 + desc.length);
+      return buildFrameHeader('USLT', frameBody, isV24);
+    }
+
+    function encodeApicFrame(imgBytes, mime, isV24) {
+      const enc = new TextEncoder();
+      const mimeBytes = enc.encode(mime || 'image/jpeg');
+      const frameBody = new Uint8Array(1 + mimeBytes.length + 1 + 1 + 1 + imgBytes.length);
+      let o = 0;
+      frameBody[o++] = 0; // ISO-8859-1 for mime/desc
+      frameBody.set(mimeBytes, o); o += mimeBytes.length;
+      frameBody[o++] = 0; // null terminator
+      frameBody[o++] = 3; // cover front
+      frameBody[o++] = 0; // empty desc terminator
+      frameBody.set(imgBytes, o);
+      return buildFrameHeader('APIC', frameBody, isV24);
+    }
+
+    function buildFrameHeader(id, body, isV24) {
+      const out = new Uint8Array(10 + body.length);
+      for (let i = 0; i < 4; i++) out[i] = id.charCodeAt(i);
+      const len = body.length;
+      if (isV24) {
+        out[4] = (len >> 21) & 0x7f; out[5] = (len >> 14) & 0x7f; out[6] = (len >> 7) & 0x7f; out[7] = len & 0x7f;
+      } else {
+        out[4] = (len >>> 24) & 0xff; out[5] = (len >>> 16) & 0xff; out[6] = (len >>> 8) & 0xff; out[7] = len & 0xff;
+      }
+      out.set(body, 10);
+      return out;
+    }
+
+    function toSynchsafe(n) {
+      return [(n >> 21) & 0x7f, (n >> 14) & 0x7f, (n >> 7) & 0x7f, n & 0x7f];
+    }
+
+    async function loadMp3ForTagging(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      state.id3File = file;
+      state.id3Handle = null;
+      const buf = new Uint8Array(await file.arrayBuffer());
+      state.id3AudioBytes = stripExistingId3v2(buf);
+      document.getElementById('id3FileName').textContent = `${file.name} (${(file.size / 1048576).toFixed(2)} MB)`;
+      if (!document.getElementById('id3Title').value) {
+        document.getElementById('id3Title').value = file.name.replace(/\.mp3$/i, '');
+      }
+      showToast('MP3 loaded locally');
+    }
+
+    async function loadId3CoverImage(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      state.id3CoverMime = f.type || 'image/jpeg';
+      state.id3CoverBytes = new Uint8Array(await f.arrayBuffer());
+      const img = document.getElementById('id3CoverPreview');
+      img.src = URL.createObjectURL(f);
+      img.classList.remove('hidden');
+      document.getElementById('id3CoverPlaceholder').classList.add('hidden');
+    }
+
+    function useGeneratedCoverForId3() {
+      const c = document.getElementById('coverPreviewCanvas');
+      c.toBlob(async (blob) => {
+        if (!blob) return;
+        state.id3CoverMime = 'image/png';
+        state.id3CoverBytes = new Uint8Array(await blob.arrayBuffer());
+        const img = document.getElementById('id3CoverPreview');
+        img.src = URL.createObjectURL(blob);
+        img.classList.remove('hidden');
+        document.getElementById('id3CoverPlaceholder').classList.add('hidden');
+        showToast('Attached Cover Maker artwork to MP3 tags');
+      }, 'image/png');
+    }
+
+    async function saveMp3Tags(overwriteOriginal) {
+      if (!state.id3AudioBytes) return showToast('Open an MP3 file first.');
+      const ver = document.querySelector('input[name="id3Version"]:checked').value;
+      const isV24 = ver === '2.4';
+
+      const frames = [
+        encodeTextFrame('TIT2', document.getElementById('id3Title').value, isV24),
+        encodeTextFrame('TPE1', document.getElementById('id3Artist').value, isV24),
+        encodeTextFrame('TALB', document.getElementById('id3Album').value, isV24),
+        encodeTextFrame('TPE2', document.getElementById('id3AlbumArtist').value, isV24),
+        encodeTextFrame('TCOM', document.getElementById('id3Composer').value, isV24),
+        encodeTextFrame(isV24 ? 'TDRC' : 'TYER', document.getElementById('id3Date').value, isV24),
+        encodeTextFrame('TCON', document.getElementById('id3Genre').value, isV24),
+        encodeTextFrame('TRCK', document.getElementById('id3Track').value, isV24),
+        encodeUsltFrame(document.getElementById('id3Lyrics').value, isV24)
+      ];
+      if (state.id3CoverBytes) frames.push(encodeApicFrame(state.id3CoverBytes, state.id3CoverMime, isV24));
+
+      const framesLen = frames.reduce((s, f) => s + f.length, 0);
+      const header = new Uint8Array(10);
+      header[0] = 0x49; header[1] = 0x44; header[2] = 0x33;
+      header[3] = isV24 ? 4 : 3; header[4] = 0; header[5] = 0;
+      const sz = toSynchsafe(framesLen);
+      header.set(sz, 6);
+
+      const out = new Uint8Array(10 + framesLen + state.id3AudioBytes.length);
+      let p = 0;
+      out.set(header, p); p += 10;
+      for (const f of frames) { out.set(f, p); p += f.length; }
+      out.set(state.id3AudioBytes, p);
+
+      const blob = new Blob([out], { type: 'audio/mpeg' });
+      const baseName = (state.id3File?.name || 'track.mp3').replace(/\.mp3$/i, '');
+
+      if (overwriteOriginal && window.showSaveFilePicker) {
+        try {
+          const handle = state.id3Handle || await window.showSaveFilePicker({
+            suggestedName: `${baseName}.mp3`,
+            types: [{ description: 'MP3 Audio', accept: { 'audio/mpeg': ['.mp3'] } }]
+          });
+          state.id3Handle = handle;
+          const writable = await handle.createWritable();
+          await writable.write(blob);
+          await writable.close();
+          return showToast('Overwrote MP3 with ID3 tags');
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+      downloadBlob(blob, `${baseName}-tagged.mp3`);
+      showToast(`Downloaded ID3v${ver} tagged MP3`);
+    }
+
+    /* =========================================================================
+       10. DESIGN (3000×3000 COVER MAKER & BOOKLET)
+       ========================================================================= */
+    function loadCoverPhoto(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => { state.coverPhotoImg = img; renderCoverCanvas(); };
+      img.src = URL.createObjectURL(f);
+    }
+
+    function drawCoverOnCanvas(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      const title = document.getElementById('coverTitle').value || 'RELEASE';
+      const artist = document.getElementById('coverArtist').value || 'Artist';
+      const colA = document.getElementById('coverColorA').value || '#111111';
+      const colB = document.getElementById('coverColorB').value || '#C84B31';
+      const style = document.getElementById('coverStyle').value;
+
+      ctx.clearRect(0, 0, size, size);
+      ctx.fillStyle = colA;
+      ctx.fillRect(0, 0, size, size);
+
+      if (state.coverPhotoImg) {
+        ctx.save();
+        ctx.globalAlpha = 0.45;
+        ctx.drawImage(state.coverPhotoImg, 0, 0, size, size);
+        ctx.restore();
+      }
+
+      if (style === 'orbit') {
+        ctx.strokeStyle = colB;
+        ctx.lineWidth = size * 0.015;
+        [0.18, 0.3, 0.42].forEach(r => {
+          ctx.beginPath(); ctx.arc(size * 0.5, size * 0.5, size * r, 0, Math.PI * 2); ctx.stroke();
+        });
+      } else if (style === 'monolith') {
+        ctx.fillStyle = colB;
+        ctx.fillRect(size * 0.08, size * 0.08, size * 0.84, size * 0.14);
+      } else {
+        ctx.fillStyle = colB;
+        ctx.fillRect(0, size * 0.72, size, size * 0.28);
+      }
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `700 ${Math.round(size * 0.085)}px "Space Grotesk", Inter, sans-serif`;
+      ctx.fillText(title.toUpperCase(), size * 0.07, size * 0.86, size * 0.86);
+
+      ctx.font = `500 ${Math.round(size * 0.036)}px Inter, sans-serif`;
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      ctx.fillText(artist, size * 0.07, size * 0.93, size * 0.86);
+    }
+
+    function renderCoverCanvas() {
+      drawCoverOnCanvas(document.getElementById('coverPreviewCanvas'), 900);
+    }
+
+    function exportCover3000() {
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = 3000;
+      exportCanvas.height = 3000;
+      drawCoverOnCanvas(exportCanvas, 3000);
+      exportCanvas.toBlob(blob => {
+        if (blob) {
+          downloadBlob(blob, 'arcknowledge-cover-3000x3000.png');
+          showToast('Exported 3000×3000 PNG');
+        }
+      }, 'image/png');
+    }
+
+    function sendCoverToMp3Tags() {
+      useGeneratedCoverForId3();
+      navigate('tag');
+    }
+
+    /* =========================================================================
+       11. DIRECTORY RENDERING, GLOBAL SEARCH & SUGGEST A LINK
+       ========================================================================= */
+    function allDirectoryItems() {
+      const merged = JSON.parse(JSON.stringify(DIRECTORIES));
+      for (const c of state.customLinks) {
+        (merged[c.category] = merged[c.category] || []).unshift(c);
+      }
+      return merged;
+    }
+
+    function renderDirectoryCard(item, category) {
+      const favItem = { id: item.id, category, title: item.name, subtitle: `${item.region} · ${item.desc}`, url: item.url };
+      return `
+        <div class="bg-surface border border-hairline rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-ink/40 transition">
+          <div class="space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-display font-bold text-base">${escapeHtml(item.name)}</h4>
+              <button type="button" onclick='toggleFavourite(${JSON.stringify(favItem)})' aria-label="Favourite ${escapeAttr(item.name)}"
+                class="text-base leading-none ${isFav(item.id) ? 'text-accent' : 'text-muted hover:text-ink'}">♥</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-canvas border border-hairline text-muted">${escapeHtml(item.region)}</span>
+              ${item.country ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-canvas border border-hairline text-muted">${escapeHtml(item.country)}</span>` : ''}
+            </div>
+            <p class="text-xs text-muted leading-relaxed pt-1">${escapeHtml(item.desc)}</p>
+          </div>
+          <button type="button" onclick="safeOpenExternal('${escapeAttr(item.url)}','${escapeAttr(item.name)}')"
+            class="text-xs font-medium text-ink hover:text-accent text-left transition">Visit Official Site ↗</button>
+        </div>
+      `;
+    }
+
+    const VIEW_CONFIG = {
+      release: { step: '06 · Release', title: 'Music Distributors Worldwide', cats: ['distributors'], next: 'promote' },
+      promote: { step: '07 · Promote & Chat', title: 'Social Media Platforms', cats: ['social'], next: 'merch' },
+      merch: { step: '08 · Merch', title: 'Printing & Merch Providers', cats: ['merch'], next: 'events' },
+      events: { step: '09 · Events', title: 'Event Hosting & Ticketing', cats: ['events'], next: 'travel' },
+      travel: { step: '10 · Travel', title: 'Flights & Hotels for Touring', cats: ['flights', 'hotels'], next: 'write' }
+    };
+
+    function renderDirectoryView(view, selectedRegion = 'All') {
+      const cfg = VIEW_CONFIG[view];
+      const sec = document.getElementById('view-' + view);
+      const data = allDirectoryItems();
+
+      sec.innerHTML = `
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-accent font-semibold">${cfg.step}</p>
+            <h2 class="font-display text-3xl font-bold tracking-tight">${cfg.title}</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openSuggestModal()" class="px-4 py-2 rounded-full bg-ink text-white hover:bg-accent text-xs font-medium transition">+ Suggest a link</button>
+            <button type="button" onclick="navigate('${cfg.next}')" class="px-4 py-2 rounded-full bg-surface border border-hairline hover:bg-canvas text-xs font-medium transition">Next Stage →</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          ${REGIONS.map(r => `
+            <button type="button" onclick="renderDirectoryView('${view}','${r}')"
+              class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${r === selectedRegion ? 'bg-ink text-white border-ink' : 'bg-surface border-hairline hover:bg-canvas'}">${r}</button>
+          `).join('')}
+        </div>
+        ${cfg.cats.map(cat => {
+          const items = (data[cat] || []).filter(i => selectedRegion === 'All' || i.region === selectedRegion || i.region === 'Global');
+          return `
+            <div class="space-y-3">
+              ${cfg.cats.length > 1 ? `<h3 class="font-display text-xl font-bold capitalize">${cat}</h3>` : ''}
+              <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${items.length ? items.map(it => renderDirectoryCard(it, cat)).join('') : '<p class="text-sm text-muted">No entries for this region yet.</p>'}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function renderDirectorySection(containerId, cat, region) {
+      const data = allDirectoryItems();
+      const items = (data[cat] || []).filter(i => region === 'All' || i.region === region || i.region === 'Global');
+      document.getElementById(containerId).innerHTML = items.map(it => renderDirectoryCard(it, cat)).join('');
+    }
+
+    function renderDesignTools() {
+      renderDirectorySection('designToolsGrid', 'design', 'All');
+    }
+
+    function openSuggestModal() { document.getElementById('suggestModal').classList.remove('hidden'); }
+
+    async function submitSuggestedLink(e) {
+      e.preventDefault();
+      const item = {
+        id: 'custom-' + Date.now(),
+        name: document.getElementById('sugName').value.trim(),
+        url: document.getElementById('sugUrl').value.trim(),
+        category: document.getElementById('sugCategory').value,
+        region: document.getElementById('sugRegion').value,
+        desc: document.getElementById('sugDesc').value.trim()
+      };
+      state.customLinks.unshift(item);
+      await idbPut('customLinks', item);
+      await toggleFavourite({ id: item.id, category: item.category, title: item.name, subtitle: `${item.region} · ${item.desc}`, url: item.url });
+      closeModal('suggestModal');
+      e.target.reset();
+      showToast('Link added & saved to Favourites');
+    }
+
+    /* Global Search */
+    function runGlobalSearch(q) {
+      const query = (q || '').trim().toLowerCase();
+      const bar = document.getElementById('searchResultsBar');
+      const list = document.getElementById('searchResultsList');
+      if (!query) return bar.classList.add('hidden');
+
+      const results = [];
+      WORKFLOW_CATEGORIES.filter(c => c.name.toLowerCase().includes(query) || c.desc.toLowerCase().includes(query))
+        .forEach(c => results.push({ label: `Tool · ${c.name}`, sub: c.desc, action: () => navigate(c.id) }));
+
+      state.notes.filter(n => (n.title || '').toLowerCase().includes(query) || (n.content || '').toLowerCase().includes(query))
+        .forEach(n => results.push({ label: `Note · ${n.title || 'Untitled'}`, sub: (n.content || '').slice(0, 70), action: () => { state.activeNoteId = n.id; navigate('write'); } }));
+
+      const data = allDirectoryItems();
+      Object.entries(data).forEach(([cat, arr]) => {
+        arr.filter(i => i.name.toLowerCase().includes(query) || i.desc.toLowerCase().includes(query) || i.region.toLowerCase().includes(query))
+          .forEach(i => results.push({ label: `${cat} · ${i.name}`, sub: i.desc, action: () => safeOpenExternal(i.url, i.name) }));
+      });
+
+      document.getElementById('searchResultsCount').textContent = `${results.length} matching item(s)`;
+      list.innerHTML = results.slice(0, 12).map((r, i) => `
+        <button type="button" data-sr="${i}" class="text-left p-3 rounded-xl bg-canvas hover:bg-hairline border border-hairline transition">
+          <div class="text-xs font-semibold">${escapeHtml(r.label)}</div>
+          <div class="text-[11px] text-muted truncate">${escapeHtml(r.sub)}</div>
+        </button>
+      `).join('');
+      list.querySelectorAll('[data-sr]').forEach((el, i) => {
+        el.onclick = () => { results[i].action(); clearGlobalSearch(); };
+      });
+      bar.classList.remove('hidden');
+    }
+
+    function clearGlobalSearch() {
+      document.getElementById('globalSearchInput').value = '';
+      document.getElementById('heroSearchInput').value = '';
+      document.getElementById('searchResultsBar').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       12. LEGAL MODALS & INSTALL PROMPT
+       ========================================================================= */
+    const LEGAL_DOCS = {
+      privacy: `
+        <p><strong>Effective Date:</strong> [YYYY-MM-DD] · <strong>Controller:</strong> [Business / Entity Name], [Address], [Contact Email].</p>
+        <p><strong>Local Storage &amp; User Files:</strong> Arcknowledge - Music is a front-end-only PWA with no user accounts. Notes, favourites, and suggested links are stored locally in your browser via IndexedDB. Audio files and ID3v2 edits never leave your device.</p>
+        <p><strong>POPIA &amp; GDPR:</strong> We do not operate central servers to harvest personal song drafts. Where you use external links or third-party APIs (such as Datamuse or Google Search), their respective privacy policies apply. You may exercise access, deletion, or export rights locally via JSON backup/restore or by clearing browser storage.</p>
+        <p><strong>Age Requirements:</strong> Intended for users meeting applicable digital consent ages in their jurisdiction (13+ or 16+ under local law).</p>
+      `,
+      termsOfUse: `
+        <p><strong>Acceptance:</strong> By using Arcknowledge - Music, you agree to use its tools lawfully and respect third-party intellectual property.</p>
+        <p><strong>Copyright &amp; User Content:</strong> You retain full ownership of your lyrics, recordings, artwork, and notes. You are solely responsible for ensuring you hold rights to samples, stems, and metadata you embed.</p>
+        <p><strong>AI &amp; Research Tools:</strong> Research outputs and external AI assistants may contain inaccuracies; verify legal, licensing, and factual details independently.</p>
+      `,
+      termsConditions: `
+        <p><strong>Third-Party Links, Bookings &amp; Purchases:</strong> Distributors, merch printers, airlines, hotels, ticketing platforms, and social networks are independent services. Pricing, fulfilment, and disputes are governed by their terms.</p>
+        <p><strong>Liability:</strong> Provided "as is" without warranties. Back up important masters, stems, and notes before overwriting files via the File System Access API.</p>
+        <p><strong>Contact:</strong> [Legal Contact Email] · [Support URL].</p>
+      `
+    };
+
+    function openLegalModal(key) {
+      const titles = { privacy: 'Privacy Policy', termsOfUse: 'Terms of Use', termsConditions: 'Terms and Conditions' };
+      document.getElementById('legalTitle').textContent = titles[key] || 'Legal';
+      document.getElementById('legalBody').innerHTML = LEGAL_DOCS[key] || '';
+      document.getElementById('legalModal').classList.remove('hidden');
+    }
+
+    function openInstallModal() {
+      document.getElementById('deferredInstallBox').classList.toggle('hidden', !state.deferredInstallPrompt);
+      document.getElementById('installModal').classList.remove('hidden');
+    }
+
+    async function triggerNativeInstall() {
+      if (!state.deferredInstallPrompt) return;
+      state.deferredInstallPrompt.prompt();
+      await state.deferredInstallPrompt.userChoice;
+      state.deferredInstallPrompt = null;
+      closeModal('installModal');
+    }
+
+    /* =========================================================================
+       13. UTILITIES & INITIALIZATION
+       ========================================================================= */
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function escapeAttr(s) { return escapeHtml(s).replace(/`/g, '&#96;'); }
+    function downloadBlob(blob, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    function initHomeSections() {
+      document.getElementById('homeCategoryGrid').innerHTML = WORKFLOW_CATEGORIES.map(c => `
+        <button type="button" onclick="navigate('${c.id}')" class="bg-surface border border-hairline rounded-2xl p-5 text-left hover:border-ink transition group reveal">
+          <div class="flex items-center justify-between text-xs font-mono text-muted">
+            <span>${c.step}</span>
+            <span class="group-hover:translate-x-0.5 transition">→</span>
+          </div>
+          <div class="font-display font-bold text-lg mt-2">${c.name}</div>
+          <p class="text-xs text-muted mt-1 leading-relaxed">${c.desc}</p>
+        </button>
+      `).join('');
+
+      const stripItems = [...WORKFLOW_CATEGORIES, ...WORKFLOW_CATEGORIES];
+      document.getElementById('marqueeTrack').innerHTML = stripItems.map(c => `
+        <button type="button" onclick="navigate('${c.id}')" class="px-4 py-2 rounded-full bg-surface border border-hairline text-xs font-medium whitespace-nowrap hover:border-ink transition">
+          ${c.step} · ${c.name}
+        </button>
+      `).join('');
+
+      const faqs = [
+        ['Do my songs or lyrics ever upload to a server?', 'No. Notes and favourites live in IndexedDB on your device; MP3 tagging and 3000×3000 cover exports run locally in your browser.'],
+        ['Why does Google Search open in a new tab?', 'Google sends X-Frame-Options and CSP headers that prevent embedding inside frames, so launching in a new tab is reliable.'],
+        ['Can I overwrite an MP3 directly?', 'On Chromium browsers supporting the File System Access API, you can overwrite the original file; otherwise download the tagged copy.']
+      ];
+      document.getElementById('homeAccordions').innerHTML = faqs.map(([q, a], i) => `
+        <div class="py-3">
+          <button type="button" onclick="toggleFaq(${i})" class="w-full flex items-center justify-between text-left text-sm font-semibold">
+            <span>${q}</span>
+            <span id="faq-icon-${i}" class="text-muted">+</span>
+          </button>
+          <div id="faq-body-${i}" class="hidden text-xs text-muted pt-2 leading-relaxed">${a}</div>
+        </div>
+      `).join('');
+
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); obs.unobserve(en.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    }
+
+    function toggleFaq(i) {
+      const body = document.getElementById('faq-body-' + i);
+      const icon = document.getElementById('faq-icon-' + i);
+      const open = body.classList.toggle('hidden');
+      icon.textContent = open ? '+' : '−';
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await openDB();
+      state.notes = await idbGetAll('notes');
+      state.favourites = await idbGetAll('favourites');
+      state.customLinks = await idbGetAll('customLinks');
+      if (!state.notes.length) await createNote();
+      else state.activeNoteId = state.notes[0].id;
+
+      updateFavBadge();
+      initHomeSections();
+      renderResearchTabs();
+      renderDirectorySection('aiDirectoryGrid', 'ai', 'All');
+      renderCoverCanvas();
+      navigate('home');
+
+      // Audio bindings
+      document.getElementById('playerFileInput').addEventListener('change', e => handleAudioFiles(e.target.files));
+      document.getElementById('playerFolderInput').addEventListener('change', e => handleAudioFiles(e.target.files));
+      document.getElementById('playPauseBtn').addEventListener('click', () => {
+        if (!audioEl.src) return showToast('Load an audio file first.');
+        audioEl.paused ? audioEl.play() : audioEl.pause();
+      });
+      document.getElementById('prevBtn').addEventListener('click', () => playQueueIndex(state.queueIndex - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => playQueueIndex(state.queueIndex + 1));
+      document.getElementById('volumeBar').addEventListener('input', e => { audioEl.volume = parseFloat(e.target.value); });
+      document.getElementById('seekBar').addEventListener('input', e => {
+        if (audioEl.duration) audioEl.currentTime = (parseFloat(e.target.value) / 100) * audioEl.duration;
+      });
+      audioEl.addEventListener('play', () => {
+        document.getElementById('playIcon').classList.add('hidden');
+        document.getElementById('pauseIcon').classList.remove('hidden');
+      });
+      audioEl.addEventListener('pause', () => {
+        document.getElementById('playIcon').classList.remove('hidden');
+        document.getElementById('pauseIcon').classList.add('hidden');
+      });
+      audioEl.addEventListener('timeupdate', () => {
+        document.getElementById('currentTime').textContent = fmtTime(audioEl.currentTime);
+        document.getElementById('durationTime').textContent = fmtTime(audioEl.duration);
+        if (audioEl.duration) document.getElementById('seekBar').value = (audioEl.currentTime / audioEl.duration) * 100;
+      });
+      audioEl.addEventListener('ended', () => {
+        if (state.queueIndex + 1 < state.queue.length) playQueueIndex(state.queueIndex + 1);
+      });
+
+      // Global search bindings
+      document.getElementById('globalSearchInput').addEventListener('input', e => runGlobalSearch(e.target.value));
+      document.getElementById('heroSearchInput').addEventListener('input', e => runGlobalSearch(e.target.value));
+
+      // PWA & Offline listeners
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        state.deferredInstallPrompt = e;
+      });
+      const syncOnline = () => document.getElementById('offlineBanner').classList.toggle('hidden', navigator.onLine);
+      window.addEventListener('online', syncOnline);
+      window.addEventListener('offline', syncOnline);
+      syncOnline();
+    });
+  </script>
+</body>
+</html>
