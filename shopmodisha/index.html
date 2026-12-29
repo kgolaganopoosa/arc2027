@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#DC2626" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Shop MODISHA" />
+  <title>Arcknowledge - Shop MODISHA</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: '#DC2626',
+              dark: '#B91C1C',
+              light: '#FEE2E2',
+            },
+            fresh: '#16A34A',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Supabase JS Client (Optional live backend; seamless local fallback included) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FFFFFF;
+      color: #111827;
+      padding-bottom: 76px;
+      overflow-x: hidden;
+    }
+    /* Hide scrollbars for horizontal pill rows */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Smooth slide animations */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade { animation: fadeIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+
+  <!-- =====================================================================
+       TOAST / NOTIFICATION CONTAINER (Replaces native alert/confirm)
+       ===================================================================== -->
+  <div id="toast-container" class="fixed top-16 right-3 left-3 sm:left-auto sm:w-80 z-[120] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =====================================================================
+       STICKY TOP NAVIGATION BAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo + Title (Arcknowledge / Shop MODISHA) -->
+      <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <div id="nav-app-icon" class="w-10 h-10 rounded-xl overflow-hidden shadow-sm shrink-0 bg-brand-red flex items-center justify-center">
+          <!-- Programmatic 5-petal white flower on red background -->
+          <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" rx="20" fill="#DC2626"/>
+            <g transform="translate(50,50)" fill="#FFFFFF">
+              <ellipse cx="0" cy="-20" rx="11" ry="16" />
+              <ellipse cx="0" cy="-20" rx="11" ry="16" transform="rotate(72)" />
+              <ellipse cx="0" cy="-20" rx="11" ry="16" transform="rotate(144)" />
+              <ellipse cx="0" cy="-20" rx="11" ry="16" transform="rotate(216)" />
+              <ellipse cx="0" cy="-20" rx="11" ry="16" transform="rotate(288)" />
+              <circle cx="0" cy="0" r="8" fill="#DC2626"/>
+              <circle cx="0" cy="0" r="5" fill="#FFFFFF"/>
+            </g>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-base sm:text-lg font-extrabold tracking-tight text-gray-900">Arcknowledge</div>
+          <div class="text-[11px] sm:text-xs font-semibold text-brand-red -mt-0.5 tracking-wide">Shop MODISHA</div>
+        </div>
+      </button>
+
+      <!-- Right Actions: Cart / Shopping List & Quick Auth -->
+      <div class="flex items-center gap-2">
+        <button id="nav-admin-badge" onclick="openAdminDashboard()" class="hidden px-2.5 py-1.5 rounded-full bg-gray-900 text-white text-[11px] font-semibold items-center gap-1 shadow-sm">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Admin</span>
+        </button>
+
+        <button onclick="openCartDrawer()" class="relative flex items-center gap-1.5 bg-brand-red hover:bg-brand-dark text-white px-3 py-2 rounded-full text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95">
+          <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="cart-count-badge" class="bg-white text-brand-red text-[11px] font-extrabold px-1.5 py-0.5 rounded-full min-w-[20px] text-center leading-none">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT VIEWS (Controlled by Bottom Nav)
+       ===================================================================== -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 pb-8">
+
+    <!-- ======================= HOME VIEW ======================= -->
+    <section id="view-home" class="animate-fade space-y-4">
+
+      <!-- HERO SECTION -->
+      <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-brand-red via-red-600 to-rose-700 text-white p-5 sm:p-8 shadow-md">
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur text-white text-[11px] font-semibold px-3 py-1 rounded-full mb-3">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            MODISHA Community Delivery
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight">
+            Fresh Groceries Delivered Across MODISHA
+          </h1>
+          <p class="text-xs sm:text-sm text-red-50 mt-2 leading-relaxed max-w-xl">
+            Everyday essentials, fresh produce, butchery, bakery, and household favorites brought straight to your doorstep in <strong>Shakung, Shakunyaneng, Moiletswane, and Dipompong</strong>.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 mt-4 text-[11px] sm:text-xs font-medium text-white/95">
+            <span class="bg-black/20 px-2.5 py-1 rounded-full flex items-center gap-1"><i data-lucide="truck" class="w-3.5 h-3.5"></i> Delivery from <span id="hero-delivery-fee">R5.00</span></span>
+            <span class="bg-black/20 px-2.5 py-1 rounded-full flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> Same-day local drops</span>
+            <span class="bg-black/20 px-2.5 py-1 rounded-full flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> 20 Grocery Aisles</span>
+          </div>
+        </div>
+        <!-- Decorative Background Shapes -->
+        <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute right-6 top-6 opacity-15 hidden sm:block pointer-events-none">
+          <svg viewBox="0 0 100 100" class="w-32 h-32" fill="#FFFFFF">
+            <g transform="translate(50,50)">
+              <ellipse cx="0" cy="-22" rx="12" ry="18" />
+              <ellipse cx="0" cy="-22" rx="12" ry="18" transform="rotate(72)" />
+              <ellipse cx="0" cy="-22" rx="12" ry="18" transform="rotate(144)" />
+              <ellipse cx="0" cy="-22" rx="12" ry="18" transform="rotate(216)" />
+              <ellipse cx="0" cy="-22" rx="12" ry="18" transform="rotate(288)" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- INSTALL APP BUTTON (Directly after Hero, before Search Bar) -->
+      <div class="flex items-center justify-between gap-3 bg-gray-50 border border-gray-200 rounded-2xl p-3 sm:px-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-brand-red flex items-center justify-center shrink-0 shadow-sm">
+            <svg viewBox="0 0 100 100" class="w-7 h-7" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(50,50)" fill="#FFFFFF">
+                <ellipse cx="0" cy="-20" rx="11" ry="16" />
+                <ellipse cx="0" cy="-20" rx="11" ry="16" transform="rotate(72)" />
+                <ellipse cx="0" cy="-20" rx="11" ry="16" transform="rotate(144)" />
+                <ellipse cx="0" cy="-20" rx="11" ry="16" transform="rotate(216)" />
+                <ellipse cx="0" cy="-20" rx="11" ry="16" transform="rotate(288)" />
+                <circle cx="0" cy="0" r="6" fill="#DC2626"/>
+              </g>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-xs sm:text-sm font-bold text-gray-900 truncate">Install Shop MODISHA App</p>
+            <p class="text-[11px] text-gray-500 truncate">Faster checkout, offline browsing & instant order alerts.</p>
+          </div>
+        </div>
+        <button id="install-app-btn" onclick="triggerInstallApp()" class="shrink-0 bg-brand-red hover:bg-brand-dark text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition active:scale-95 flex items-center gap-1.5">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Install App</span>
+        </button>
+      </div>
+
+      <!-- MAIN SEARCH BAR & FILTERS -->
+      <div class="bg-white border border-gray-200 rounded-2xl p-3 sm:p-4 shadow-sm space-y-3">
+        <!-- Search Input -->
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="search-input" type="text" oninput="renderProducts()" placeholder="Search groceries, brands, or categories..." class="w-full pl-10 pr-9 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-red/30 focus:border-brand-red transition" />
+          <button id="clear-search-btn" onclick="document.getElementById('search-input').value=''; renderProducts();" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Filter & Sort Row -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="sort-select" onchange="renderProducts()" class="bg-gray-50 border border-gray-200 text-gray-700 text-xs font-semibold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-red/30">
+            <option value="default">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+
+          <button id="filter-sale-btn" onclick="toggleFilter('sale')" class="px-3 py-2 rounded-xl text-xs font-semibold border border-gray-200 bg-gray-50 text-gray-700 hover:bg-gray-100 transition flex items-center gap-1.5">
+            <i data-lucide="tag" class="w-3.5 h-3.5"></i> On Sale
+          </button>
+
+          <button id="filter-stock-btn" onclick="toggleFilter('stock')" class="px-3 py-2 rounded-xl text-xs font-semibold border border-gray-200 bg-gray-50 text-gray-700 hover:bg-gray-100 transition flex items-center gap-1.5">
+            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> In Stock
+          </button>
+
+          <span id="product-count-label" class="ml-auto text-[11px] font-medium text-gray-500"></span>
+        </div>
+
+        <!-- Scrollable Category Pills (Exact Category Names Only) -->
+        <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 pt-0.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- PRODUCTS GRID (Strictly 2 columns on mobile, 3-4 on tablet/desktop) -->
+      <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="products-empty" class="hidden text-center py-12 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+        <i data-lucide="package-search" class="w-10 h-10 text-gray-400 mx-auto mb-2"></i>
+        <p class="text-sm font-bold text-gray-800">No products found</p>
+        <p class="text-xs text-gray-500 mt-1">Try clearing your search or switching category filters.</p>
+        <button onclick="resetAllFilters()" class="mt-3 px-4 py-2 bg-brand-red text-white text-xs font-semibold rounded-xl">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- ======================= ORDERS VIEW ======================= -->
+    <section id="view-orders" class="hidden animate-fade space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-gray-900">My Orders</h2>
+          <p class="text-xs text-gray-500">Track your Shop MODISHA grocery deliveries</p>
+        </div>
+      </div>
+      <div id="user-orders-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ======================= RECEIPTS VIEW ======================= -->
+    <section id="view-receipts" class="hidden animate-fade space-y-4">
+      <div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-gray-900">My Receipts</h2>
+        <p class="text-xs text-gray-500">Automatically generated once your order is marked complete</p>
+      </div>
+      <div id="user-receipts-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ======================= INBOX VIEW ======================= -->
+    <section id="view-inbox" class="hidden animate-fade space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-gray-900">Inbox</h2>
+          <p class="text-xs text-gray-500">Welcome messages, order updates & community broadcasts</p>
+        </div>
+        <button onclick="markAllMessagesRead()" class="text-xs font-semibold text-brand-red hover:underline">Mark all read</button>
+      </div>
+      <div id="user-inbox-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ======================= PROFILE VIEW ======================= -->
+    <section id="view-profile" class="hidden animate-fade space-y-4">
+      <div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-gray-900">My Profile</h2>
+        <p class="text-xs text-gray-500">Manage your account and Google Maps delivery link</p>
+      </div>
+      <div id="profile-content"></div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER (With Arcknowledge / Shop MODISHA & Legal Modals)
+         ===================================================================== -->
+    <footer class="mt-10 pt-6 pb-4 border-t border-gray-200 text-center space-y-3">
+      <div class="flex flex-col items-center justify-center">
+        <div class="text-base font-extrabold tracking-tight text-gray-900">Arcknowledge</div>
+        <div class="text-xs font-semibold text-brand-red -mt-0.5">Shop MODISHA</div>
+        <p class="text-[11px] text-gray-500 mt-1">Serving Shakung, Shakunyaneng, Moiletswane & Dipompong</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-gray-600">
+        <button onclick="openLegalModal('privacy')" class="hover:text-brand-red transition">Privacy Policy</button>
+        <span class="text-gray-300">•</span>
+        <button onclick="openLegalModal('use')" class="hover:text-brand-red transition">Terms of Use</button>
+        <span class="text-gray-300">•</span>
+        <button onclick="openLegalModal('conditions')" class="hover:text-brand-red transition">Terms and Conditions</button>
+      </div>
+      <p class="text-[10px] text-gray-400">&copy; 2026 Arcknowledge - Shop MODISHA. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       FIXED BOTTOM NAVIGATION BAR (5 Tabs)
+       ===================================================================== -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 shadow-[0_-2px_10px_rgba(0,0,0,0.04)]">
+    <div class="max-w-lg mx-auto grid grid-cols-5 h-16">
+      <button onclick="switchTab('home')" data-tab="home" class="bottom-nav-btn flex flex-col items-center justify-center gap-0.5 text-brand-red">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold">Home</span>
+      </button>
+      <button onclick="switchTab('orders')" data-tab="orders" class="bottom-nav-btn flex flex-col items-center justify-center gap-0.5 text-gray-500">
+        <i data-lucide="package" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">Orders</span>
+      </button>
+      <button onclick="switchTab('receipts')" data-tab="receipts" class="bottom-nav-btn flex flex-col items-center justify-center gap-0.5 text-gray-500">
+        <i data-lucide="receipt" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">Receipts</span>
+      </button>
+      <button onclick="switchTab('inbox')" data-tab="inbox" class="bottom-nav-btn relative flex flex-col items-center justify-center gap-0.5 text-gray-500">
+        <i data-lucide="mail" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">Inbox</span>
+        <span id="inbox-unread-badge" class="hidden absolute top-2 right-4 sm:right-6 bg-brand-red text-white text-[9px] font-extrabold px-1.5 rounded-full min-w-[16px] text-center">0</span>
+      </button>
+      <button onclick="switchTab('profile')" data-tab="profile" class="bottom-nav-btn flex flex-col items-center justify-center gap-0.5 text-gray-500">
+        <i data-lucide="user" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">Profile</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       CART / SHOPPING LIST DRAWER
+       ===================================================================== -->
+  <div id="cart-drawer-overlay" onclick="closeCartDrawer()" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-4 py-3.5 border-b border-gray-200 flex items-center justify-between bg-gray-50">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-red"></i>
+        <h3 class="font-extrabold text-gray-900">Cart / Shopping List</h3>
+      </div>
+      <button onclick="closeCartDrawer()" class="p-1.5 rounded-lg hover:bg-gray-200 text-gray-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+    <div class="border-t border-gray-200 p-4 bg-gray-50 space-y-3">
+      <div class="space-y-1.5 text-xs sm:text-sm">
+        <div class="flex justify-between text-gray-600">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="font-semibold text-gray-900">R0.00</span>
+        </div>
+        <div class="flex justify-between text-gray-600">
+          <span>Delivery Charge</span>
+          <span id="cart-delivery" class="font-semibold text-gray-900">R5.00</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-gray-900 pt-2 border-t border-gray-200">
+          <span>Total</span>
+          <span id="cart-total" class="text-brand-red">R0.00</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="deleteCartList()" class="col-span-1 py-2.5 px-2 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-brand-red text-xs font-bold transition flex items-center justify-center gap-1">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete List
+        </button>
+        <button onclick="checkoutCart()" class="col-span-2 py-2.5 px-4 rounded-xl bg-brand-red hover:bg-brand-dark text-white text-xs sm:text-sm font-bold shadow-sm transition active:scale-95 flex items-center justify-center gap-1.5">
+          <i data-lucide="check-circle" class="w-4 h-4"></i> Place Order
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       LEGAL & ADMIN LOGIN MODAL
+       ===================================================================== -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-[70] bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white w-full max-w-2xl max-h-[88vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade">
+      <div class="px-4 py-3.5 border-b border-gray-200 flex items-center justify-between bg-gray-50">
+        <h3 id="legal-modal-title" class="text-sm sm:text-base font-extrabold text-gray-900">Legal Information</h3>
+        <button onclick="closeLegalModal()" class="p-1.5 rounded-lg hover:bg-gray-200 text-gray-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="legal-modal-body" class="p-4 sm:p-5 overflow-y-auto text-xs sm:text-sm text-gray-700 leading-relaxed space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       INSTALL APP INSTRUCTIONS MODAL (Fallback for iOS / Desktop)
+       ===================================================================== -->
+  <div id="install-modal" class="hidden fixed inset-0 z-[75] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-2xl space-y-3 animate-fade">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-gray-900">Install Shop MODISHA</h3>
+        <button onclick="document.getElementById('install-modal').classList.add('hidden')" class="p-1 rounded-lg hover:bg-gray-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-gray-600">Add <strong>Arcknowledge - Shop MODISHA</strong> to your home screen for the best app experience:</p>
+      <div class="bg-gray-50 rounded-xl p-3 text-xs space-y-2 border border-gray-200">
+        <p><strong>Android / Chrome:</strong> Tap the browser menu (⋮) and select <em>"Install App"</em> or <em>"Add to Home screen"</em>.</p>
+        <p><strong>iPhone / Safari:</strong> Tap the Share button (⎋) and select <em>"Add to Home Screen"</em>.</p>
+      </div>
+      <button onclick="document.getElementById('install-modal').classList.add('hidden')" class="w-full py-2.5 bg-brand-red text-white text-xs font-bold rounded-xl">Got It</button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FULL ADMIN DASHBOARD MODAL
+       ===================================================================== -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-[80] bg-gray-100 flex flex-col">
+    <!-- Admin Header -->
+    <div class="bg-gray-900 text-white px-4 py-3 flex items-center justify-between shadow-md shrink-0">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-brand-red flex items-center justify-center">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm font-extrabold">Admin Dashboard</div>
+          <div class="text-[10px] text-gray-400">Arcknowledge - Shop MODISHA</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="logoutAdmin()" class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-[11px] font-bold">Logout</button>
+        <button onclick="closeAdminDashboard()" class="p-1.5 rounded-lg bg-gray-800 hover:bg-gray-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+
+    <!-- Admin Tabs -->
+    <div class="bg-white border-b border-gray-200 px-3 flex items-center gap-1 overflow-x-auto no-scrollbar shrink-0">
+      <button onclick="switchAdminTab('overview')" data-admintab="overview" class="admin-tab-btn px-3 py-3 text-xs font-bold border-b-2 border-brand-red text-brand-red whitespace-nowrap">Overview</button>
+      <button onclick="switchAdminTab('orders')" data-admintab="orders" class="admin-tab-btn px-3 py-3 text-xs font-semibold border-b-2 border-transparent text-gray-500 whitespace-nowrap">Orders</button>
+      <button onclick="switchAdminTab('users')" data-admintab="users" class="admin-tab-btn px-3 py-3 text-xs font-semibold border-b-2 border-transparent text-gray-500 whitespace-nowrap">Users</button>
+      <button onclick="switchAdminTab('products')" data-admintab="products" class="admin-tab-btn px-3 py-3 text-xs font-semibold border-b-2 border-transparent text-gray-500 whitespace-nowrap">Products</button>
+      <button onclick="switchAdminTab('messages')" data-admintab="messages" class="admin-tab-btn px-3 py-3 text-xs font-semibold border-b-2 border-transparent text-gray-500 whitespace-nowrap">Messages</button>
+    </div>
+
+    <!-- Admin Body -->
+    <div id="admin-body" class="flex-1 overflow-y-auto p-3 sm:p-5 max-w-6xl w-full mx-auto space-y-4"></div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC (Supabase-Ready + Local Persistence + PWA)
+       ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------
+    // 1. SUPABASE CONFIGURATION (Optional - falls back seamlessly to LocalStorage)
+    // -------------------------------------------------------------------
+    const SUPABASE_URL = ''; // Enter your Supabase Project URL here
+    const SUPABASE_ANON_KEY = ''; // Enter your Supabase Anon Key here
+    let supabaseClient = null;
+    try {
+      if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (e) { console.warn('Supabase running in local mode:', e); }
+
+    // -------------------------------------------------------------------
+    // 2. PWA MANIFEST & SERVICE WORKER (Red BG + White 5-Petal Flower Icon)
+    // -------------------------------------------------------------------
+    function generateFlowerIconDataURL(size = 512) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 100 100">
+        <rect width="100" height="100" fill="#DC2626"/>
+        <g transform="translate(50,50)" fill="#FFFFFF">
+          <ellipse cx="0" cy="-21" rx="11.5" ry="17" />
+          <ellipse cx="0" cy="-21" rx="11.5" ry="17" transform="rotate(72)" />
+          <ellipse cx="0" cy="-21" rx="11.5" ry="17" transform="rotate(144)" />
+          <ellipse cx="0" cy="-21" rx="11.5" ry="17" transform="rotate(216)" />
+          <ellipse cx="0" cy="-21" rx="11.5" ry="17" transform="rotate(288)" />
+          <circle cx="0" cy="0" r="8" fill="#DC2626"/>
+          <circle cx="0" cy="0" r="4.5" fill="#FFFFFF"/>
+        </g>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    (function setupPWA() {
+      const iconUrl = generateFlowerIconDataURL(512);
+      const manifest = {
+        name: 'Arcknowledge - Shop MODISHA',
+        short_name: 'Shop MODISHA',
+        description: 'MODISHA Community grocery delivery for Shakung, Shakunyaneng, Moiletswane & Dipompong.',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#FFFFFF',
+        theme_color: '#DC2626',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+
+      const appleIcon = document.createElement('link');
+      appleIcon.rel = 'apple-touch-icon';
+      appleIcon.href = iconUrl;
+      document.head.appendChild(appleIcon);
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        const swCode = `
+          self.addEventListener('install', e => self.skipWaiting());
+          self.addEventListener('activate', e => e.waitUntil(clients.claim()));
+          self.addEventListener('fetch', e => { e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    })();
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    function triggerInstallApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+      } else {
+        document.getElementById('install-modal').classList.remove('hidden');
+      }
+    }
+
+    // -------------------------------------------------------------------
+    // 3. EXACT 20 GROCERY CATEGORIES & SAMPLE SOUTH AFRICAN PRODUCTS
+    // -------------------------------------------------------------------
+    const CATEGORIES = [
+      'Produce',
+      'Butchery / Meat & Seafood',
+      'Dairy & Chilled',
+      'Bakery',
+      'Deli & Ready-to-Eat',
+      'Frozen Foods',
+      'Grains, Pasta & Breakfast',
+      'Canned & Jarred Goods',
+      'Sauces, Condiments & Oils',
+      'Baking Supplies',
+      'Spices & Seasonings',
+      'Snacks & Confectionery',
+      'Drinks & Hot Beverages',
+      'World / Specialty Foods',
+      'Household & Cleaning',
+      'Paper & Disposables',
+      'Personal Care & Pharmacy',
+      'Baby Care',
+      'Pet Care',
+      'General Merchandise / Seasonal'
+    ];
+
+    const SEED_PRODUCTS = [
+      { id: 'p1', name: 'Fresh Gala Apples (1.5kg Bag)', category: 'Produce', price: 29.99, salePrice: 24.99, onSale: true, stock: 34, images: ['https://placehold.co/400x300/FEE2E2/DC2626?text=Gala+Apples', 'https://placehold.co/400x300/DCFCE7/16A34A?text=Crisp+%26+Fresh', 'https://placehold.co/400x300/FEF3C7/D97706?text=MODISHA+Produce'] },
+      { id: 'p2', name: 'Prime Beef Braai Wors (500g)', category: 'Butchery / Meat & Seafood', price: 69.99, salePrice: 59.99, onSale: true, stock: 18, images: ['https://placehold.co/400x300/FEE2E2/991B1B?text=Beef+Wors+500g', 'https://placehold.co/400x300/F3F4F6/374151?text=Butcher+Quality', 'https://placehold.co/400x300/FEF2F2/DC2626?text=Braai+Ready'] },
+      { id: 'p3', name: 'Full Cream Fresh Milk (2L)', category: 'Dairy & Chilled', price: 34.99, salePrice: null, onSale: false, stock: 26, images: ['https://placehold.co/400x300/DBEAFE/1D4ED8?text=Full+Cream+Milk+2L', 'https://placehold.co/400x300/F8FAFC/334155?text=Farm+Fresh', 'https://placehold.co/400x300/E0F2FE/0369A1?text=Keep+Chilled'] },
+      { id: 'p4', name: 'Soft White Sandwich Bread (700g)', category: 'Bakery', price: 18.99, salePrice: null, onSale: false, stock: 40, images: ['https://placehold.co/400x300/FEF3C7/B45309?text=White+Bread+700g', 'https://placehold.co/400x300/FDE68A/92400E?text=Baked+Daily', 'https://placehold.co/400x300/FFFBEB/78350F?text=Soft+Sliced'] },
+      { id: 'p5', name: 'Rotisserie Herb Chicken (Whole)', category: 'Deli & Ready-to-Eat', price: 99.99, salePrice: 89.99, onSale: true, stock: 10, images: ['https://placehold.co/400x300/FFEDD5/C2410C?text=Rotisserie+Chicken', 'https://placehold.co/400x300/FED7AA/9A3412?text=Hot+%26+Ready', 'https://placehold.co/400x300/FFF7ED/7C2D12?text=Deli+Fresh'] },
+      { id: 'p6', name: 'Golden Straight-Cut Chips (1kg)', category: 'Frozen Foods', price: 42.99, salePrice: null, onSale: false, stock: 22, images: ['https://placehold.co/400x300/E0F2FE/0284C7?text=Frozen+Chips+1kg', 'https://placehold.co/400x300/FEF9C3/CA8A04?text=Crispy+Golden', 'https://placehold.co/400x300/F0F9FF/0369A1?text=Keep+Frozen'] },
+      { id: 'p7', name: 'Super Maize Meal (5kg)', category: 'Grains, Pasta & Breakfast', price: 79.99, salePrice: 69.99, onSale: true, stock: 50, images: ['https://placehold.co/400x300/FEF3C7/92400E?text=Maize+Meal+5kg', 'https://placehold.co/400x300/F3F4F6/1F2937?text=Vitamin+Enriched', 'https://placehold.co/400x300/FFFBEB/B45309?text=Pantry+Staple'] },
+      { id: 'p8', name: 'Baked Beans in Tomato Sauce (410g)', category: 'Canned & Jarred Goods', price: 16.49, salePrice: null, onSale: false, stock: 60, images: ['https://placehold.co/400x300/FEE2E2/B91C1C?text=Baked+Beans+410g', 'https://placehold.co/400x300/FFEDD5/C2410C?text=Rich+Tomato', 'https://placehold.co/400x300/F9FAFB/374151?text=Easy+Open'] },
+      { id: 'p9', name: 'Sunflower Cooking Oil (2L)', category: 'Sauces, Condiments & Oils', price: 69.99, salePrice: 64.99, onSale: true, stock: 25, images: ['https://placehold.co/400x300/FEF08A/A16207?text=Cooking+Oil+2L', 'https://placehold.co/400x300/FEF9C3/854D0E?text=Pure+Sunflower', 'https://placehold.co/400x300/FFFFFF/4B5563?text=Kitchen+Essential'] },
+      { id: 'p10', name: 'Cake Wheat Flour (2.5kg)', category: 'Baking Supplies', price: 38.99, salePrice: null, onSale: false, stock: 30, images: ['https://placehold.co/400x300/F3F4F6/1F2937?text=Cake+Flour+2.5kg', 'https://placehold.co/400x300/FEE2E2/DC2626?text=For+Baking', 'https://placehold.co/400x300/F9FAFB/374151?text=Snow+White'] },
+      { id: 'p11', name: 'Braai & Chicken Spice Blend (100g)', category: 'Spices & Seasonings', price: 24.99, salePrice: null, onSale: false, stock: 45, images: ['https://placehold.co/400x300/FFEDD5/9A3412?text=Braai+Spice+100g', 'https://placehold.co/400x300/FEE2E2/991B1B?text=Aromatic+Blend', 'https://placehold.co/400x300/FEF3C7/92400E?text=Bold+Flavour'] },
+      { id: 'p12', name: 'Cheese & Onion Potato Crisps (120g)', category: 'Snacks & Confectionery', price: 19.99, salePrice: 15.99, onSale: true, stock: 55, images: ['https://placehold.co/400x300/DCFCE7/15803D?text=Potato+Crisps+120g', 'https://placehold.co/400x300/FEF9C3/CA8A04?text=Crunchy+Snack', 'https://placehold.co/400x300/F0FDF4/166534?text=Share+Pack'] },
+      { id: 'p13', name: 'Rooibos Tea Bags (80 Pack)', category: 'Drinks & Hot Beverages', price: 49.99, salePrice: null, onSale: false, stock: 28, images: ['https://placehold.co/400x300/FEE2E2/991B1B?text=Rooibos+Tea+80s', 'https://placehold.co/400x300/FFEDD5/C2410C?text=Caffeine+Free', 'https://placehold.co/400x300/FFF7ED/9A3412?text=SA+Classic'] },
+      { id: 'p14', name: 'Spicy Instant Ramen Noodles (5-Pack)', category: 'World / Specialty Foods', price: 44.99, salePrice: null, onSale: false, stock: 19, images: ['https://placehold.co/400x300/FCE7F3/BE185D?text=Spicy+Ramen+5pk', 'https://placehold.co/400x300/FEE2E2/DC2626?text=Quick+Meal', 'https://placehold.co/400x300/F3F4F6/1F2937?text=World+Foods'] },
+      { id: 'p15', name: 'Auto Washing Powder (2kg)', category: 'Household & Cleaning', price: 64.99, salePrice: 54.99, onSale: true, stock: 20, images: ['https://placehold.co/400x300/DBEAFE/1E40AF?text=Washing+Powder+2kg', 'https://placehold.co/400x300/E0F2FE/0369A1?text=Deep+Clean', 'https://placehold.co/400x300/F0F9FF/1D4ED8?text=Fresh+Scent'] },
+      { id: 'p16', name: '2-Ply Soft Toilet Paper (9 Rolls)', category: 'Paper & Disposables', price: 59.99, salePrice: null, onSale: false, stock: 36, images: ['https://placehold.co/400x300/F3F4F6/374151?text=Toilet+Paper+9pk', 'https://placehold.co/400x300/FFFFFF/4B5563?text=Soft+2-Ply', 'https://placehold.co/400x300/E5E7EB/111827?text=Value+Pack'] },
+      { id: 'p17', name: 'Fresh Mint Toothpaste (100ml)', category: 'Personal Care & Pharmacy', price: 22.99, salePrice: null, onSale: false, stock: 42, images: ['https://placehold.co/400x300/CCFBF1/0F766E?text=Toothpaste+100ml', 'https://placehold.co/400x300/E0F2FE/0369A1?text=Fresh+Mint', 'https://placehold.co/400x300/F0FDFA/115E59?text=Daily+Care'] },
+      { id: 'p18', name: 'Gentle Baby Wet Wipes (80 Pack)', category: 'Baby Care', price: 28.99, salePrice: 23.99, onSale: true, stock: 24, images: ['https://placehold.co/400x300/FCE7F3/9D174D?text=Baby+Wipes+80s', 'https://placehold.co/400x300/EFF6FF/1D4ED8?text=Alcohol+Free', 'https://placehold.co/400x300/FDF2F8/831843?text=Soft+%26+Gentle'] },
+      { id: 'p19', name: 'Adult Dog Food Pellets (1.5kg)', category: 'Pet Care', price: 48.99, salePrice: null, onSale: false, stock: 16, images: ['https://placehold.co/400x300/FEF3C7/92400E?text=Dog+Food+1.5kg', 'https://placehold.co/400x300/DCFCE7/166534?text=Complete+Nutrition', 'https://placehold.co/400x300/FFFBEB/78350F?text=Happy+Pets'] },
+      { id: 'p20', name: 'Braai Hardwood Charcoal (4kg)', category: 'General Merchandise / Seasonal', price: 54.99, salePrice: null, onSale: false, stock: 0, images: ['https://placehold.co/400x300/1F2937/F9FAFB?text=Braai+Charcoal+4kg', 'https://placehold.co/400x300/374151/FFFFFF?text=Long+Burn', 'https://placehold.co/400x300/111827/D1D5DB?text=Outdoor+Gear'] }
+    ];
+
+    // -------------------------------------------------------------------
+    // 4. PERSISTENT STATE
+    // -------------------------------------------------------------------
+    const STORAGE_KEY = 'arcknowledge_shop_modisha_v1';
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return {
+        deliveryFee: 5.00,
+        products: SEED_PRODUCTS,
+        users: [
+          {
+            id: 'u-demo',
+            name: 'Thabo Mokoena',
+            email: 'thabo@modisha.co.za',
+            phone: '071 234 5678',
+            password: 'password123',
+            addressLink: 'https://maps.google.com/?q=Shakung,+Madibeng,+South+Africa',
+            suspended: false,
+            createdAt: new Date().toISOString()
+          }
+        ],
+        orders: [],
+        messages: [
+          {
+            id: 'm-seed',
+            userId: 'u-demo',
+            title: 'Welcome to Shop MODISHA!',
+            body: 'Thank you for joining Arcknowledge - Shop MODISHA. Enjoy fast grocery delivery across Shakung, Shakunyaneng, Moiletswane, and Dipompong.',
+            date: new Date().toISOString(),
+            read: false
+          }
+        ],
+        receipts: [],
+        cart: [],
+        currentUserId: null,
+        isAdmin: false
+      };
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateBadges();
+    }
+
+    // Active UI filters
+    let activeCategory = 'All';
+    let filterSaleOnly = false;
+    let filterStockOnly = false;
+    let productSlideIndex = {}; // { productId: index }
+
+    function getCurrentUser() {
+      return state.users.find(u => u.id === state.currentUserId) || null;
+    }
+
+    function fmtZAR(val) {
+      return 'R' + Number(val || 0).toFixed(2);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-fresh text-white',
+        error: 'bg-brand-red text-white',
+        info: 'bg-gray-900 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `${colors[type] || colors.info} pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 animate-fade`;
+      el.innerHTML = `<span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function sendMessageToUser(userId, title, body) {
+      state.messages.unshift({
+        id: 'm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        userId,
+        title,
+        body,
+        date: new Date().toISOString(),
+        read: false
+      });
+      saveState();
+    }
+
+    // -------------------------------------------------------------------
+    // 5. NAVIGATION & BADGES
+    // -------------------------------------------------------------------
+    function switchTab(tab) {
+      ['home', 'orders', 'receipts', 'inbox', 'profile'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.classList.toggle('text-brand-red', isActive);
+        btn.classList.toggle('text-gray-500', !isActive);
+      });
+      if (tab === 'orders') renderUserOrders();
+      if (tab === 'receipts') renderUserReceipts();
+      if (tab === 'inbox') renderUserInbox();
+      if (tab === 'profile') renderProfile();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function updateBadges() {
+      const cartQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-count-badge').textContent = cartQty;
+      document.getElementById('hero-delivery-fee').textContent = fmtZAR(state.deliveryFee);
+
+      const user = getCurrentUser();
+      const unread = user ? state.messages.filter(m => m.userId === user.id && !m.read).length : 0;
+      const inboxBadge = document.getElementById('inbox-unread-badge');
+      inboxBadge.textContent = unread;
+      inboxBadge.classList.toggle('hidden', unread === 0);
+
+      document.getElementById('nav-admin-badge').classList.toggle('hidden', !state.isAdmin);
+      document.getElementById('nav-admin-badge').classList.toggle('flex', !!state.isAdmin);
+    }
+
+    // -------------------------------------------------------------------
+    // 6. HOME STOREFRONT: CATEGORIES & 2-COL MOBILE PRODUCT CARDS
+    // -------------------------------------------------------------------
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      const allCats = ['All', ...CATEGORIES];
+      container.innerHTML = allCats.map(cat => {
+        const active = cat === activeCategory;
+        return `<button onclick="selectCategory('${cat.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition border ${active ? 'bg-brand-red text-white border-brand-red shadow-sm' : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'}">${cat}</button>`;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryPills();
+      renderProducts();
+    }
+
+    function toggleFilter(type) {
+      if (type === 'sale') {
+        filterSaleOnly = !filterSaleOnly;
+        const btn = document.getElementById('filter-sale-btn');
+        btn.classList.toggle('bg-brand-red', filterSaleOnly);
+        btn.classList.toggle('text-white', filterSaleOnly);
+        btn.classList.toggle('border-brand-red', filterSaleOnly);
+      } else {
+        filterStockOnly = !filterStockOnly;
+        const btn = document.getElementById('filter-stock-btn');
+        btn.classList.toggle('bg-fresh', filterStockOnly);
+        btn.classList.toggle('text-white', filterStockOnly);
+        btn.classList.toggle('border-fresh', filterStockOnly);
+      }
+      renderProducts();
+    }
+
+    function resetAllFilters() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('sort-select').value = 'default';
+      activeCategory = 'All';
+      filterSaleOnly = false;
+      filterStockOnly = false;
+      renderCategoryPills();
+      renderProducts();
+    }
+
+    function slideProductImage(productId, dir) {
+      const p = state.products.find(item => item.id === productId);
+      if (!p || !p.images || p.images.length <= 1) return;
+      const cur = productSlideIndex[productId] || 0;
+      const next = (cur + dir + p.images.length) % p.images.length;
+      productSlideIndex[productId] = next;
+      const imgEl = document.getElementById('pimg-' + productId);
+      if (imgEl) imgEl.src = p.images[next];
+      p.images.forEach((_, idx) => {
+        const dot = document.getElementById(`pdot-${productId}-${idx}`);
+        if (dot) dot.className = `w-1.5 h-1.5 rounded-full transition ${idx === next ? 'bg-brand-red w-3' : 'bg-white/80'}`;
+      });
+    }
+
+    function renderProducts() {
+      const query = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      document.getElementById('clear-search-btn').classList.toggle('hidden', !query);
+      const sortVal = document.getElementById('sort-select').value;
+
+      let list = state.products.filter(p => {
+        if (activeCategory !== 'All' && p.category !== activeCategory) return false;
+        if (filterSaleOnly && !p.onSale) return false;
+        if (filterStockOnly && p.stock <= 0) return false;
+        if (query && !p.name.toLowerCase().includes(query) && !p.category.toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      if (sortVal === 'price-asc') list.sort((a, b) => (a.onSale && a.salePrice ? a.salePrice : a.price) - (b.onSale && b.salePrice ? b.salePrice : b.price));
+      if (sortVal === 'price-desc') list.sort((a, b) => (b.onSale && b.salePrice ? b.salePrice : b.price) - (a.onSale && a.salePrice ? a.salePrice : a.price));
+
+      document.getElementById('product-count-label').textContent = `${list.length} item${list.length === 1 ? '' : 's'}`;
+      const grid = document.getElementById('products-grid');
+      const empty = document.getElementById('products-empty');
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(p => {
+        const idx = productSlideIndex[p.id] || 0;
+        const imgs = (p.images && p.images.length) ? p.images : ['https://placehold.co/400x300/F3F4F6/6B7280?text=Shop+MODISHA'];
+        const displayPrice = (p.onSale && p.salePrice) ? p.salePrice : p.price;
+        const outOfStock = p.stock <= 0;
+
+        return `
+          <article class="bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col shadow-xs hover:shadow-md transition">
+            <!-- Slide Image Carousel -->
+            <div class="relative aspect-[4/3] bg-gray-100 overflow-hidden group">
+              <img id="pimg-${p.id}" src="${imgs[idx]}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/F3F4F6/6B7280?text=Shop+MODISHA'" />
+              ${p.onSale ? '<span class="absolute top-2 left-2 bg-brand-red text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-xs">SALE</span>' : ''}
+              <span class="absolute top-2 right-2 text-[9px] font-bold px-1.5 py-0.5 rounded-full ${outOfStock ? 'bg-gray-800 text-white' : 'bg-fresh/90 text-white'}">${outOfStock ? 'Out of Stock' : 'In Stock'}</span>
+
+              ${imgs.length > 1 ? `
+                <button onclick="slideProductImage('${p.id}', -1)" class="absolute left-1 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/80 hover:bg-white text-gray-800 flex items-center justify-center shadow-xs">
+                  <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="slideProductImage('${p.id}', 1)" class="absolute right-1 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/80 hover:bg-white text-gray-800 flex items-center justify-center shadow-xs">
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </button>
+                <div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 flex items-center gap-1">
+                  ${imgs.map((_, i) => `<span id="pdot-${p.id}-${i}" class="w-1.5 h-1.5 rounded-full transition ${i === idx ? 'bg-brand-red w-3' : 'bg-white/80'}"></span>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-2.5 sm:p-3 flex flex-col flex-1 gap-1.5">
+              <span class="inline-block w-fit text-[9px] sm:text-[10px] font-semibold text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded-md truncate max-w-full">${p.category}</span>
+              <h3 class="text-xs sm:text-sm font-bold text-gray-900 leading-snug line-clamp-2 min-h-[2.2rem]">${p.name}</h3>
+
+              <div class="flex items-baseline gap-1.5 mt-auto">
+                <span class="text-sm sm:text-base font-extrabold text-brand-red">${fmtZAR(displayPrice)}</span>
+                ${(p.onSale && p.salePrice) ? `<span class="text-[10px] sm:text-xs text-gray-400 line-through">${fmtZAR(p.price)}</span>` : ''}
+              </div>
+
+              <!-- Quantity Dropdown (1-10) & Actions -->
+              <div class="pt-1.5 space-y-1.5">
+                <div class="flex items-center gap-1.5">
+                  <label for="qty-${p.id}" class="text-[10px] text-gray-500 font-semibold shrink-0">Qty</label>
+                  <select id="qty-${p.id}" ${outOfStock ? 'disabled' : ''} class="w-full bg-gray-50 border border-gray-200 rounded-lg px-2 py-1 text-[11px] font-bold text-gray-800">
+                    ${[1,2,3,4,5,6,7,8,9,10].map(n => `<option value="${n}">${n}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button onclick="addToCart('${p.id}', false)" ${outOfStock ? 'disabled' : ''} class="py-1.5 px-1 rounded-lg text-[10px] sm:text-xs font-bold border border-brand-red text-brand-red hover:bg-brand-light disabled:opacity-40 transition">Add</button>
+                  <button onclick="addToCart('${p.id}', true)" ${outOfStock ? 'disabled' : ''} class="py-1.5 px-1 rounded-lg text-[10px] sm:text-xs font-bold bg-brand-red text-white hover:bg-brand-dark disabled:opacity-40 transition">Buy Now</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // -------------------------------------------------------------------
+    // 7. CART / SHOPPING LIST DRAWER
+    // -------------------------------------------------------------------
+    function addToCart(productId, openCheckoutNow = false) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p || p.stock <= 0) return showToast('This item is currently out of stock.', 'error');
+      const qtyEl = document.getElementById('qty-' + productId);
+      const qty = qtyEl ? parseInt(qtyEl.value, 10) : 1;
+      const existing = state.cart.find(c => c.productId === productId);
+      if (existing) existing.qty = Math.min(10, existing.qty + qty);
+      else state.cart.push({ productId, qty });
+      saveState();
+      showToast(`${p.name} added to cart.`, 'success');
+      if (openCheckoutNow) openCartDrawer();
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      document.getElementById('cart-drawer-overlay').classList.remove('hidden');
+      document.getElementById('cart-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cart-drawer-overlay').classList.add('hidden');
+      document.getElementById('cart-drawer').classList.add('translate-x-full');
+    }
+
+    function updateCartItemQty(productId, newQty) {
+      const item = state.cart.find(c => c.productId === productId);
+      if (item) {
+        item.qty = Math.max(1, Math.min(10, parseInt(newQty, 10)));
+        saveState();
+        renderCartDrawer();
+      }
+    }
+
+    function removeCartItem(productId) {
+      state.cart = state.cart.filter(c => c.productId !== productId);
+      saveState();
+      renderCartDrawer();
+    }
+
+    function deleteCartList() {
+      state.cart = [];
+      saveState();
+      renderCartDrawer();
+      showToast('Shopping list cleared.', 'info');
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById('cart-items-container');
+      if (!state.cart.length) {
+        container.innerHTML = `<div class="text-center py-12 text-gray-400">
+          <i data-lucide="shopping-cart" class="w-10 h-10 mx-auto mb-2 opacity-60"></i>
+          <p class="text-sm font-bold text-gray-600">Your cart is empty</p>
+          <p class="text-xs mt-1">Add fresh groceries from the storefront.</p>
+        </div>`;
+        document.getElementById('cart-subtotal').textContent = fmtZAR(0);
+        document.getElementById('cart-delivery').textContent = fmtZAR(state.deliveryFee);
+        document.getElementById('cart-total').textContent = fmtZAR(0);
+        lucide.createIcons();
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = state.cart.map(ci => {
+        const p = state.products.find(x => x.id === ci.productId);
+        if (!p) return '';
+        const unit = (p.onSale && p.salePrice) ? p.salePrice : p.price;
+        subtotal += unit * ci.qty;
+        return `
+          <div class="flex items-center gap-3 bg-gray-50 border border-gray-200 rounded-xl p-2.5">
+            <img src="${p.images[0]}" class="w-14 h-14 rounded-lg object-cover bg-white shrink-0" />
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-bold text-gray-900 truncate">${p.name}</p>
+              <p class="text-xs font-extrabold text-brand-red">${fmtZAR(unit)}</p>
+              <div class="flex items-center gap-2 mt-1">
+                <select onchange="updateCartItemQty('${p.id}', this.value)" class="bg-white border border-gray-200 rounded-md px-1.5 py-0.5 text-[11px] font-bold">
+                  ${[1,2,3,4,5,6,7,8,9,10].map(n => `<option value="${n}" ${n === ci.qty ? 'selected' : ''}>${n}</option>`).join('')}
+                </select>
+                <span class="text-[11px] text-gray-500">= ${fmtZAR(unit * ci.qty)}</span>
+              </div>
+            </div>
+            <button onclick="removeCartItem('${p.id}')" class="p-1.5 text-gray-400 hover:text-brand-red"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-subtotal').textContent = fmtZAR(subtotal);
+      document.getElementById('cart-delivery').textContent = fmtZAR(state.deliveryFee);
+      document.getElementById('cart-total').textContent = fmtZAR(subtotal + state.deliveryFee);
+      lucide.createIcons();
+    }
+
+    function checkoutCart() {
+      if (!state.cart.length) return showToast('Your cart is empty.', 'error');
+      const user = getCurrentUser();
+      if (!user) {
+        closeCartDrawer();
+        switchTab('profile');
+        return showToast('Please sign in or register to place your order.', 'info');
+      }
+      if (user.suspended) {
+        return showToast('Your account is suspended. Please contact support.', 'error');
+      }
+
+      const items = state.cart.map(ci => {
+        const p = state.products.find(x => x.id === ci.productId);
+        const unit = (p.onSale && p.salePrice) ? p.salePrice : p.price;
+        return { productId: p.id, name: p.name, qty: ci.qty, price: unit };
+      });
+      const subtotal = items.reduce((s, i) => s + i.qty * i.price, 0);
+      const deliveryFee = Number(state.deliveryFee);
+      const total = subtotal + deliveryFee;
+      const orderNum = 'SM-' + (1001 + state.orders.length);
+
+      state.orders.unshift({
+        id: 'o-' + Date.now(),
+        orderNumber: orderNum,
+        userId: user.id,
+        userName: user.name,
+        userEmail: user.email,
+        userPhone: user.phone,
+        addressLink: user.addressLink || '',
+        items,
+        subtotal,
+        deliveryFee,
+        total,
+        status: 'Order Received',
+        createdAt: new Date().toISOString()
+      });
+
+      sendMessageToUser(
+        user.id,
+        `Order ${orderNum} Received`,
+        `Hi ${user.name}, we have received your order ${orderNum} (Total: ${fmtZAR(total)}). We will notify you as soon as processing begins!`
+      );
+
+      state.cart = [];
+      saveState();
+      closeCartDrawer();
+      switchTab('orders');
+      showToast(`Order ${orderNum} placed successfully!`, 'success');
+    }
+
+    // -------------------------------------------------------------------
+    // 8. USER ORDERS, RECEIPTS, INBOX & PROFILE (Auth + Google Maps Link)
+    // -------------------------------------------------------------------
+    function renderUserOrders() {
+      const container = document.getElementById('user-orders-list');
+      const user = getCurrentUser();
+      if (!user) {
+        container.innerHTML = `<div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 text-center space-y-2">
+          <p class="text-sm font-bold">Sign in to view your orders</p>
+          <button onclick="switchTab('profile')" class="px-4 py-2 bg-brand-red text-white text-xs font-bold rounded-xl">Go to Profile</button>
+        </div>`;
+        return;
+      }
+      const myOrders = state.orders.filter(o => o.userId === user.id);
+      if (!myOrders.length) {
+        container.innerHTML = `<div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 text-center text-xs text-gray-500">You have not placed any orders yet.</div>`;
+        return;
+      }
+      const badgeColor = (s) => {
+        if (s === 'Order Complete') return 'bg-green-100 text-green-700';
+        if (s === 'Order Cancelled') return 'bg-red-100 text-red-700';
+        if (s === 'Order in Process') return 'bg-amber-100 text-amber-700';
+        return 'bg-blue-100 text-blue-700';
+      };
+      container.innerHTML = myOrders.map(o => `
+        <div class="bg-white border border-gray-200 rounded-2xl p-4 shadow-xs space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold text-gray-900">${o.orderNumber}</span>
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full ${badgeColor(o.status)}">${o.status}</span>
+          </div>
+          <p class="text-[11px] text-gray-500">${new Date(o.createdAt).toLocaleString()}</p>
+          <div class="text-xs text-gray-700 space-y-0.5 border-t border-b border-gray-100 py-2">
+            ${o.items.map(i => `<div class="flex justify-between"><span>${i.qty}x ${i.name}</span><span class="font-semibold">${fmtZAR(i.qty * i.price)}</span></div>`).join('')}
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-gray-500">Delivery: ${fmtZAR(o.deliveryFee)}</span>
+            <span class="text-sm font-extrabold text-brand-red">Total: ${fmtZAR(o.total)}</span>
+          </div>
+          ${o.addressLink ? `<a href="${o.addressLink}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:underline"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Delivery Map Link</a>` : ''}
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderUserReceipts() {
+      const container = document.getElementById('user-receipts-list');
+      const user = getCurrentUser();
+      if (!user) {
+        container.innerHTML = `<div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 text-center"><p class="text-sm font-bold">Sign in to view your receipts</p></div>`;
+        return;
+      }
+      const list = state.receipts.filter(r => r.userId === user.id);
+      if (!list.length) {
+        container.innerHTML = `<div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 text-center text-xs text-gray-500">No receipts yet. Receipts arrive automatically when an order is marked <strong>Order Complete</strong>.</div>`;
+        return;
+      }
+      container.innerHTML = list.map(r => `
+        <div class="bg-white border border-gray-200 rounded-2xl p-4 shadow-xs space-y-2">
+          <div class="flex items-center justify-between border-b border-dashed border-gray-200 pb-2">
+            <div>
+              <div class="text-xs font-extrabold text-gray-900">RECEIPT • ${r.orderNumber}</div>
+              <div class="text-[10px] text-gray-500">Arcknowledge - Shop MODISHA</div>
+            </div>
+            <span class="text-[10px] font-bold text-fresh bg-green-50 px-2 py-0.5 rounded-full">PAID</span>
+          </div>
+          <div class="text-xs space-y-1">
+            ${r.items.map(i => `<div class="flex justify-between"><span>${i.qty}x ${i.name}</span><span>${fmtZAR(i.qty * i.price)}</span></div>`).join('')}
+          </div>
+          <div class="border-t border-dashed border-gray-200 pt-2 text-xs space-y-0.5">
+            <div class="flex justify-between text-gray-500"><span>Subtotal</span><span>${fmtZAR(r.subtotal)}</span></div>
+            <div class="flex justify-between text-gray-500"><span>Delivery Charge</span><span>${fmtZAR(r.deliveryFee)}</span></div>
+            <div class="flex justify-between text-sm font-extrabold text-gray-900 pt-1"><span>Total</span><span class="text-brand-red">${fmtZAR(r.total)}</span></div>
+          </div>
+          <p class="text-center text-[11px] font-bold text-fresh bg-green-50 rounded-lg py-1.5 mt-2">Thanks for shopping with Shop MODISHA!</p>
+        </div>
+      `).join('');
+    }
+
+    function renderUserInbox() {
+      const container = document.getElementById('user-inbox-list');
+      const user = getCurrentUser();
+      if (!user) {
+        container.innerHTML = `<div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 text-center"><p class="text-sm font-bold">Sign in to read your messages</p></div>`;
+        return;
+      }
+      const list = state.messages.filter(m => m.userId === user.id);
+      if (!list.length) {
+        container.innerHTML = `<div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 text-center text-xs text-gray-500">Your inbox is empty.</div>`;
+        return;
+      }
+      container.innerHTML = list.map(m => `
+        <div onclick="markMessageRead('${m.id}')" class="cursor-pointer bg-white border ${m.read ? 'border-gray-200' : 'border-brand-red bg-red-50/30'} rounded-2xl p-3.5 shadow-xs">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs sm:text-sm font-bold text-gray-900 flex items-center gap-1.5">
+              ${!m.read ? '<span class="w-2 h-2 rounded-full bg-brand-red inline-block"></span>' : ''}
+              ${m.title}
+            </h4>
+            <span class="text-[10px] text-gray-400 shrink-0">${new Date(m.date).toLocaleDateString()}</span>
+          </div>
+          <p class="text-xs text-gray-600 mt-1 leading-relaxed">${m.body}</p>
+        </div>
+      `).join('');
+    }
+
+    function markMessageRead(id) {
+      const m = state.messages.find(x => x.id === id);
+      if (m) { m.read = true; saveState(); renderUserInbox(); }
+    }
+
+    function markAllMessagesRead() {
+      const user = getCurrentUser();
+      if (!user) return;
+      state.messages.forEach(m => { if (m.userId === user.id) m.read = true; });
+      saveState();
+      renderUserInbox();
+    }
+
+    function renderProfile() {
+      const container = document.getElementById('profile-content');
+      const user = getCurrentUser();
+
+      if (!user) {
+        container.innerHTML = `
+          <div class="grid md:grid-cols-2 gap-4">
+            <!-- Sign In Form -->
+            <form onsubmit="handleSignIn(event)" class="bg-white border border-gray-200 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
+              <h3 class="text-base font-extrabold text-gray-900">Sign In</h3>
+              <div>
+                <label class="text-xs font-semibold text-gray-600">Email</label>
+                <input name="email" type="email" required placeholder="thabo@modisha.co.za" class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-xl text-xs sm:text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-600">Password</label>
+                <input name="password" type="password" required placeholder="••••••••" class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-xl text-xs sm:text-sm" />
+              </div>
+              <button type="submit" class="w-full py-2.5 bg-gray-900 hover:bg-black text-white text-xs sm:text-sm font-bold rounded-xl">Sign In</button>
+              <p class="text-[11px] text-gray-400">Demo user: <strong>thabo@modisha.co.za</strong> / <strong>password123</strong></p>
+            </form>
+
+            <!-- Register Form (No Address Required) -->
+            <form onsubmit="handleRegister(event)" class="bg-white border border-gray-200 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
+              <h3 class="text-base font-extrabold text-gray-900">Create Account</h3>
+              <div>
+                <label class="text-xs font-semibold text-gray-600">Full Name</label>
+                <input name="name" type="text" required placeholder="Your Name" class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-xl text-xs sm:text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-600">Email</label>
+                <input name="email" type="email" required placeholder="you@example.com" class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-xl text-xs sm:text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-600">Phone Number</label>
+                <input name="phone" type="tel" required placeholder="071 000 0000" class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-xl text-xs sm:text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-600">Password</label>
+                <input name="password" type="password" required minlength="4" placeholder="Create password" class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-xl text-xs sm:text-sm" />
+              </div>
+              <button type="submit" class="w-full py-2.5 bg-brand-red hover:bg-brand-dark text-white text-xs sm:text-sm font-bold rounded-xl">Register & Sign In</button>
+            </form>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="bg-white border border-gray-200 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xs max-w-xl">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+            <div>
+              <h3 class="text-base font-extrabold text-gray-900">${user.name}</h3>
+              <p class="text-xs text-gray-500">${user.email} • ${user.phone}</p>
+            </div>
+            <button onclick="handleSignOut()" class="px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-700">Sign Out</button>
+          </div>
+
+          <form onsubmit="handleUpdateProfile(event)" class="space-y-3">
+            <div>
+              <label class="text-xs font-semibold text-gray-700">Full Name</label>
+              <input name="name" value="${user.name}" required class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-xl text-xs sm:text-sm" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-gray-700">Phone Number</label>
+              <input name="phone" value="${user.phone}" required class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-xl text-xs sm:text-sm" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-gray-700">Delivery Address (Google Maps or Maps Link)</label>
+              <input name="addressLink" type="url" value="${user.addressLink || ''}" placeholder="https://maps.google.com/?q=..." class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-xl text-xs sm:text-sm" />
+              <p class="text-[10px] text-gray-500 mt-1">Paste your Google Maps or Apple Maps pin link so our driver finds you fast in MODISHA.</p>
+            </div>
+            <button type="submit" class="w-full py-2.5 bg-brand-red hover:bg-brand-dark text-white text-xs sm:text-sm font-bold rounded-xl">Save Profile</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const email = fd.get('email').trim().toLowerCase();
+      const password = fd.get('password');
+      const user = state.users.find(u => u.email.toLowerCase() === email && u.password === password);
+      if (!user) return showToast('Invalid email or password.', 'error');
+      if (user.suspended) return showToast('This account has been suspended.', 'error');
+      state.currentUserId = user.id;
+      saveState();
+      renderProfile();
+      showToast(`Welcome back, ${user.name}!`, 'success');
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const email = fd.get('email').trim().toLowerCase();
+      if (state.users.some(u => u.email.toLowerCase() === email)) {
+        return showToast('An account with that email already exists.', 'error');
+      }
+      const newUser = {
+        id: 'u-' + Date.now(),
+        name: fd.get('name').trim(),
+        email,
+        phone: fd.get('phone').trim(),
+        password: fd.get('password'),
+        addressLink: '',
+        suspended: false,
+        createdAt: new Date().toISOString()
+      };
+      state.users.push(newUser);
+      state.currentUserId = newUser.id; // Log in immediately after signing up
+      sendMessageToUser(
+        newUser.id,
+        'Welcome to Shop MODISHA!',
+        `Hi ${newUser.name}, welcome to Arcknowledge - Shop MODISHA! Add your Google Maps delivery link in your Profile so we can deliver directly to your doorstep.`
+      );
+      saveState();
+      renderProfile();
+      showToast('Account created & signed in!', 'success');
+    }
+
+    function handleUpdateProfile(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+      const fd = new FormData(e.target);
+      user.name = fd.get('name').trim();
+      user.phone = fd.get('phone').trim();
+      user.addressLink = fd.get('addressLink').trim();
+      saveState();
+      showToast('Profile updated!', 'success');
+    }
+
+    function handleSignOut() {
+      state.currentUserId = null;
+      saveState();
+      renderProfile();
+      showToast('Signed out successfully.', 'info');
+    }
+
+    // -------------------------------------------------------------------
+    // 9. LEGAL MODALS & ADMIN LOGIN (Inside Terms and Conditions Modal)
+    // -------------------------------------------------------------------
+    function openLegalModal(type) {
+      const modal = document.getElementById('legal-modal');
+      const title = document.getElementById('legal-modal-title');
+      const body = document.getElementById('legal-modal-body');
+
+      if (type === 'privacy') {
+        title.textContent = 'Privacy Policy (POPIA Compliant)';
+        body.innerHTML = `
+          <p><strong>Effective Date:</strong> December 2026</p>
+          <p>Arcknowledge - Shop MODISHA respects your privacy and complies with South Africa's <strong>Protection of Personal Information Act (POPIA)</strong>.</p>
+          <h4 class="font-bold text-gray-900">1. Information We Collect</h4>
+          <p>We collect your name, email address, phone number, order history, and optional Google Maps / Maps delivery link solely to process and deliver grocery orders within the MODISHA Community (Shakung, Shakunyaneng, Moiletswane, and Dipompong).</p>
+          <h4 class="font-bold text-gray-900">2. How We Use Your Data</h4>
+          <p>Your information is used to fulfill orders, send automated order status updates, issue receipts, and improve our community storefront. We never sell your personal data to third parties.</p>
+          <h4 class="font-bold text-gray-900">3. Your Rights</h4>
+          <p>You may update or remove your Google Maps link and contact information at any time via the Profile tab.</p>
+        `;
+      } else if (type === 'use') {
+        title.textContent = 'Terms of Use';
+        body.innerHTML = `
+          <p>By accessing and using the <strong>Arcknowledge - Shop MODISHA</strong> Progressive Web App, you agree to use the platform lawfully and responsibly.</p>
+          <h4 class="font-bold text-gray-900">1. Account Security</h4>
+          <p>You are responsible for maintaining the confidentiality of your login credentials. Accounts engaged in fraudulent orders may be suspended.</p>
+          <h4 class="font-bold text-gray-900">2. Pricing & Availability</h4>
+          <p>All prices are listed in South African Rand (ZAR). Stock availability and sale prices may change without prior notice.</p>
+        `;
+      } else {
+        title.textContent = 'Terms and Conditions';
+        body.innerHTML = `
+          <p>Welcome to <strong>Arcknowledge - Shop MODISHA</strong>. These Terms and Conditions govern grocery orders placed for delivery in Shakung, Shakunyaneng, Moiletswane, and Dipompong.</p>
+          <h4 class="font-bold text-gray-900">1. Orders & Delivery Charge</h4>
+          <p>Orders are confirmed once received by our team. A standard local delivery fee (currently <strong>${fmtZAR(state.deliveryFee)}</strong>) applies to each order.</p>
+          <h4 class="font-bold text-gray-900">2. Receipts & Status Updates</h4>
+          <p>Automated updates are sent to your Inbox as your order progresses. An itemized receipt is issued immediately when your order is marked <em>Order Complete</em>.</p>
+
+          <!-- ADMIN LOGIN SECTION -->
+          <div class="mt-6 pt-4 border-t border-gray-200">
+            <h4 class="text-xs font-extrabold text-gray-900 uppercase tracking-wider mb-2">Admin Login</h4>
+            <form onsubmit="handleAdminLogin(event)" class="flex flex-col sm:flex-row gap-2">
+              <input id="admin-password-input" type="password" required placeholder="Enter admin password" class="flex-1 px-3 py-2 border border-gray-300 rounded-xl text-xs" />
+              <button type="submit" class="px-4 py-2 bg-gray-900 hover:bg-black text-white text-xs font-bold rounded-xl">Login as Admin</button>
+            </form>
+          </div>
+        `;
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeLegalModal() {
+      document.getElementById('legal-modal').classList.add('hidden');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pw = document.getElementById('admin-password-input').value;
+      if (pw === '#PetalChain_25') {
+        state.isAdmin = true;
+        saveState();
+        closeLegalModal();
+        openAdminDashboard();
+        showToast('Admin logged in successfully!', 'success');
+      } else {
+        showToast('Incorrect admin password.', 'error');
+      }
+    }
+
+    // -------------------------------------------------------------------
+    // 10. FULL ADMIN DASHBOARD
+    // -------------------------------------------------------------------
+    let currentAdminTab = 'overview';
+
+    function openAdminDashboard() {
+      if (!state.isAdmin) return showToast('Please log in as Admin first.', 'error');
+      document.getElementById('admin-modal').classList.remove('hidden');
+      switchAdminTab(currentAdminTab);
+    }
+
+    function closeAdminDashboard() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+
+    function logoutAdmin() {
+      state.isAdmin = false;
+      saveState();
+      closeAdminDashboard();
+      showToast('Admin logged out.', 'info');
+    }
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        const active = btn.dataset.admintab === tab;
+        btn.classList.toggle('border-brand-red', active);
+        btn.classList.toggle('text-brand-red', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-gray-500', !active);
+      });
+      if (tab === 'overview') renderAdminOverview();
+      if (tab === 'orders') renderAdminOrders();
+      if (tab === 'users') renderAdminUsers();
+      if (tab === 'products') renderAdminProducts();
+      if (tab === 'messages') renderAdminMessages();
+      lucide.createIcons();
+    }
+
+    function renderAdminOverview() {
+      const newOrders = state.orders.filter(o => o.status === 'Order Received').length;
+      const unattended = state.orders.filter(o => o.status === 'Order Received' || o.status === 'Order in Process').length;
+      const complete = state.orders.filter(o => o.status === 'Order Complete').length;
+      const cancelled = state.orders.filter(o => o.status === 'Order Cancelled').length;
+      const deliveryEarnings = state.orders
+        .filter(o => o.status !== 'Order Cancelled')
+        .reduce((s, o) => s + Number(o.deliveryFee || 0), 0);
+
+      document.getElementById('admin-body').innerHTML = `
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+          <div class="bg-white rounded-2xl p-4 border border-gray-200"><p class="text-[11px] font-semibold text-gray-500">New Orders</p><p class="text-2xl font-extrabold text-blue-600 mt-1">${newOrders}</p></div>
+          <div class="bg-white rounded-2xl p-4 border border-gray-200"><p class="text-[11px] font-semibold text-gray-500">Unattended Orders</p><p class="text-2xl font-extrabold text-amber-600 mt-1">${unattended}</p></div>
+          <div class="bg-white rounded-2xl p-4 border border-gray-200"><p class="text-[11px] font-semibold text-gray-500">Complete Orders</p><p class="text-2xl font-extrabold text-fresh mt-1">${complete}</p></div>
+          <div class="bg-white rounded-2xl p-4 border border-gray-200"><p class="text-[11px] font-semibold text-gray-500">Cancelled Orders</p><p class="text-2xl font-extrabold text-brand-red mt-1">${cancelled}</p></div>
+          <div class="bg-white rounded-2xl p-4 border border-gray-200"><p class="text-[11px] font-semibold text-gray-500">Total Users</p><p class="text-2xl font-extrabold text-gray-900 mt-1">${state.users.length}</p></div>
+          <div class="bg-white rounded-2xl p-4 border border-gray-200"><p class="text-[11px] font-semibold text-gray-500">Delivery Earnings</p><p class="text-2xl font-extrabold text-fresh mt-1">${fmtZAR(deliveryEarnings)}</p></div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-gray-200 max-w-md space-y-2">
+          <h4 class="text-sm font-extrabold text-gray-900">Delivery Charge Setting (ZAR)</h4>
+          <div class="flex gap-2">
+            <input id="admin-delivery-input" type="number" step="0.50" min="0" value="${state.deliveryFee}" class="flex-1 px-3 py-2 border border-gray-200 rounded-xl text-sm font-bold" />
+            <button onclick="saveDeliveryFee()" class="px-4 py-2 bg-brand-red text-white text-xs font-bold rounded-xl">Save</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveDeliveryFee() {
+      const val = parseFloat(document.getElementById('admin-delivery-input').value);
+      if (isNaN(val) || val < 0) return showToast('Enter a valid amount.', 'error');
+      state.deliveryFee = val;
+      saveState();
+      renderAdminOverview();
+      showToast(`Delivery charge updated to ${fmtZAR(val)}`, 'success');
+    }
+
+    function renderAdminOrders() {
+      document.getElementById('admin-body').innerHTML = `
+        <div class="bg-white rounded-2xl p-3 border border-gray-200 flex flex-wrap gap-2">
+          <input id="admin-order-search" oninput="filterAdminOrdersList()" placeholder="Search email or order #..." class="flex-1 min-w-[160px] px-3 py-2 border border-gray-200 rounded-xl text-xs" />
+          <input id="admin-order-date" type="date" onchange="filterAdminOrdersList()" class="px-3 py-2 border border-gray-200 rounded-xl text-xs" />
+        </div>
+        <div id="admin-orders-container" class="space-y-3"></div>
+      `;
+      filterAdminOrdersList();
+    }
+
+    function filterAdminOrdersList() {
+      const q = (document.getElementById('admin-order-search')?.value || '').toLowerCase();
+      const dt = document.getElementById('admin-order-date')?.value || '';
+      const list = state.orders.filter(o => {
+        if (q && !o.userEmail.toLowerCase().includes(q) && !o.orderNumber.toLowerCase().includes(q)) return false;
+        if (dt && !o.createdAt.startsWith(dt)) return false;
+        return true;
+      });
+      const container = document.getElementById('admin-orders-container');
+      if (!list.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-gray-500 border border-gray-200">No orders match your filter.</div>`;
+        return;
+      }
+      container.innerHTML = list.map(o => `
+        <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-sm font-extrabold text-gray-900">${o.orderNumber}</span>
+              <span class="text-xs text-gray-500 ml-2">${o.userName} (${o.userEmail})</span>
+            </div>
+            <select onchange="updateOrderStatus('${o.id}', this.value)" class="border border-gray-300 rounded-lg px-2 py-1 text-xs font-bold bg-gray-50">
+              ${['Order Received', 'Order in Process', 'Order Cancelled', 'Order Complete'].map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </div>
+          <div class="text-xs text-gray-600 flex flex-wrap items-center gap-3">
+            <span>Total: <strong class="text-brand-red">${fmtZAR(o.total)}</strong></span>
+            <span>Delivery: ${fmtZAR(o.deliveryFee)}</span>
+            ${o.addressLink ? `<a href="${o.addressLink}" target="_blank" rel="noopener" class="text-blue-600 font-semibold hover:underline">Open Maps Link</a>` : '<span class="text-gray-400">No map link</span>'}
+          </div>
+          <button onclick="adminTextUser('${o.userId}', '${o.orderNumber}')" class="px-3 py-1.5 bg-gray-900 text-white text-[11px] font-bold rounded-lg">Message User About Order</button>
+        </div>
+      `).join('');
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      o.status = newStatus;
+      sendMessageToUser(
+        o.userId,
+        `Order ${o.orderNumber}: ${newStatus}`,
+        `Your order ${o.orderNumber} status has been updated to "${newStatus}".`
+      );
+      if (newStatus === 'Order Complete') {
+        if (!state.receipts.some(r => r.orderId === o.id)) {
+          state.receipts.unshift({
+            id: 'r-' + Date.now(),
+            orderId: o.id,
+            orderNumber: o.orderNumber,
+            userId: o.userId,
+            items: o.items,
+            subtotal: o.subtotal,
+            deliveryFee: o.deliveryFee,
+            total: o.total,
+            date: new Date().toISOString()
+          });
+        }
+        sendMessageToUser(
+          o.userId,
+          `Receipt Ready — ${o.orderNumber}`,
+          `Thanks for shopping with Shop MODISHA! Your itemized receipt for ${o.orderNumber} (${fmtZAR(o.total)}) is now available in the Receipts tab.`
+        );
+      }
+      saveState();
+      filterAdminOrdersList();
+      showToast(`Order ${o.orderNumber} updated to ${newStatus}.`, 'success');
+    }
+
+    function adminTextUser(userId, orderNumber) {
+      switchAdminTab('messages');
+      const sel = document.getElementById('admin-msg-user');
+      if (sel) sel.value = userId;
+      const subj = document.getElementById('admin-msg-title');
+      if (subj) subj.value = `Update regarding ${orderNumber}`;
+    }
+
+    function renderAdminUsers() {
+      document.getElementById('admin-body').innerHTML = `
+        <form onsubmit="adminAddUser(event)" class="bg-white rounded-2xl p-4 border border-gray-200 grid sm:grid-cols-5 gap-2">
+          <input name="name" required placeholder="Full Name" class="px-3 py-2 border border-gray-200 rounded-xl text-xs" />
+          <input name="email" type="email" required placeholder="Email" class="px-3 py-2 border border-gray-200 rounded-xl text-xs" />
+          <input name="phone" required placeholder="Phone" class="px-3 py-2 border border-gray-200 rounded-xl text-xs" />
+          <input name="password" required placeholder="Password" class="px-3 py-2 border border-gray-200 rounded-xl text-xs" />
+          <button type="submit" class="py-2 bg-brand-red text-white text-xs font-bold rounded-xl">Add User</button>
+        </form>
+        <div class="bg-white rounded-2xl p-3 border border-gray-200 flex flex-wrap gap-2">
+          <input id="admin-user-search" oninput="filterAdminUsersList()" placeholder="Search email or phone..." class="flex-1 min-w-[160px] px-3 py-2 border border-gray-200 rounded-xl text-xs" />
+          <select id="admin-user-filter" onchange="filterAdminUsersList()" class="px-3 py-2 border border-gray-200 rounded-xl text-xs font-semibold">
+            <option value="all">All Users</option>
+            <option value="active">Unsuspended</option>
+            <option value="suspended">Suspended</option>
+          </select>
+        </div>
+        <div id="admin-users-container" class="space-y-2"></div>
+      `;
+      filterAdminUsersList();
+    }
+
+    function adminAddUser(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.users.push({
+        id: 'u-' + Date.now(),
+        name: fd.get('name').trim(),
+        email: fd.get('email').trim().toLowerCase(),
+        phone: fd.get('phone').trim(),
+        password: fd.get('password'),
+        addressLink: '',
+        suspended: false,
+        createdAt: new Date().toISOString()
+      });
+      saveState();
+      e.target.reset();
+      filterAdminUsersList();
+      showToast('User account added.', 'success');
+    }
+
+    function filterAdminUsersList() {
+      const q = (document.getElementById('admin-user-search')?.value || '').toLowerCase();
+      const f = document.getElementById('admin-user-filter')?.value || 'all';
+      const list = state.users.filter(u => {
+        if (q && !u.email.toLowerCase().includes(q) && !u.phone.toLowerCase().includes(q)) return false;
+        if (f === 'active' && u.suspended) return false;
+        if (f === 'suspended' && !u.suspended) return false;
+        return true;
+      });
+      document.getElementById('admin-users-container').innerHTML = list.map(u => `
+        <div class="bg-white border border-gray-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-gray-900">${u.name} ${u.suspended ? '<span class="text-[10px] bg-red-100 text-brand-red px-1.5 py-0.5 rounded-full ml-1">Suspended</span>' : ''}</p>
+            <p class="text-[11px] text-gray-500">${u.email} • ${u.phone}</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="toggleSuspendUser('${u.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${u.suspended ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-800'}">${u.suspended ? 'Unsuspend' : 'Suspend'}</button>
+            <button onclick="deleteUser('${u.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-red-100 text-brand-red">Delete</button>
+          </div>
+        </div>
+      `).join('') || '<p class="text-xs text-gray-500 text-center py-4">No users found.</p>';
+    }
+
+    function toggleSuspendUser(id) {
+      const u = state.users.find(x => x.id === id);
+      if (u) { u.suspended = !u.suspended; saveState(); filterAdminUsersList(); showToast(`User ${u.suspended ? 'suspended' : 'unsuspended'}.`, 'info'); }
+    }
+
+    function deleteUser(id) {
+      state.users = state.users.filter(x => x.id !== id);
+      if (state.currentUserId === id) state.currentUserId = null;
+      saveState();
+      filterAdminUsersList();
+      showToast('User deleted.', 'info');
+    }
+
+    function renderAdminProducts() {
+      document.getElementById('admin-body').innerHTML = `
+        <form onsubmit="adminAddProduct(event)" class="bg-white rounded-2xl p-4 border border-gray-200 space-y-2.5">
+          <h4 class="text-sm font-extrabold text-gray-900">Add New Product</h4>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2">
+            <input name="name" required placeholder="Product Name" class="px-3 py-2 border border-gray-200 rounded-xl text-xs" />
+            <select name="category" class="px-3 py-2 border border-gray-200 rounded-xl text-xs">${CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('')}</select>
+            <input name="price" type="number" step="0.01" required placeholder="Price (R)" class="px-3 py-2 border border-gray-200 rounded-xl text-xs" />
+            <input name="salePrice" type="number" step="0.01" placeholder="Sale Price (optional)" class="px-3 py-2 border border-gray-200 rounded-xl text-xs" />
+            <input name="stock" type="number" required placeholder="Stock Qty" class="px-3 py-2 border border-gray-200 rounded-xl text-xs" />
+            <input name="img1" placeholder="Image URL 1 (optional)" class="px-3 py-2 border border-gray-200 rounded-xl text-xs" />
+            <input name="img2" placeholder="Image URL 2 (optional)" class="px-3 py-2 border border-gray-200 rounded-xl text-xs" />
+            <button type="submit" class="py-2 bg-brand-red text-white text-xs font-bold rounded-xl">Add Product</button>
+          </div>
+        </form>
+        <div class="bg-white rounded-2xl p-3 border border-gray-200 flex flex-wrap gap-2">
+          <input id="admin-prod-search" oninput="filterAdminProductsList()" placeholder="Search product name..." class="flex-1 min-w-[160px] px-3 py-2 border border-gray-200 rounded-xl text-xs" />
+          <select id="admin-prod-stock" onchange="filterAdminProductsList()" class="px-3 py-2 border border-gray-200 rounded-xl text-xs font-semibold">
+            <option value="default">Sort: Default</option>
+            <option value="low">Stock: Low to High</option>
+            <option value="high">Stock: High to Low</option>
+          </select>
+        </div>
+        <div id="admin-products-container" class="space-y-2"></div>
+      `;
+      filterAdminProductsList();
+    }
+
+    function adminAddProduct(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const price = parseFloat(fd.get('price'));
+      const salePrice = fd.get('salePrice') ? parseFloat(fd.get('salePrice')) : null;
+      const imgs = [fd.get('img1'), fd.get('img2')].filter(Boolean);
+      if (!imgs.length) imgs.push(`https://placehold.co/400x300/FEE2E2/DC2626?text=${encodeURIComponent(fd.get('name'))}`);
+      state.products.unshift({
+        id: 'p-' + Date.now(),
+        name: fd.get('name').trim(),
+        category: fd.get('category'),
+        price,
+        salePrice,
+        onSale: !!(salePrice && salePrice < price),
+        stock: parseInt(fd.get('stock'), 10),
+        images: imgs
+      });
+      saveState();
+      e.target.reset();
+      filterAdminProductsList();
+      renderProducts();
+      showToast('Product added to storefront!', 'success');
+    }
+
+    function filterAdminProductsList() {
+      const q = (document.getElementById('admin-prod-search')?.value || '').toLowerCase();
+      const sort = document.getElementById('admin-prod-stock')?.value || 'default';
+      let list = state.products.filter(p => !q || p.name.toLowerCase().includes(q));
+      if (sort === 'low') list.sort((a, b) => a.stock - b.stock);
+      if (sort === 'high') list.sort((a, b) => b.stock - a.stock);
+      document.getElementById('admin-products-container').innerHTML = list.map(p => `
+        <div class="bg-white border border-gray-200 rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-gray-900 truncate">${p.name}</p>
+            <p class="text-[11px] text-gray-500">${p.category} • ${fmtZAR(p.price)}</p>
+          </div>
+          <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full ${p.stock <= 0 ? 'bg-red-100 text-brand-red' : 'bg-green-100 text-green-700'}">Stock: ${p.stock}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminMessages() {
+      document.getElementById('admin-body').innerHTML = `
+        <form onsubmit="adminSendMessage(event)" class="bg-white rounded-2xl p-4 border border-gray-200 space-y-3 max-w-xl">
+          <h4 class="text-sm font-extrabold text-gray-900">Send Direct or Broadcast Message</h4>
+          <div>
+            <label class="text-xs font-semibold text-gray-600">Recipient</label>
+            <select id="admin-msg-user" name="recipient" class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-xl text-xs">
+              <option value="ALL">📢 Broadcast to ALL Users</option>
+              ${state.users.map(u => `<option value="${u.id}">${u.name} (${u.email} • ${u.phone})</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-gray-600">Subject</label>
+            <input id="admin-msg-title" name="title" required placeholder="e.g. Weekend Specials at Shop MODISHA!" class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-xl text-xs" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-gray-600">Message</label>
+            <textarea name="body" rows="3" required placeholder="Write your message here..." class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-xl text-xs"></textarea>
+          </div>
+          <button type="submit" class="px-5 py-2.5 bg-brand-red text-white text-xs font-bold rounded-xl">Send Message</button>
+        </form>
+      `;
+    }
+
+    function adminSendMessage(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const target = fd.get('recipient');
+      const title = fd.get('title').trim();
+      const body = fd.get('body').trim();
+      if (target === 'ALL') {
+        state.users.forEach(u => sendMessageToUser(u.id, title, body));
+        showToast(`Broadcast sent to ${state.users.length} users.`, 'success');
+      } else {
+        sendMessageToUser(target, title, body);
+        showToast('Message sent to user.', 'success');
+      }
+      e.target.reset();
+    }
+
+    // -------------------------------------------------------------------
+    // 11. INITIALIZE APP
+    // -------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryPills();
+      renderProducts();
+      updateBadges();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
